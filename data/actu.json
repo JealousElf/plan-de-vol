@@ -4,42 +4,232 @@
   "titre": "Actualité de la semaine",
   "court": "Actualité",
   "sous": "Les faits de la semaine à connaître pour l'oral",
-  "maj": "2026-11-23",
+  "maj": "2026-11-30",
   "sources": [
     {
-      "t": "AFP (Paris Match), sommet Trump-Xi-Poutine à Shenzhen, 19 novembre 2026",
-      "u": "https://www.parismatch.be/actualites/monde/2026/11/19/entre-declaration-de-paix-guerre-en-ukraine-et-controle-de-lia-trump-xi-et-poutine-se-felicitent-dun-sommet-inedit-qui-ecrit-lhistoire-PMZ7SPCPOZEPJHGO7GNQ2G7TZY/"
+      "t": "Defense News, l'Ukraine confirme avoir coulé une corvette russe en Libye, 23 novembre 2026",
+      "u": "https://www.defensenews.com/global/mideast-africa/2026/11/23/ukraine-confirms-it-sank-russian-corvette-in-libyan-port/"
     },
     {
-      "t": "Euronews, réunion de la coalition des volontaires à Berlin, 19 novembre 2026",
-      "u": "https://fr.euronews.com/2026/11/19/les-dirigeants-europeens-rejettent-tout-yalta-20-sur-lukraine"
+      "t": "Zone Militaire, volet lutte antidrone du pacte drones aériens de défense, 27 novembre 2026",
+      "u": "https://www.opex360.com/2026/11/27/le-ministere-des-armees-integre-un-volet-lutte-antidrone-au-pacte-drones-aeriens-de-defense-de-la-dga/"
     },
     {
-      "t": "Armees.com, missiles Kh-101 tombés en Pologne, 23 novembre 2026",
-      "u": "https://armees.com/pologne-trois-missiles-kh101-parquet-lublin-22-novembre-2026/"
+      "t": "Euromaidan Press, sommet européen sans accord sur le prêt à l'Ukraine, 27 novembre 2026",
+      "u": "https://euromaidanpress.com/2026/11/27/eu-leaders-push-ukraines-e45-billion-loan-to-december-as-three-of-27-states-hold-out-germanys-merz-ties-the-blocs-budget-to-it/"
     },
     {
-      "t": "Euronews, nouveau prêt européen de 45 milliards à l'Ukraine, 18 novembre 2026",
-      "u": "https://fr.euronews.com/2026/11/18/ue-bruxelles-propose-un-pret-de-45-milliards-a-lukraine-via-euro-obligations"
+      "t": "Catalan News, résultats des élections générales espagnoles, 29 novembre 2026",
+      "u": "https://www.catalannews.com/politics/item/spanish-election-results-november-29-2026"
     },
     {
-      "t": "Al Jazeera, les Houthis près d'Aden après le retrait de Bab el-Mandeb, 16 novembre 2026",
-      "u": "https://www.aljazeera.com/news/2026/11/16/houthis-edge-closer-to-aden-as-yemeni-forces-pull-out-of-bab-al-mandeb"
+      "t": "AFP (Arab News), Israel Katz accuse l'Iran de développer des armes chimiques, 24 novembre 2026",
+      "u": "https://www.arabnews.pk/middle-east/israeli-defense-minister-says-iran-developing-chemical-weapons-local-media-3007964"
     },
     {
-      "t": "Al Jazeera, guerre contre l'Iran et détroit d'Ormuz, 16 novembre 2026",
-      "u": "https://aljazeera.com/amp/news/liveblog/2026/11/16/iran-war-live-tehran-warns-it-may-strike-first-before-another-us-attack"
+      "t": "Euronews, pertes russes révélées par la fuite de Rosstat, 24 novembre 2026",
+      "u": "https://www.euronews.com/2026/11/24/at-least-490000-russian-soldiers-killed-in-ukraine-rosstat-data-leak-reveals"
     },
     {
-      "t": "Ministère des Armées, exercice Taranis 26, 20 novembre 2026",
-      "u": "https://www.defense.gouv.fr/actualites/exercice-taranis-26-larmee-lair-lespace-se-prepare-au-combat-haute-intensite"
+      "t": "Al Jazeera, négociations entre Gadi Eisenkot et Benyamin Nétanyahou, 29 novembre 2026",
+      "u": "https://www.aljazeera.com/news/2026/11/29/eisenkot-netanyahu-hold-talks-can-they-agree-on-a-unity-government"
     },
     {
-      "t": "OTAN, groupe de contact pour la défense de l'Ukraine, 18 novembre 2026",
-      "u": "https://nato.int/fr/news-and-events/articles/news/2026/11/18/nato-secretary-general-welcomes-strong-allied-support-at-ukraine-defence-contact-group-meeting"
+      "t": "Reuters (KELO), huit pays appellent à des élections palestiniennes, 28 novembre 2026",
+      "u": "https://kelo.com/2026/11/28/eight-countries-urge-palestinian-authority-to-hold-elections-by-early-2027/"
     }
   ],
   "faits": [
+    {
+      "id": "ac-20261123-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "23 novembre 2026",
+      "t": "L'Ukraine coule une corvette russe dans le port libyen de Benghazi",
+      "q": "Dans quel port libyen des drones navals ukrainiens ont-ils coulé une corvette russe ?",
+      "a": "Benghazi",
+      "x": [
+        "Tobrouk",
+        "Misrata",
+        "Tripoli"
+      ],
+      "r": "Le 23 novembre, Volodymyr Zelensky a annoncé que le service de sécurité ukrainien (SBU) avait coulé la veille, avec sept drones navals, la corvette russe Merkury, amarrée dans le port de Benghazi, dans l'est de la Libye. Elle escortait l'Angara, un cargo russe sous sanctions que Kiev accuse de livrer des armes en Syrie et en Libye ; un hélicoptère Ka-27 a aussi été détruit à bord. Le Kremlin dénonce une « tendance très dangereuse », et les deux gouvernements libyens rivaux condamnent une atteinte à la souveraineté du pays.",
+      "o": "En frappant un navire de guerre russe à près de 2 000 kilomètres du front, l'Ukraine porte la guerre en Méditerranée, aux portes de l'Europe, et vise les lignes logistiques russes vers l'Afrique.",
+      "c": "Depuis 2014, la Libye est divisée entre le gouvernement de Tripoli, reconnu par l'ONU et dirigé par Abdelhamid Dbeibah, et l'est du pays, tenu par le maréchal Khalifa Haftar, allié de Moscou. Après la chute de Bachar al-Assad en décembre 2024, qui a réduit sa présence en Syrie, la Russie s'appuie davantage sur Haftar : environ 1 800 de ses militaires, dont ceux de l'Africa Corps, utilisent des bases comme Al-Jufra ou Maaten al-Sarra, relais vers le Sahel et le Soudan. L'Ukraine mène de son côté une guerre discrète en Méditerranée : selon RFI, plus de 200 de ses militaires seraient présents dans l'ouest libyen. Des navires liés à Moscou y ont déjà été visés, comme le pétrolier Qendil en décembre 2025, et le méthanier Arctic Metagaz a coulé au large de la Libye en mars 2026, une attaque que Moscou impute à Kiev. La mission de l'ONU en Libye demande une enquête indépendante.",
+      "w": "Khalifa Haftar",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261125-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "25 novembre 2026",
+      "t": "Lutte anti-drones : un nouveau volet pour le pacte drones de la DGA",
+      "q": "Quel nouveau volet le ministère des Armées a-t-il ajouté au pacte « drones aériens de défense » ?",
+      "a": "La lutte anti-drones",
+      "x": [
+        "Les drones navals",
+        "Les munitions téléopérées",
+        "Les drones de reconnaissance"
+      ],
+      "r": "Le 25 novembre à Montrouge, devant plus de 150 industriels et représentants du ministère, Alice Rufo, ministre déléguée auprès de la ministre des Armées, a lancé avec la DGA et le GICAT un volet consacré à la lutte anti-drones au sein du pacte « drones aériens de défense ». Il doit faire connaître aux entreprises les besoins des armées et leurs modes d'achat, et faire tester leurs solutions en continu par le centre expert de lutte anti-drones de la DGA, créé début 2026. « L'épée et le bouclier doivent avancer ensemble », a résumé la ministre.",
+      "o": "Face aux drones bon marché employés en Ukraine et au Moyen-Orient, la défense anti-drones devient une affaire de masse et de coût, qui concerne aussi l'armée de l'Air et de l'Espace, chargée de la défense aérienne du territoire.",
+      "c": "Le pacte « drones aériens de défense » a été lancé par la DGA en juin 2024, au salon Eurosatory, avec le soutien du GICAT, pour bâtir une filière française capable de produire vite et en nombre des drones de moins de 150 kg. Il compte environ 200 partenaires, de la start-up au grand groupe, et a déjà permis de livrer à l'armée de Terre 1 000 petits drones d'entraînement de la société Harmattan AI, à moins de 1 000 euros pièce, pour l'exercice Orion 2026. Le nouveau volet, prévu jusqu'à la fin de l'été 2027, s'ajoute aux programmes déjà engagés : PARADE pour protéger les sites sensibles, MILAD pour les unités en mouvement, LADAC pour les avions de combat, le canon de 20 mm Proteus ou les drones intercepteurs. Il répond aussi à des survols de drones non identifiés au-dessus de sites militaires, comme la base des sous-marins nucléaires de l'île Longue en décembre 2025 ou la rade de Toulon en octobre 2026.",
+      "w": "Direction générale de l'Armement",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261127-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "27 novembre 2026",
+      "t": "Sommet européen : ni budget 2028-2034 ni prêt de 45 milliards à Kiev",
+      "q": "Sur quel texte les dirigeants européens réunis en sommet extraordinaire à Bruxelles ne sont-ils pas parvenus à s'entendre ?",
+      "a": "Le budget pluriannuel 2028-2034",
+      "x": [
+        "L'accord commercial avec le Mercosur",
+        "Le pacte sur la migration et l'asile",
+        "Le plan de réarmement ReArm Europe"
+      ],
+      "r": "Réunis en sommet extraordinaire à Bruxelles le 26 novembre, les chefs d'État et de gouvernement des Vingt-Sept se sont séparés dans la nuit sans accord sur le cadre financier pluriannuel 2028-2034, ni sur le nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027. Selon le président du Conseil européen António Costa, 24 États sont favorables à ce prêt, mais la Hongrie, la Slovaquie et la République tchèque refusent de s'y associer. Le chancelier allemand Friedrich Merz lie son accord sur le budget à une participation de tous au financement de Kiev, et les discussions reprendront en décembre, lors du prochain Conseil européen.",
+      "o": "Faute de budget commun et de financement assuré pour l'Ukraine, l'Union bute sur la règle de l'unanimité au moment même où elle veut s'affirmer comme une puissance de défense.",
+      "c": "Le cadre financier pluriannuel fixe pour sept ans les plafonds de dépenses de l'Union : il doit être adopté à l'unanimité des États, puis approuvé par le Parlement européen. En juillet 2025, la Commission avait proposé près de 2 000 milliards d'euros pour 2028-2034, avec un fonds européen pour la compétitivité ouvert à la défense et à l'espace, mais aussi un regroupement des aides agricoles et régionales contesté par la France et par les agriculteurs. Pour 2027, l'Ukraine aurait besoin d'environ 70 milliards d'euros selon la Commission, et d'au moins 115 milliards selon Volodymyr Zelensky. En décembre 2025, la Hongrie, la Slovaquie et la République tchèque avaient été dispensées de contribuer au prêt de 90 milliards : Friedrich Merz refuse de répéter ce compromis et menace de bloquer le budget si les Vingt-Sept ne partagent pas tous l'effort. Robert Fico propose plutôt une aide slovaque en nature, comme du carburant ou du matériel de déminage.",
+      "w": "Budget de l'Union européenne",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261129-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "29 novembre 2026",
+      "t": "Espagne : le Parti populaire et Vox obtiennent la majorité absolue",
+      "q": "Combien de sièges le Parti populaire et Vox totalisent-ils au Congrès des députés espagnol, selon les résultats provisoires ?",
+      "a": "184 sur 350",
+      "x": [
+        "150 sur 350",
+        "170 sur 350",
+        "202 sur 350"
+      ],
+      "r": "Lors des élections générales anticipées du 29 novembre, le Parti populaire (PP) d'Alberto Núñez Feijóo arrive en tête avec 132 sièges sur 350, devant le Parti socialiste du chef du gouvernement sortant Pedro Sánchez, qui en obtient 116. Le parti d'extrême droite Vox, dirigé par Santiago Abascal, passe de 33 à 52 sièges : ensemble, le PP et Vox totalisent 184 sièges, au-delà de la majorité absolue de 176, selon les résultats provisoires. La participation atteint 79,5 %, l'une des plus fortes depuis le retour de la démocratie.",
+      "o": "La percée de Vox illustre la montée des droites radicales en Europe ; elle pose aussi la question de l'effort de défense espagnol, l'Espagne ayant obtenu en 2025 de ne pas viser l'objectif de 5 % du PIB fixé par l'OTAN.",
+      "c": "Au pouvoir depuis 2018, Pedro Sánchez avait été reconduit fin 2023 grâce aux partis basques et catalans, en échange notamment d'une loi d'amnistie très contestée pour les indépendantistes catalans, et il gouvernait en minorité. Le 5 octobre 2026, il a annoncé ces élections, prévues normalement en 2027, après le rejet par le Congrès de deux de ses décrets sur le logement, devenu le thème central de la campagne. Fondé en 2013 par d'anciens membres du PP, Vox défend une ligne nationaliste, hostile à l'immigration et à l'autonomie des régions. Pour gouverner, Feijóo a besoin de Vox, avec qui une coalition ou un simple soutien reste à négocier avant la réunion des nouvelles Cortes, le 23 décembre. La droite garde aussi une large majorité au Sénat, et le décompte définitif, qui intègre les votes des Espagnols de l'étranger, commence le 4 décembre.",
+      "w": "Vox (parti politique)",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261124-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "24 novembre 2026",
+      "t": "Israël accuse l'Iran de développer des armes chimiques",
+      "q": "Quelles armes le ministre israélien de la Défense, Israel Katz, accuse-t-il l'Iran de développer ?",
+      "a": "Des armes chimiques",
+      "x": [
+        "Des armes biologiques",
+        "Des armes nucléaires tactiques",
+        "Des armes à sous-munitions"
+      ],
+      "r": "Le 24 novembre, devant des journalistes israéliens, le ministre de la Défense Israel Katz a affirmé que l'Iran développait des armes chimiques et qu'Israël ne le laisserait pas acquérir cette capacité. Selon lui, le programme n'en est qu'à ses débuts, les plans de frappe sont prêts et la décision reviendra à Donald Trump ; il n'a présenté aucune preuve. L'Iran dément, et son ministre des Affaires étrangères, Abbas Araghchi, accuse les États-Unis d'affaiblir l'organisation chargée d'interdire ces armes en ne lui versant pas leurs contributions.",
+      "o": "L'accusation, faite sans preuve publique, montre que la prolifération des armes de destruction massive reste au cœur du débat sur une reprise des frappes contre l'Iran.",
+      "c": "Les armes chimiques sont interdites par la convention signée à Paris en 1993 et entrée en vigueur en 1997 ; l'Iran l'a ratifiée, tandis qu'Israël l'a seulement signée. Son application est contrôlée par l'Organisation pour l'interdiction des armes chimiques (OIAC), installée à La Haye et prix Nobel de la paix en 2013, qui a annoncé une pause partielle de ses activités en décembre, faute d'un quart de son budget annuel de 83 millions d'euros. L'Iran rappelle souvent qu'il a lui-même subi des attaques chimiques irakiennes pendant la guerre de 1980 à 1988. La guerre lancée contre l'Iran le 28 février 2026 par les États-Unis et Israël n'a débouché sur aucun accord : Donald Trump l'a jugée terminée sur le plan militaire début novembre, mais maintient le blocus naval, et Israël estime que l'Iran conserve plus de 1 700 missiles balistiques. Benyamin Nétanyahou aurait demandé à Washington de reprendre les frappes, tandis que Gadi Eisenkot ne voit pas de menace immédiate.",
+      "w": "Convention sur l'interdiction des armes chimiques",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261124-2",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "24 novembre 2026",
+      "t": "Données piratées : près de 500 000 soldats russes tués en Ukraine",
+      "q": "D'après les actes de décès tirés des données piratées, combien de soldats russes sont morts en Ukraine entre février 2022 et août 2026 ?",
+      "a": "Près de 500 000",
+      "x": [
+        "Environ 50 000",
+        "Environ 200 000",
+        "Plus de 1,5 million"
+      ],
+      "r": "Les 23 et 24 novembre, plusieurs médias russes indépendants, dont Meduza, Mediazona et The Insider, ont publié leurs analyses des données dérobées début novembre à Rosstat, l'agence russe des statistiques, par les pirates des groupes Cyber Partisans et Silent Crow. Les actes de décès enregistrés de février 2022 à fin août 2026 font apparaître entre 472 000 et 499 000 soldats russes tués, et plus de 700 000 en tenant compte des morts pas encore déclarés. Moscou ne publie plus aucun bilan depuis septembre 2022, quand il reconnaissait 5 937 morts.",
+      "o": "Avec près de 300 morts par jour, ce coût humain caché par le Kremlin mesure le prix d'une guerre d'usure de haute intensité.",
+      "c": "Depuis 2022, la BBC en russe et Mediazona recensent nommément les militaires russes tués à partir de sources publiques : leur liste comptait 285 881 noms au 6 novembre. Les données de Rosstat, environ 23 téraoctets selon les pirates, vont plus loin : 11,6 millions d'actes de décès, que les journalistes ont triés selon les causes militaires, comme les éclats d'obus, ou les décès déclarés par un tribunal. Leur authenticité a été vérifiée par recoupement, notamment à 95 % avec la liste de Mediazona. Rosstat reconnaît des attaques informatiques mais nie toute fuite, et la justice russe avait classé les deux groupes de pirates comme extrémistes en juillet 2026. L'état-major ukrainien avance de son côté plus de 1,6 million de pertes russes, tués et blessés confondus, un chiffre invérifiable. Rapportées à la population, les pertes frappent surtout des régions pauvres et éloignées, comme la Transbaïkalie ou Touva.",
+      "w": "Guerre russo-ukrainienne",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261128-1",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "28 novembre 2026",
+      "t": "Israël : Nétanyahou offre à Eisenkot de gouverner en premier",
+      "q": "Quel poste Benyamin Nétanyahou a-t-il proposé à Gadi Eisenkot d'occuper en premier dans un gouvernement d'union ?",
+      "a": "Celui de Premier ministre",
+      "x": [
+        "Celui de ministre de la Défense",
+        "Celui de président de la Knesset",
+        "Celui de vice-Premier ministre"
+      ],
+      "r": "Après les législatives du 27 octobre, le bloc de Benyamin Nétanyahou n'a que 53 sièges sur 120, et le président Isaac Herzog a chargé son rival Gadi Eisenkot, ancien chef d'état-major, de former le gouvernement. Le 28 novembre au soir, Nétanyahou lui a proposé un gouvernement d'union avec rotation, dans lequel Eisenkot serait Premier ministre en premier. Les deux hommes se sont rencontrés le lendemain à Tel-Aviv sans conclure : la place du dirigeant d'extrême droite Itamar Ben Gvir et le service militaire des ultraorthodoxes restent les principaux points de désaccord.",
+      "o": "Avec la proportionnelle intégrale, aucun parti israélien n'a jamais obtenu seul la majorité : ces tractations diront si Nétanyahou, au pouvoir presque sans interruption depuis 2009, cède la place.",
+      "c": "Gadi Eisenkot, chef d'état-major de Tsahal de 2015 à 2019, a siégé comme observateur au cabinet de guerre formé après l'attaque du Hamas du 7 octobre 2023, avant de le quitter en juin 2024 ; l'un de ses fils a été tué à Gaza. Sa liste, Yashar, a obtenu 21 sièges, et son bloc en réunit 48 avec le parti de Naftali Bennett et Yaïr Lapid, les Démocrates de Yaïr Golan et Israël Beytenou d'Avigdor Lieberman. Pour atteindre 61 sièges, il lui faut soit une partie du bloc adverse, Likoud ou partis ultraorthodoxes, soit l'appui des 19 députés arabes, dont Bennett et Lieberman ne veulent pas. Eisenkot et ses alliés réclament une commission d'enquête d'État sur le 7 octobre et la fin des exemptions de service pour les étudiants des écoles talmudiques. Son mandat expire le 6 décembre et il a exclu de demander les 14 jours de prolongation possibles ; il accuse Nétanyahou de faire traîner les discussions pour provoquer de nouvelles élections.",
+      "w": "Gadi Eisenkot",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261128-2",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "28 novembre 2026",
+      "t": "Huit pays, dont la France, pressent Abbas d'organiser des élections",
+      "q": "Quelle décision de Mahmoud Abbas huit pays, dont la France et le Royaume-Uni, regrettent-ils dans leur déclaration commune ?",
+      "a": "Le report des élections",
+      "x": [
+        "La dissolution du Parlement",
+        "Le renvoi de son gouvernement",
+        "L'arrêt de la coopération sécuritaire"
+      ],
+      "r": "Le 28 novembre, dans une déclaration commune publiée par le ministère français des Affaires étrangères, l'Australie, la Belgique, le Canada, la France, le Luxembourg, la Norvège, la Pologne et le Royaume-Uni ont demandé à l'Autorité palestinienne d'organiser des élections législatives et présidentielle au premier trimestre 2027. Ils regrettent que Mahmoud Abbas ait reporté au 11 septembre 2027 les législatives prévues le 28 novembre 2026 et la présidentielle attendue début 2027. Ils lient leur soutien à l'Autorité palestinienne à ses réformes et proposent leur aide, notamment par une mission d'observation électorale de l'Union européenne.",
+      "o": "Après avoir reconnu l'État de Palestine en septembre 2025, la France veut une Autorité palestinienne renouvelée et légitime, condition d'une solution à deux États.",
+      "c": "Les Palestiniens n'ont plus voté à l'échelle nationale depuis la présidentielle de 2005, remportée par Mahmoud Abbas, et les législatives de 2006, gagnées par le Hamas, qui a pris par la force le contrôle de Gaza en 2007. Des élections prévues en 2021 avaient été annulées, faute de garanties israéliennes sur le vote à Jérusalem-Est. Âgé de 91 ans, Mahmoud Abbas gouverne par décrets depuis la fin de son mandat, en 2009. Avant de reconnaître l'État de Palestine en septembre 2025, comme le Royaume-Uni, le Canada et l'Australie, la France avait obtenu de lui l'engagement écrit, adressé aussi au prince héritier saoudien Mohammed ben Salmane, d'organiser ces deux scrutins. Pour justifier le report décidé en octobre, l'Autorité palestinienne invoque les restrictions israéliennes, la colonisation et la situation sécuritaire à Gaza. À la mi-octobre, la France, le Royaume-Uni, le Canada et l'Australie avaient déjà regretté ce report.",
+      "w": "Autorité palestinienne",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261127-2",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "27 novembre 2026",
+      "t": "Zelensky juge « étrange » que Trump présente Poutine comme un ami",
+      "q": "Selon Volodymyr Zelensky, présenter Vladimir Poutine comme un ami revient à dire la même chose de quel dirigeant de la Seconde Guerre mondiale ?",
+      "a": "Adolf Hitler",
+      "x": [
+        "Joseph Staline",
+        "Benito Mussolini",
+        "Hideki Tojo"
+      ],
+      "r": "Le 27 novembre, dans un entretien à la BBC, Volodymyr Zelensky a jugé étrange que Donald Trump qualifie Vladimir Poutine d'ami, alors qu'il est selon lui un agresseur et un tueur ; présenter Hitler comme un bon ami pendant la Seconde Guerre mondiale, a-t-il ajouté, reviendrait au même. Une semaine plus tôt, au sommet de Shenzhen, Donald Trump avait salué Vladimir Poutine comme un ami, puis publié sur son réseau Truth Social une photo de leur poignée de main intitulée « My Friend ». Selon le président ukrainien, cette attitude encourage la Russie à poursuivre ses attaques.",
+      "o": "Cette comparaison traduit la crainte de Kiev et des Européens d'un rapprochement entre Washington et Moscou négocié sans eux, alors que l'Ukraine dépend encore du renseignement américain.",
+      "c": "Les relations entre Donald Trump et Volodymyr Zelensky sont tendues depuis leur altercation publique dans le Bureau ovale, en février 2025. Ces dernières semaines, le président américain a reproché aux frappes ukrainiennes contre les raffineries russes de faire monter les prix de l'énergie, et menacé de suspendre le partage du renseignement, dont l'armée ukrainienne a besoin pour viser ses cibles et anticiper les frappes russes ; Washington l'avait déjà interrompu une semaine en mars 2025. Le sommet à trois de Shenzhen, le 19 novembre, a renforcé la crainte d'un règlement de la guerre décidé sans l'Ukraine ni l'Europe. La référence à Hitler a d'autant plus de poids que Vladimir Poutine a justifié l'invasion de février 2022 par une prétendue « dénazification » de l'Ukraine, dont le président est juif.",
+      "w": "Volodymyr Zelensky",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261125-2",
+      "g": "Semaine du 23 novembre 2026",
+      "y": 2026,
+      "d": "25 novembre 2026",
+      "t": "Les États-Unis autorisent SpaceX à lancer un million de satellites",
+      "q": "À quoi doit servir le million de satellites de la constellation Starmind autorisée pour SpaceX ?",
+      "a": "À héberger des centres de données",
+      "x": [
+        "À fournir l'internet aux armées",
+        "À surveiller les débris spatiaux",
+        "À détecter les tirs de missiles"
+      ],
+      "r": "Le 25 novembre, la Commission fédérale des communications (FCC), le régulateur américain, a autorisé SpaceX à déployer jusqu'à un million de satellites entre 500 et 1 002 km d'altitude, pour sa constellation Starmind. Reliés entre eux par laser et alimentés par panneaux solaires, ces satellites doivent former des centres de données en orbite pour l'intelligence artificielle. SpaceX devra lancer un premier satellite avant novembre 2033, la moitié de la constellation avant 2038 et le reste avant 2040, malgré les objections d'Amazon, de Viasat et des astronomes américains.",
+      "o": "L'orbite basse devient un espace saturé et disputé : pour la France, dont l'armée de l'Air et de l'Espace dispose d'un Commandement de l'espace depuis 2019, sa maîtrise est un enjeu de souveraineté et de sécurité.",
+      "c": "SpaceX exploite déjà Starlink, la plus grande constellation du monde avec plusieurs milliers de satellites, dont le rôle dans les communications de l'armée ukrainienne a montré le poids militaire de ces réseaux privés. La société a déposé sa demande fin janvier 2026, au moment où elle rachetait xAI, l'entreprise d'intelligence artificielle d'Elon Musk. Le président de la FCC, Brendan Carr, y voit une nouvelle frontière pour le leadership américain, et d'autres projets sont à l'étude, comme ceux de Blue Origin (51 600 satellites) ou de Starcloud (88 000). Les astronomes redoutent la pollution du ciel nocturne, et des spécialistes de la sécurité spatiale s'inquiètent de la multiplication des débris, qui pourrait provoquer des collisions en chaîne, le syndrome de Kessler. L'Europe mise de son côté sur IRIS², une constellation souveraine d'environ 290 satellites prévue vers 2030 pour sécuriser les communications de ses gouvernements et de ses armées.",
+      "w": "Starlink",
+      "maj": 1
+    },
     {
       "id": "ac-20261119-1",
       "g": "Semaine du 16 novembre 2026",
@@ -110,7 +300,7 @@
         "Si la guerre s'arrête avant 2028",
         "Si sa croissance dépasse 3 % par an"
       ],
-      "r": "Le 18 novembre, la présidente de la Commission européenne Ursula von der Leyen a proposé un nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027, financé par un emprunt commun garanti par le budget de l'Union. Il s'ajouterait au prêt de 90 milliards décidé en décembre 2025 et ne serait remboursé que si la Russie verse des réparations ; à défaut, l'Union se réserve d'utiliser les avoirs russes gelés. La Hongrie, la Slovaquie et la République tchèque restent réticentes, et les dirigeants européens doivent en débattre lors d'un sommet extraordinaire fin novembre.",
+      "r": "Le 18 novembre, la présidente de la Commission européenne Ursula von der Leyen a proposé un nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027, financé par un emprunt commun garanti par le budget de l'Union. Il s'ajouterait au prêt de 90 milliards décidé en décembre 2025 et ne serait remboursé que si la Russie verse des réparations ; à défaut, l'Union se réserve d'utiliser les avoirs russes gelés. La Hongrie, la Slovaquie et la République tchèque refusant de s'y associer, le sommet extraordinaire des 26 et 27 novembre ne l'a pas adopté, et la décision est renvoyée au Conseil européen de décembre.",
       "o": "Financer l'effort de guerre ukrainien par une dette commune, comme le plan de relance de 2020, fait de l'Union européenne un acteur de sa propre sécurité.",
       "c": "L'Ukraine consacre l'essentiel de ses recettes à la guerre et dépend de ses alliés pour payer salaires, retraites et armes : son besoin de financement pour 2027 est estimé à environ 70 milliards d'euros, dont ce prêt couvrirait les deux tiers, le reste étant attendu du Royaume-Uni, de la Norvège, du Canada ou du Japon. Environ 25 milliards iraient aux besoins militaires, en particulier aux drones. En décembre 2025, les Vingt-Sept n'avaient pas réussi à s'entendre sur un « prêt de réparations » financé par les quelque 210 milliards d'euros d'avoirs russes gelés dans l'Union, surtout chez Euroclear en Belgique, et avaient choisi un emprunt commun, dont la Hongrie, la Slovaquie et la République tchèque s'étaient tenues à l'écart.",
       "w": "Euroclear",
