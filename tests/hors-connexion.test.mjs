@@ -43,7 +43,9 @@ test('tout est mis en cache à l\'installation, puis l\'application marche hors 
     await document.fonts.ready;
     return { packs: window.PDV.packs.length, b612: document.fonts.check('700 16px B612'), spectral: document.fonts.check('16px Spectral'), enLigne: navigator.onLine };
   });
-  assert.deepEqual(etat, { packs: 8, b612: true, spectral: true, enLigne: false });
+  // un pack par fichier data/*.js chargé par la page, sujets mis à part
+  const packs = (readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/src="data\/(?!sujets)[^"]+\.js"/g) || []).length;
+  assert.deepEqual(etat, { packs, b612: true, spectral: true, enLigne: false });
   await page.click('[data-a="jour"]');
   await jusquAuxChoix(page);
   await repondre(page, false);

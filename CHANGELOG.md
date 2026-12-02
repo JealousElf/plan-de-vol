@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.11.0, 2 décembre 2026
+
+Premier lot de fiches sur les nouveaux thèmes de l'oral.
+
+- Nouveau thème « Géopolitique » et pack « Proche et Moyen-Orient : acteurs et enjeux » : 22 fiches sur Israël et la Palestine (résolutions 181, 242 et 2803, Hamas, Autorité palestinienne, colonies, Jérusalem, législatives de 2026), le Liban, la Syrie et le Golan, l'Iran (nouveau guide suprême, Gardiens de la révolution, retour des sanctions de l'ONU), le Golfe et la mer Rouge.
+- Chaque fiche a sa question, ses réponses et son paragraphe « En savoir plus », vérifiés sur des sources récentes.
+
 ## 1.10.0, 2 décembre 2026
 
 Le grand oral suit la méthode du cours.

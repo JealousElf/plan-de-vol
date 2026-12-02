@@ -14,7 +14,7 @@ Application de révision pour préparer un grand oral de culture générale, d'h
 
 ## Ce qu'elle fait
 
-- **376 fiches en 8 packs** : histoire de France, conflits depuis 1976, dates clés de l'ordre mondial, armée de l'Air et de l'Espace, opérations et missions, programmes et projets, organisation et doctrine, citations célèbres. Un pack d'actualité s'y ajoute chaque semaine.
+- **398 fiches en 9 packs** : histoire de France, conflits depuis 1976, dates clés de l'ordre mondial, Proche et Moyen-Orient, armée de l'Air et de l'Espace, opérations et missions, programmes et projets, organisation et doctrine, citations célèbres. Un pack d'actualité s'y ajoute chaque semaine.
 - **« En savoir plus »** : sous une fiche, un paragraphe de contexte et un lien vers Wikipédia.
 - **Les cinq actualités du moment** sur l'accueil, illustrées : les histoires que les médias suivent le plus (défense, international, aéronautique et spatial, politique française), mises à jour plusieurs fois par jour ; chaque carte ouvre l'article chez le média qui l'a publié.
 - **Une séance par jour en deux temps** : la lecture des nouvelles fiches, puis un quiz de 20 questions au plus qui mêle ces fiches et les révisions, calculées par répétition espacée. Les questions alternent choix multiple, citation à trous, nom ou année à écrire et événements à remettre dans l'ordre, puis deviennent ouvertes à mesure qu'une fiche est acquise. Une flèche retour permet de revoir la fiche ou la question précédente. Une séance interrompue se reprend là où tu t'étais arrêté.

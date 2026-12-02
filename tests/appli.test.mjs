@@ -9,8 +9,8 @@ after(async () => { await env.arreter(); });
 
 test('l\'accueil présente la séance du jour, les actualités et les packs par thème', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
-  assert.equal(await page.locator('.check').count(), 8);
-  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Armées françaises', 'Culture générale']);
+  assert.equal(await page.locator('.check').count(), await page.evaluate(() => window.PDV.packs.filter((p) => p.faits.length).length));
+  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Géopolitique', 'Armées françaises', 'Culture générale']);
   assert.ok(await page.locator('[data-a="jour"]').isVisible());
   assert.equal(await page.locator('#news h2').textContent(), 'Actualités');
   assert.deepEqual(erreurs, []);
@@ -383,8 +383,8 @@ test('pack d\'actualité : un fichier valide ajoute le thème Actualité', async
   await contexte.route('**/data/actu.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: 'actu', theme: 'Actualité', titre: 'Actualité de la semaine', court: 'Actualité', sous: 'Test', maj: '2026-11-16', faits: [1, 2, 3].map(fait) }) }));
   const page = await contexte.newPage();
   await page.goto(env.url);
-  await page.waitForFunction(() => document.querySelectorAll('.check').length === 9);
-  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Armées françaises', 'Culture générale', 'Actualité']);
+  await page.waitForFunction(() => window.PDV.packs.some((p) => p.id === 'actu') && document.querySelectorAll('.check').length === window.PDV.packs.length);
+  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Géopolitique', 'Armées françaises', 'Culture générale', 'Actualité']);
   await contexte.close();
 });
 
@@ -417,7 +417,7 @@ test('carnet : prévision, calendrier, maîtrise par thème et chiffres en table
   const futurs = 6 - ((new Date().getDay() + 6) % 7);
   assert.equal(await page.locator('.cal-grille i[data-v]').count(), 105 - futurs);
   assert.equal(await page.locator('.cal-grille i.auj').count(), 1);
-  assert.equal(await page.locator('.mr .seg').count(), 8);
+  assert.equal(await page.locator('.mr .seg').count(), await page.evaluate(() => window.PDV.packs.filter((p) => p.faits.length).length));
   assert.equal(await page.locator('.tuile').count(), 7);
   assert.ok(await page.locator('.rates li').count() >= 4, 'repères qui résistent et oraux');
 
@@ -447,7 +447,9 @@ test('carnet : prévision, calendrier, maîtrise par thème et chiffres en table
 
 test('carnet : en retard sur le plan, le rythme conseillé s\'applique en un geste', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
-  await semer(page, { vus: 20, jours: 2, oral: 25, neu: 5, oraux: false });
+  // un oral assez proche pour qu'il faille passer à 20 nouveautés par jour, quel que soit le nombre de fiches
+  const total = await page.evaluate(() => window.PDV.packs.reduce((t, p) => t + p.faits.length, 0));
+  await semer(page, { vus: 20, jours: 2, oral: 7 + Math.ceil((total - 20) / 18), neu: 5, oraux: false });
   await page.click('#nav a[href="#carnet"]');
   assert.equal(await texte(page, '.cap .statut.attn'), 'En retard sur le plan');
   assert.equal(await texte(page, '[data-a="rythme"]'), 'Passer à 20 nouveautés par jour');
