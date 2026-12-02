@@ -356,7 +356,7 @@ test('fiches : onglets par thème, recherche, fiche à question', async () => {
   await contexte.close();
 });
 
-test('grand oral : deux sujets au choix, trois temps, bilan enregistré', async () => {
+test('grand oral : deux sujets au choix, exposé en cinq temps, corrigé au format du cours, bilan enregistré', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url + '#oral');
   assert.equal(await page.locator('.tirage').count(), 2);
   const sujets = await page.locator('.tirage .sujet').allTextContents();
@@ -364,7 +364,12 @@ test('grand oral : deux sujets au choix, trois temps, bilan enregistré', async 
   await page.click('[data-a="oral-go"][data-i="1"]');
   await page.waitForSelector('#minuteur');
   assert.equal(await texte(page, 'h1.sujet'), sujets[1].trim());
-  for (let i = 0; i < 3; i++) await page.click('[data-a="oral-suite"]');
+  await page.click('[data-a="oral-suite"]');   // de la préparation à l'exposé
+  assert.equal(await page.locator('#phases i').count(), 5, 'amorce, introduction, deux parties, conclusion');
+  await page.waitForFunction(() => /^Amorce/.test(document.getElementById('phase').textContent));
+  for (let i = 0; i < 2; i++) await page.click('[data-a="oral-suite"]');
+  assert.deepEqual(await page.locator('.corrige h3').allTextContents(), ['Amorce', 'Introduction', 'Développement', 'Conclusion', 'À mobiliser', 'Pièges']);
+  assert.deepEqual([await page.locator('.plan-type > li').count(), await page.locator('.plan-type ul li').count()], [2, 4]);
   for (let c = 0; c < 4; c++) await page.click(`[data-a="note"][data-c="${c}"][data-n="3"]`);
   await page.click('[data-a="oral-save"]');
   await page.waitForSelector('.bravo');

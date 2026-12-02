@@ -440,6 +440,9 @@ button.mr-nom:hover { text-decoration: underline; }
 .corrige h3 { font-size: 13px; font-weight: 700; color: var(--encre-2); margin: 14px 0 4px; }
 .corrige ul, .corrige ol { padding-left: 20px; font-family: var(--texte); font-size: 16px; line-height: 1.5; }
 .corrige li { margin: 3px 0; }
+.corrige .lecture + .lecture { margin-top: 6px; }
+.corrige .plan-type { list-style: none; padding-left: 0; }
+.corrige .plan-type ul { list-style: none; padding-left: 18px; margin: 2px 0 8px; }
 .grille { display: grid; gap: 12px; }
 .grille .crit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .notes { display: flex; gap: 5px; }

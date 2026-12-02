@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.9.1', DATE_APP = '20 novembre 2026';
+  var VERSION_APP = '1.10.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -874,6 +874,7 @@
   var oralT = 0, audio = null;
   var ETAPES = ['prep', 'expo', 'quest'];
   var NOMS = { prep: 'Préparation', expo: 'Exposé', quest: 'Questions du jury' };
+  var EXPOSE = DATA.expose && DATA.expose.length ? DATA.expose : [{ part: 100, nom: 'Exposé', aide: '' }];
   function tirer() {
     var l = melange((DATA.sujets || []).slice()), faits = {}, avant = {}, i;
     if (!l.length) return [];
@@ -928,18 +929,24 @@
     var ph = document.getElementById('phase'), frac = 1 - r / o.total, txt = '';
     if (r < 0) txt = 'Temps dépassé';
     else if (o.pause !== null) txt = 'En pause';
-    else if (o.etape === 'prep') txt = r < 300000 ? 'Dernières minutes : écris ton accroche et ta conclusion' : '';
-    else if (o.etape === 'expo') txt = frac < 0.1 ? 'Introduction : accroche, définitions, problématique, plan' : frac < 0.85 ? 'Développement' : 'Conclusion : réponse à la question, ouverture';
+    else if (o.etape === 'prep') txt = r < 300000 ? 'Dernières minutes : rédige ton amorce et ta conclusion' : '';
+    else if (o.etape === 'expo') txt = tempsExpose(frac).aide;
     else txt = 'Réponds en une minute, puis passe à la suivante';
     if (ph) ph.textContent = txt;
-    var seg = document.querySelectorAll('#phases i');
-    if (seg.length === 3) { seg[0].className = 'fait'; seg[1].className = frac >= 0.1 ? 'fait' : ''; seg[2].className = frac >= 0.85 ? 'fait' : ''; }
+    var seg = document.querySelectorAll('#phases i'), debut = 0;
+    for (var k = 0; k < seg.length && k < EXPOSE.length; k++) { seg[k].className = frac * 100 >= debut ? 'fait' : ''; debut += EXPOSE[k].part; }
+  }
+  /* Les temps de l'exposé (data/sujets.js) : amorce, introduction, développement, conclusion. frac : part de l'exposé écoulée. */
+  function tempsExpose(frac) {
+    var fin = 0;
+    for (var k = 0; k < EXPOSE.length; k++) { fin += EXPOSE[k].part; if (frac * 100 < fin) return EXPOSE[k]; }
+    return EXPOSE[EXPOSE.length - 1];
   }
   function oralTirage() {
     if (!S.tirage || !S.tirage.length) S.tirage = tirer();
     var l = S.tirage, h = '<section class="pile"><h1 class="page-t">Grand oral</h1>';
     if (S.msg) { h += '<p class="bravo">' + esc(S.msg) + '</p>'; S.msg = null; }
-    var durees = P.set.prep + ' min de préparation, ' + P.set.expo + ' min d\'exposé, ' + P.set.quest + ' min de questions devant deux professeurs et un cadre militaire.';
+    var durees = P.set.prep + ' min de préparation, ' + P.set.expo + ' min d\'exposé, ' + P.set.quest + ' min de questions devant un professeur et une autorité militaire.';
     if (l.length) {
       h += '<div class="bloc"><h2>' + (l.length > 1 ? 'Deux sujets tirés : choisis-en un' : 'Sujet tiré') + '</h2><p class="note">' + durees + ' <a href="#reglages">Modifier</a></p>';
       l.forEach(function (s, i) {
@@ -961,7 +968,8 @@
     var o = S.oral, suite = o.etape === 'prep' ? 'Passer à l\'exposé' : o.etape === 'expo' ? 'Passer aux questions' : 'Terminer l\'oral';
     var h = '<section class="pile"><div><p class="note">' + NOMS[o.etape] + ', étape ' + (ETAPES.indexOf(o.etape) + 1) + ' sur 3</p><h1 class="sujet">' + esc(o.titre) + '</h1></div>';
     h += '<div class="bloc"><div class="minuteur" id="minuteur">' + mmss(Math.max(0, oralReste())) + '</div><p class="phase" id="phase"></p>';
-    if (o.etape === 'expo') h += '<div class="phases" id="phases"><i style="flex:10"></i><i style="flex:75"></i><i style="flex:15"></i></div>';
+    if (o.etape === 'expo') h += '<div class="phases" id="phases" title="' + esc(EXPOSE.map(function (t) { return t.nom; }).join(', ')) + '">' +
+      EXPOSE.map(function (t) { return '<i style="flex:' + t.part + '"></i>'; }).join('') + '</div>';
     h += '<div class="rangee espace" style="justify-content:center"><button class="btn" data-a="oral-pause">' + (o.pause !== null ? 'Reprendre' : 'Pause') + '</button><button class="btn primaire" data-a="oral-suite">' + suite + '</button></div></div>';
     if (o.etape === 'prep') {
       h += '<div class="bloc"><h2>Méthode, dans l\'ordre</h2><ol class="methode">' + (DATA.methode || []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></div>';
@@ -973,13 +981,25 @@
     }
     return h + '<button class="lien" data-a="oral-stop">Abandonner cet oral</button></section>';
   }
+  /** L'exposé type d'un sujet, dans l'ordre du cours : amorce, introduction (problématique, annonce du plan), développement, conclusion. */
+  function corrigeExpose(s) {
+    var romains = ['I', 'II', 'III', 'IV'], lettres = ['A', 'B', 'C', 'D'];
+    var h = '<h3>Amorce</h3><p class="lecture">' + esc(s.amorce) + '</p>' +
+      '<h3>Introduction</h3><p class="lecture">' + esc(s.intro) + '</p>' +
+      '<p class="lecture"><b>Problématique.</b> ' + esc(s.pb) + '</p>' +
+      '<p class="lecture"><b>Annonce du plan.</b> ' + s.plan.map(function (p, i) { return romains[i] + '. ' + esc(p.t); }).join(' ; ') + '.</p>' +
+      '<h3>Développement</h3><ol class="plan-type">';
+    s.plan.forEach(function (p, i) {
+      h += '<li><b>' + romains[i] + '. ' + esc(p.t) + '</b><ul>' + p.sp.map(function (x, j) { return '<li>' + lettres[j] + '. ' + esc(x) + '</li>'; }).join('') + '</ul></li>';
+    });
+    return h + '</ol><h3>Conclusion</h3><p class="lecture">' + esc(s.conclusion) + '</p>';
+  }
   function oralBilan() {
     var o = S.oral, s = o.sujet, crit = DATA.criteres || [], total = 0, complet = true;
     o.notes.forEach(function (n) { if (n < 0) complet = false; else total += n; });
     var h = '<section class="pile"><div><p class="note">Débriefing</p><h1 class="sujet">' + esc(o.titre) + '</h1></div>';
     if (s) {
-      h += '<div class="bloc corrige"><h2>Corrigé type</h2><h3>Problématique possible</h3><p class="lecture">' + esc(s.pb) + '</p>' +
-        '<h3>Plan</h3><ol>' + s.plan.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      h += '<div class="bloc corrige"><h2>Corrigé type</h2>' + corrigeExpose(s) +
         '<h3>À mobiliser</h3><ul>' + s.refs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<h3>Pièges</h3><ul>' + s.pieges.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     } else {

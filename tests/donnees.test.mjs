@@ -65,14 +65,32 @@ test('chaque fiche datée sans question a assez de voisines pour un choix multip
   }
 });
 
-test('les sujets de grand oral ont un corrigé complet', () => {
-  assert.ok(sujets.length >= 20);
+test('les sujets de grand oral suivent le format du cours : amorce, introduction, deux parties de deux sous-parties, conclusion', () => {
+  assert.ok(sujets.length >= 30);
   assert.equal(new Set(sujets.map((s) => s.id)).size, sujets.length);
+  const texte = (x, min, max) => typeof x === 'string' && x.length >= min && x.length <= max && !/\s{2,}|—/.test(x);
   for (const s of sujets) {
-    assert.ok(s.id && s.dom && s.titre && s.pb, `sujet ${s.id} incomplet`);
-    assert.equal(s.plan.length, 3, `${s.id} : le plan compte trois parties`);
+    assert.ok(s.id && s.dom && s.titre, `sujet ${s.id} incomplet`);
+    assert.ok(texte(s.amorce, 60, 400), `${s.id} : amorce absente ou de longueur inattendue`);
+    assert.ok(texte(s.intro, 150, 600), `${s.id} : introduction absente ou de longueur inattendue`);
+    assert.ok(texte(s.pb, 60, 300), `${s.id} : problématique absente`);
+    assert.ok(texte(s.conclusion, 150, 500) && /Ouverture/.test(s.conclusion), `${s.id} : conclusion sans réponse ou sans ouverture`);
+    assert.equal(s.plan.length, 2, `${s.id} : le plan compte deux parties`);
+    for (const p of s.plan) {
+      assert.ok(texte(p.t, 10, 90), `${s.id} : titre de partie`);
+      assert.equal(p.sp.length, 2, `${s.id} : chaque partie a deux sous-parties`);
+      for (const x of p.sp) assert.ok(texte(x, 30, 260), `${s.id} : sous-partie « ${x} »`);
+    }
     assert.ok(s.refs.length >= 4 && s.pieges.length >= 2 && s.relances.length >= 3, `${s.id} : références, pièges ou relances manquants`);
   }
+});
+
+test('l\'exposé du minuteur suit le cours et le jury compte un professeur et une autorité militaire', () => {
+  const { expose, jury, methode } = contexte.window.PDV;
+  assert.deepEqual(Array.from(expose, (e) => e.nom), ['Amorce', 'Introduction', 'Première partie', 'Seconde partie', 'Conclusion']);
+  assert.equal(expose.reduce((t, e) => t + e.part, 0), 100);
+  assert.deepEqual(Array.from(jury, (j) => j.role), ['Professeur', 'Autorité militaire']);
+  assert.ok(methode.length >= 6 && jury.every((j) => j.q.length >= 5));
 });
 
 test('le pack d\'actualité a la forme attendue', () => {

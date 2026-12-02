@@ -65,6 +65,16 @@ Si tu héberges ta propre copie de l'application, crée ta propre base, ou vide 
 - Les règles laissent n'importe qui écrire un carnet au bon format : une personne malveillante pourrait remplir l'espace gratuit. Dans ce cas, supprime le dossier `carnets` depuis l'onglet Données : chaque appareil renvoie sa progression à la synchronisation suivante.
 - Google peut envoyer un courriel signalant des règles « ouvertes ». C'est attendu ici : l'accès est limité au dossier `carnets` et son contenu est chiffré.
 
+## Combien de codes ont été créés ?
+
+L'application n'a pas de compte : seul un code de synchronisation laisse une trace, sous la forme d'un carnet chiffré. Pour les compter :
+
+1. Ouvre [console.firebase.google.com](https://console.firebase.google.com), puis ton projet.
+2. Dans le menu de gauche, ouvre **Realtime Database**, onglet **Données**.
+3. Déplie le dossier `carnets` : chaque entrée, une suite de 43 caractères, correspond à un code. Leur nombre est le nombre de codes créés. S'ils deviennent trop nombreux pour être comptés à l'œil, le menu à trois points de l'onglet Données permet d'exporter le contenu en JSON.
+
+Ce nombre ne dit pas tout : deux appareils reliés par le même code ne comptent qu'une fois, un code créé puis abandonné compte quand même, et les personnes qui n'ont jamais créé de code n'apparaissent pas. Le contenu des carnets reste illisible : la console ne montre que du texte chiffré.
+
 ## En cas de problème
 
 - **« Synchronisation interrompue »** dès la création d'un code : les règles n'ont pas été publiées, ou l'adresse dans `config.js` n'est pas la bonne. Vérifie l'onglet Règles, puis l'adresse (sans rien après `.app`).

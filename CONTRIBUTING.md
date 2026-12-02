@@ -61,6 +61,21 @@ npm run sw                           # met à jour la liste des fichiers hors co
 npm test                             # tout vérifier, si tu as installé Playwright
 ```
 
+## Proposer un sujet de grand oral
+
+Les sujets sont dans `data/sujets.js`. Chaque corrigé suit la méthode du cours : une amorce, une introduction, un développement en deux parties de deux sous-parties, une conclusion.
+
+| Champ | Contenu |
+|---|---|
+| `amorce` | Un fait, une date ou une citation qui fait entrer dans le sujet. |
+| `intro` | L'introduction : définition des termes, cadre (période, espace, acteurs). |
+| `pb` | La problématique. |
+| `plan` | Deux parties `{ t, sp }` ; `sp` contient deux sous-parties. |
+| `conclusion` | La réponse à la problématique, puis une ouverture qui commence par « Ouverture : ». |
+| `refs`, `pieges`, `relances` | Au moins quatre références datées, deux pièges, trois questions du jury. |
+
+`node --test tests/donnees.test.mjs` vérifie ce format.
+
 ## Modifier le code
 
 - L'application est écrite en JavaScript simple, sans framework ni compilation : `index.html`, `styles.css`, `app.js` (écrans, navigation), et des modules à part : `seance.js` (calcul des séances), `questions.js` (fabrication des questions), `formats.js` (questions à écrire et leur correction), `suivi.js` (calculs du carnet), `graph.js` (graphiques), `synchro.js` et `synchronisation.js` (synchronisation par code, puis vue de l'application), `actualites.js` (cartes d'actualités). Une nouvelle fonction se range de préférence dans un module testable sans navigateur, comme `seance.js`, `questions.js` ou `suivi.js`.

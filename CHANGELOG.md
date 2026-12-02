@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.10.0, 2 décembre 2026
+
+Le grand oral suit la méthode du cours.
+
+- Exposé en cinq temps : le minuteur guide l'amorce, l'introduction (définitions, problématique, annonce du plan), les deux parties du développement et la conclusion.
+- Les 20 corrigés sont refaits au même format : amorce, introduction, deux parties de deux sous-parties, conclusion avec ouverture. Dix nouveaux sujets : Proche-Orient, chaîne de commandement, argent et puissance militaire, renseignement, drones, cyberespace, rôle de l'officier, rivalité sino-américaine, Russie, autonomie de l'armement.
+- Le jury compte un professeur et une autorité militaire ; la méthode et la grille d'évaluation reprennent les attentes du cours.
+- `docs/synchronisation.md` explique comment compter les codes de synchronisation dans la console Firebase.
+
 ## 1.9.1, 20 novembre 2026
 
 Suite du rangement, sans changement visible.
