@@ -98,6 +98,48 @@
       ],
       pied: 'Trajectoire hors pensions : 32,7 milliards en 2017, 50,5 en 2025, 57,1 en 2026, 63,4 prévus en 2027.',
       fiches: ['cm-budget26', 'cm-plf27', 'cm-programmes', 'pg-lpm', 'pg-lpm-actu']
+    },
+    niveaux: {
+      titre: 'Les niveaux de la guerre',
+      tete: ['Niveau politique', 'le président de la République et le Conseil de défense fixent les buts'],
+      colonnes: [
+        { titre: 'Concevoir', etapes: [
+          ['Niveau stratégique', 'le chef d\'état-major des armées commande les opérations et répartit les moyens'],
+          ['Niveau opératif', 'le commandant de la force conçoit et conduit la campagne sur le théâtre']] },
+        { titre: 'Combattre', etapes: [
+          ['Niveau tactique', 'les unités mènent les combats'],
+          ['Commandement à la française', 'effet majeur, subsidiarité, initiative']] }
+      ],
+      pied: 'Principes enseignés depuis Foch : liberté d\'action, concentration des efforts, économie des moyens.',
+      fiches: ['st-niveaux', 'st-foch', 'st-piliers']
+    },
+    ooda: {
+      titre: 'La boucle OODA de John Boyd',
+      tete: ['Le plus rapide impose son rythme', 'les résultats de l\'action relancent le cycle'],
+      colonnes: [
+        { titre: 'Comprendre', etapes: [
+          ['Observer', 'recueillir les informations sur la situation'],
+          ['S\'orienter', 'les interpréter selon son expérience et sa culture']] },
+        { titre: 'Agir', etapes: [
+          ['Décider', 'choisir une ligne d\'action'],
+          ['Agir', 'l\'exécuter, puis observer à nouveau']] }
+      ],
+      pied: 'Née de l\'étude des combats aériens de la guerre de Corée, l\'idée vaut du pilote de chasse au commandant d\'une campagne.',
+      fiches: ['st-boyd']
+    },
+    cercles: {
+      titre: 'Les cinq cercles de John Warden',
+      tete: ['Le commandement, au centre', 'cible prioritaire pour paralyser le système adverse'],
+      colonnes: [
+        { titre: 'Cercles intérieurs', etapes: [
+          ['Fonctions vitales', 'électricité, pétrole, alimentation'],
+          ['Infrastructures', 'routes, aérodromes, usines']] },
+        { titre: 'Cercles extérieurs', etapes: [
+          ['Population', 'quatrième cercle'],
+          ['Forces armées déployées', 'elles protègent les cercles intérieurs']] }
+      ],
+      pied: 'Chaque cercle est un centre de gravité ; Warden vise d\'abord le centre, quand Douhet visait le moral des populations.',
+      fiches: ['st-warden']
     }
   };
   var PAR_FICHE = {};

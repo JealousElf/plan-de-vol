@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.22.0, 2 décembre 2026
+
+- Nouveau pack « Officier, stratégie et tactique », 14 fiches vérifiées : les niveaux de la guerre, les principes enseignés depuis Foch, le commandement à la française, les principes du droit des conflits armés, le centre de gravité de Clausewitz, l'approche indirecte de Liddell Hart, la définition de la stratégie de Beaufre, Galula et la contre-insurrection, Billy Mitchell, les cinq cercles de Warden, la boucle OODA de Boyd, le rôle social de l'officier selon Lyautey, Vers l'armée de métier de De Gaulle, Ardant du Picq.
+- Trois nouveaux schémas : les niveaux de la guerre, la boucle OODA, les cinq cercles de Warden.
+
 ## 1.21.0, 2 décembre 2026
 
 - Nouveau pack « Commandement et budgets », 12 fiches vérifiées : le commandement territorial de l'armée de l'Air et de l'Espace, les brigades aériennes, le commandement des forces aériennes stratégiques, le commandement de la force et des opérations terrestres, les forces sous-marines, les préfets maritimes, le SGDSN, la DGRIS, les zones de défense et de sécurité, le budget des armées en 2026, le projet de budget pour 2027 et les quatre programmes de la mission Défense.
