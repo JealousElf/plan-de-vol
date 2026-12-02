@@ -16,8 +16,8 @@
     { id: 'amsud', nom: 'Amérique du Sud', b: [-95, -56, -30, 15], m: [-95, -60, -25, 13] },
     { id: 'oceanie', nom: 'Océanie', b: [108, -48, 180, 8], m: [112, -48, 180, -5] }
   ];
-  var CALQUES = [['', 'Aucune organisation'], ['otan', 'OTAN'], ['ue', 'Union européenne'], ['brics', 'BRICS'], ['ocs', 'OCS'], ['g20', 'G20'],
-    ['nuc', 'Puissances nucléaires'], ['aes', 'Alliance des États du Sahel']];
+  var CALQUES = [['', 'Aucun calque'], ['presence', 'Forces françaises présentes'], ['rafale', 'Clients du Rafale'], ['otan', 'OTAN'], ['ue', 'Union européenne'],
+    ['brics', 'BRICS'], ['ocs', 'OCS'], ['g20', 'G20'], ['nuc', 'Puissances nucléaires'], ['aes', 'Alliance des États du Sahel']];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var STATUTS = {   // les États dont le statut se discute
     TW: 'Statut disputé : la Chine la revendique ; la France, comme la plupart des États, ne la reconnaît pas comme État.',
@@ -34,7 +34,7 @@
   }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'-]/g, ' ').replace(/\s+/g, ' ').trim(); }
   /** Le texte échappé, avec les espaces insécables de la typographie française devant ; : ! ? */
-  function txt(s) { return esc(s).replace(/ ([;:!?])/g, '\u00a0$1'); }
+  function txt(s) { return esc(s).replace(/ ([;:!?])/g, '\u00a0$1').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0'); }
   function dateFr(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[3] === 1 ? '1er' : +m[3]) + ' ' + MOIS[+m[2] - 1] + ' ' + m[1] : ''; }
 
   /* ---------- données ---------- */
@@ -57,7 +57,25 @@
     for (k in O) if (Object.prototype.hasOwnProperty.call(O, k) && (' ' + O[k][1] + ' ').indexOf(' ' + code + ' ') >= 0) r.push([k, O[k][0]]);
     return r;
   }
-  function membres(org) { var o = pays().org[org]; return o ? o[1].split(' ') : []; }
+  function membres(org) {
+    var P = pays(), F = P.france || {}, o = P.org[org];
+    if (org === 'presence') return Object.keys(F.presence || {}).concat((F.souverainete || '').split(' ').filter(Boolean));
+    if (org === 'rafale') return Object.keys(F.rafale || {});
+    return o ? o[1].split(' ') : [];
+  }
+  /** Avec la France : les lignes du panneau, des alliances aux faits marquants. [] pour la France elle-même. */
+  function avecLaFrance(code) {
+    var F = pays().france || {}, r = [], e = info(code), otan, ue;
+    if (!e || code === 'FR') return r;
+    if (F.traites && F.traites[code]) r.push(F.traites[code]);
+    otan = membres('otan').indexOf(code) >= 0; ue = membres('ue').indexOf(code) >= 0;
+    if (otan || ue) r.push('Alliée de la France au sein ' + (otan && ue ? 'de l\'OTAN et de l\'Union européenne.' : otan ? 'de l\'OTAN.' : 'de l\'Union européenne.'));
+    if ((' ' + (F.accords || '') + ' ').indexOf(' ' + code + ' ') >= 0) r.push('Liée à la France par un accord de défense.');
+    if (F.presence && F.presence[code]) r.push(F.presence[code]);
+    if (!e.etat && e.parent === 'FR' && (' ' + (F.souverainete || '') + ' ').indexOf(' ' + code + ' ') >= 0) r.push('Des forces de souveraineté françaises y sont stationnées.');
+    if (F.rafale && Object.prototype.hasOwnProperty.call(F.rafale, code)) r.push('Client du Rafale' + (F.rafale[code] ? ' : ' + F.rafale[code].charAt(0).toLowerCase() + F.rafale[code].slice(1) : '.'));
+    return r.concat((F.faits && F.faits[code]) || []);
+  }
   /** Tous les pays et territoires, triés par nom : [[code, nom], ...]. */
   function liste() {
     var P = pays(), r = [], k;
@@ -191,10 +209,12 @@
   function legende(calque) {
     var n = membres(calque).length, nom = '';
     CALQUES.forEach(function (c) { if (c[0] === calque) nom = c[1]; });
-    if (!calque) return 'Survole un pays, ou touche-le sur téléphone, pour voir son drapeau, ses dirigeants, l\'actualité et les fiches qui en parlent.';
+    if (!calque) return 'Survole un pays, ou touche-le sur téléphone, pour voir son drapeau, ses dirigeants, sa relation avec la France, l\'actualité et les fiches qui en parlent.';
     if (calque === 'nuc') return 'En couleur, les ' + n + ' puissances nucléaires déclarées ; Israël, qui n\'a jamais déclaré son arsenal, est hachuré.';
     if (calque === 'ue') return 'En couleur, les ' + n + ' États membres de l\'Union européenne.';
     if (calque === 'aes') return 'En couleur, les ' + n + ' États de l\'Alliance des États du Sahel.';
+    if (calque === 'presence') return 'En couleur, les pays où servent les forces françaises citées dans les fiches (bases de Djibouti et d\'Abou Dhabi, missions de l\'OTAN en Estonie et en Roumanie, FINUL au Liban, Chammal en Irak) et l\'outre-mer, où stationnent les forces de souveraineté.';
+    if (calque === 'rafale') return 'En couleur, les ' + n + ' clients étrangers du Rafale.';
     return 'En couleur, les ' + n + ' membres ' + (calque === 'otan' || calque === 'ocs' ? 'de l\'' : 'du ') + nom + '.';
   }
   function depuis(iso) { return DATA.actualites && DATA.actualites.depuis ? DATA.actualites.depuis(iso) : ''; }
@@ -213,6 +233,8 @@
     a = organisations(code);
     if (a.length) h += '<p class="pays-orgs">' + a.map(function (x) { return '<span>' + esc(x[1]) + '</span>'; }).join('') + '</p>';
     if (P.retenir[code]) h += '<h4>À retenir</h4><ul class="pays-retenir">' + P.retenir[code].map(function (t) { return '<li>' + txt(t) + '</li>'; }).join('') + '</ul>';
+    a = avecLaFrance(code);
+    if (a.length) h += '<h4>Avec la France</h4><ul class="pays-retenir pays-france">' + a.map(function (t) { return '<li>' + txt(t) + '</li>'; }).join('') + '</ul>';
     a = actusDe(code, o.news);
     if (a.length) {
       h += '<h4>Dans l\'actualité</h4><ul class="pays-actu">' + a.map(function (x) {
@@ -232,7 +254,7 @@
     REGIONS.forEach(function (r) { h += '<button type="button" data-carte-region="' + r.id + '" aria-pressed="' + (r.id === e.region) + '">' + r.nom + '</button>'; });
     h += '</div></div><div class="carte-outils"><input class="champ" id="carte-q" type="search" list="carte-liste" placeholder="Chercher un pays" aria-label="Chercher un pays sur la carte" autocomplete="off" spellcheck="false">' +
       '<datalist id="carte-liste">' + liste().map(function (x) { return '<option value="' + esc(x[1]) + '"></option>'; }).join('') + '</datalist>' +
-      '<select id="carte-calque" aria-label="Colorier les membres d\'une organisation">' + CALQUES.map(function (c) {
+      '<select id="carte-calque" aria-label="Calque : colorier des pays">' + CALQUES.map(function (c) {
         return '<option value="' + c[0] + '"' + (c[0] === e.calque ? ' selected' : '') + '>' + c[1] + '</option>';
       }).join('') + '</select></div>';
     h += '<div class="carte-corps"><div class="carte-fond">' + svg(e) + '<span class="carte-bulle" hidden></span></div>' +
@@ -439,7 +461,7 @@
   }
 
   DATA.cartes = { REGIONS: REGIONS, CALQUES: CALQUES, info: info, chefs: chefs, organisations: organisations, membres: membres, liste: liste, chercher: chercher,
-    cite: cite, actusDe: actusDe, fichesDe: fichesDe, projeter: projeter, cadre: cadre, regionDe: regionDe, svg: svg, legende: legende,
+    cite: cite, actusDe: actusDe, fichesDe: fichesDe, avecLaFrance: avecLaFrance, projeter: projeter, cadre: cadre, regionDe: regionDe, svg: svg, legende: legende,
     panneau: panneau, bloc: function (e) { return bloc(e || etat()); }, etat: function () { return E; }, brancher: brancher,
     situation: situation, cadreSituation: cadreSituation, remplir: remplir, a: function (id) { return !!(DATA.situations && DATA.situations[id] && DATA.monde); } };
 })(typeof window !== 'undefined' ? window : globalThis);

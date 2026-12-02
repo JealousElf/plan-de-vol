@@ -36,7 +36,7 @@ test('tout est mis en cache à l\'installation, puis l\'application marche hors 
 
   // un drapeau vu en ligne est gardé à part, pour rester visible hors connexion et d'une version à l'autre
   const drapeau = () => page.waitForFunction(() => { const i = document.querySelector('#carte-pays img.drapeau'); return i && i.complete && i.naturalWidth > 0; });
-  await page.goto(env.url + '#accueil');
+  await page.goto(env.url + '#atlas');
   await page.fill('#carte-q', 'France');
   await drapeau();
   assert.ok(await page.evaluate(async () => (await (await caches.open('pdv-drapeaux')).keys()).some((r) => /\/carte\/drapeaux\/fr\.svg$/.test(r.url))));
@@ -53,8 +53,10 @@ test('tout est mis en cache à l\'installation, puis l\'application marche hors 
   // un pack par fichier data/*.js chargé par la page, sujets mis à part
   const packs = (readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/src="data\/(?!sujets)[^"]+\.js"/g) || []).length;
   assert.deepEqual(etat, { packs, b612: true, spectral: true, enLigne: false });
+  await page.click('#nav a[href="#atlas"]');
   await page.fill('#carte-q', 'France');
   await drapeau();
+  await page.click('#nav a[href="#accueil"]');
   await page.click('[data-a="jour"]');
   await jusquAuxChoix(page);
   await repondre(page, false);

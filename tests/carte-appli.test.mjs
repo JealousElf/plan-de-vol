@@ -11,9 +11,12 @@ const ORDI = { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 };
 const panneau = (page, motif) => page.waitForFunction((m) => new RegExp(m).test(document.getElementById('carte-pays').textContent), motif.source);
 const drapeauCharge = (page) => page.waitForFunction(() => { const i = document.querySelector('#carte-pays img.drapeau'); return i && i.complete && i.naturalWidth > 0; });
 
-test('carte de l\'accueil : le survol montre le pays, le clic le garde, les régions et les organisations se choisissent', async () => {
+const versAtlas = async (page) => { await page.click('#nav a[href="#atlas"]'); await page.waitForSelector('#carte .carte-svg'); };
+
+test('carte de l\'Atlas : le survol montre le pays, le clic le garde, les régions et les calques se choisissent', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
-  await page.waitForSelector('#carte .carte-svg');
+  assert.equal(await page.locator('#carte').count(), 0, 'la carte n\'est plus sur l\'accueil');
+  await versAtlas(page);
   assert.match(await texte(page, '#carte-pays'), /^Survole un pays/);
 
   await page.locator('#carte path[data-p="FR"]').hover();
@@ -47,17 +50,16 @@ test('carte de l\'accueil : le survol montre le pays, le clic le garde, les rég
   assert.equal(await page.locator('#carte [data-carte-region="asie"]').getAttribute('aria-pressed'), 'true', 'la carte se recadre sur le pays cherché');
   assert.match(await page.locator('#carte path[data-p="JP"]').getAttribute('class'), /choisi/);
 
-  // l'état de la carte survit à un nouvel affichage de l'accueil
+  // l'état de la carte survit à un changement d'onglet
   await page.click('#nav a[href="#fiches"]');
-  await page.click('#nav a[href="#accueil"]');
-  await page.waitForSelector('#carte .carte-svg');
+  await versAtlas(page);
   assert.equal(await page.locator('#carte-calque').inputValue(), 'otan');
   assert.match(await texte(page, '#carte-pays'), /Sanae Takaichi/);
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });
 
-test('carte de l\'accueil : les titres d\'actualité qui citent le pays, et ses fiches, qui s\'ouvrent', async () => {
+test('carte de l\'Atlas : les titres d\'actualité qui citent le pays, et ses fiches, qui s\'ouvrent', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
   const il = (h) => new Date(Date.now() - h * 3600000).toISOString();
   const a = (t, u, h) => ({ t, u, s: 'Média', th: 'int', d: il(h) });
@@ -67,6 +69,7 @@ test('carte de l\'accueil : les titres d\'actualité qui citent le pays, et ses 
   }) }));
   await page.reload();
   await page.waitForSelector('.news-carte');
+  await versAtlas(page);
   await page.fill('#carte-q', 'Japon');
   await panneau(page, /Dans l'actualité/);
   assert.deepEqual(await page.locator('#carte-pays .pays-actu a').evaluateAll((l) => l.map((x) => x.getAttribute('href'))), ['https://exemple.fr/2', 'https://exemple.fr/1']);
@@ -80,9 +83,9 @@ test('carte de l\'accueil : les titres d\'actualité qui citent le pays, et ses 
   await contexte.close();
 });
 
-test('carte de l\'accueil sur téléphone : un pays se touche, la bulle reste cachée', async () => {
+test('carte de l\'Atlas sur téléphone : un pays se touche, la bulle reste cachée', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, { hasTouch: true });
-  await page.waitForSelector('#carte .carte-svg');
+  await versAtlas(page);
   await page.locator('#carte path[data-p="UA"]').tap();
   await panneau(page, /Volodymyr Zelensky/);
   assert.equal(await page.locator('#carte .carte-bulle').isHidden(), true);
@@ -106,7 +109,7 @@ test('fiches : la carte de situation se dessine quand on déplie la fiche, et pe
   assert.equal(await fiche.locator('.situation svg text').count(), 3);
 
   await page.evaluate(() => { window.location.hash = '#accueil'; });
-  await page.waitForSelector('#carte');
+  await page.waitForSelector('h1.page-t');
   await page.evaluate(() => window.PDV.test.lancer('avance', [{ id: 'af-djibouti', fmt: 'decouverte' }, { id: 'ci-hugo', fmt: 'decouverte' }]));
   await page.waitForSelector('.situation svg');
   assert.match(await page.locator('.situation svg').getAttribute('aria-label'), /Djibouti/);
@@ -126,6 +129,55 @@ test('fiches : le schéma de la chaîne de commandement accompagne la fiche du c
   assert.equal(await schema.locator('.schema-col').count(), 2);
   assert.match(await texte(page, '#liste details[open] .schema-tete'), /^Conseil de défense et de sécurité nationale/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
+test('carte de l\'Atlas : la relation avec la France et le calque des forces françaises', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
+  await versAtlas(page);
+  await page.fill('#carte-q', 'Djibouti');
+  await panneau(page, /Avec la France.*Environ 1\s500 militaires français/);
+  await page.fill('#carte-q', 'Grèce');
+  await panneau(page, /Alliée de la France au sein de l'OTAN et de l'Union européenne\.Client du Rafale\./);
+  await page.selectOption('#carte-calque', 'presence');
+  const presents = await page.evaluate(() => [...new Set([...document.querySelectorAll('#carte .membre')].map((e) => e.getAttribute('data-p')))].sort());
+  assert.deepEqual(presents, ['AE', 'DJ', 'EE', 'GF', 'GP', 'IQ', 'LB', 'MQ', 'NC', 'PF', 'RE', 'RO', 'YT']);
+  await page.selectOption('#carte-calque', 'rafale');
+  assert.equal(await texte(page, '#carte-legende'), 'En couleur, les 8 clients étrangers du Rafale.');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
+test('organigramme : de l\'Élysée aux grands commandements, une case s\'ouvre et mène aux fiches', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.click('#nav a[href="#atlas"]');
+  await page.click('[data-a="atlas"][data-v="orga"]');
+  await page.waitForSelector('#organigramme');
+  assert.equal(await page.locator('#organigramme [data-orga]').count(), await page.evaluate(() => Object.keys(window.PDV.organigramme.CASES).length));
+  assert.equal(await page.locator('#organigramme .org-detail:not([hidden])').count(), 0);
+  await page.click('[data-orga="ctaae"]');
+  await page.waitForSelector('#org-ctaae:not([hidden])');
+  assert.match(await texte(page, '#org-ctaae'), /Bordeaux-Mérignac.*septembre 2023/);
+  await page.click('[data-orga="cde"]');
+  await page.waitForSelector('#org-cde:not([hidden])');
+  assert.equal(await page.locator('#org-ctaae').isHidden(), true, 'une seule case ouverte à la fois');
+  await page.click('#org-cde [data-a="fiche-voir"]');
+  await page.waitForSelector('#liste details[open]');
+  assert.equal(await page.evaluate(() => window.location.hash), '#fiches');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
+test('fiches : « Pour aller plus loin » ouvre l\'article Wikipédia vérifié quand la fiche en donne l\'adresse', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.evaluate(() => window.PDV.test.lancer('avance', [{ id: 'af-cfa', fmt: 'decouverte' }, { id: 'ci-hugo', fmt: 'decouverte' }]));
+  await page.waitForSelector('.plus-wiki a', { state: 'attached' });
+  assert.equal(await page.locator('.plus-wiki a').getAttribute('href'), 'https://fr.wikipedia.org/wiki/Franc_CFA');
+  await page.click('[data-a="suite"]');
+  await page.waitForFunction(() => /Hugo/.test(document.querySelector('.plus-wiki a').getAttribute('href')));
+  assert.match(await page.locator('.plus-wiki a').getAttribute('href'), /^https:\/\/fr\.wikipedia\.org\/w\/index\.php\?search=/);
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });

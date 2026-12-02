@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.20.0, 2 décembre 2026
+
+- Nouvel onglet « Atlas », entre Fiches et Grand oral, qui réunit la carte du monde (retirée de l'accueil, qui retrouve sa disposition d'avant) et un organigramme des armées.
+- Organigramme interactif, de l'Élysée aux grands commandements : président, Conseil de défense, Premier ministre, ministre, chef d'état-major des armées, centre des opérations, opérations spéciales et cyberdéfense, renseignement, DGA, SGA, armée de Terre, Marine nationale, et l'armée de l'Air et de l'Espace en détail (état-major et brigades, CDAOA, CFAS, Commandement de l'espace, commandement territorial, ressources humaines, CEAM, École de l'air et de l'espace). Chaque case s'ouvre pour dire qui la dirige, où elle siège, ce qu'elle fait, et mène aux fiches.
+- Carte du monde : une rubrique « Avec la France » dans le panneau de chaque pays concerné (traités de défense, alliance dans l'OTAN ou l'Union européenne, accords de défense, forces françaises présentes, clients du Rafale, faits marquants tirés des fiches), et deux calques : forces françaises présentes, clients du Rafale.
+- Correction : le commandement des forces aériennes a été remplacé en septembre 2023 par le commandement territorial de l'armée de l'Air et de l'Espace ; la fiche « Les grands commandements » est mise à jour.
+- Correction : dans les 107 fiches ajoutées depuis la 1.11.0, « Pour aller plus loin : Wikipédia » ouvrait une page de recherche ; le lien mène désormais directement à l'article vérifié.
+
 ## 1.19.0, 2 décembre 2026
 
 - Schémas dans quatorze fiches : la chaîne de commandement, avec la chaîne opérationnelle (employer les forces) et la chaîne organique (les préparer), dans les sept fiches sur le président, le Gouvernement, le Conseil de défense, le ministre, le chef d'état-major des armées, les chefs d'état-major d'armée et le centre des opérations ; les deux composantes de la dissuasion ; la composition du Conseil de sécurité ; l'organisation de l'OTAN. Chaque schéma reprend les faits de ses fiches.

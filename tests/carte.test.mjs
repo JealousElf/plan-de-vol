@@ -9,7 +9,7 @@ const lire = (f) => readFileSync(new URL(f, racine), 'utf8');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of readdirSync(new URL('data/', racine)).filter((f) => f.endsWith('.js') && f !== 'sujets.js').sort()) vm.runInContext(lire('data/' + f), ctx);
-for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js', 'schemas.js']) vm.runInContext(lire(f), ctx);
+for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js', 'schemas.js', 'organigramme.js']) vm.runInContext(lire(f), ctx);
 const { monde: M, pays: P, cartes: C, situations: S } = ctx.PDV;
 const nu = (x) => JSON.parse(JSON.stringify(x));   // les tableaux nés dans le contexte vm n'ont pas le même prototype
 const codesCarte = [...new Set([...Object.keys(M.d), ...Object.keys(M.pts)])];
@@ -228,4 +228,42 @@ test('schémas : chaque schéma va à des fiches existantes, une seule fois chac
   }
   assert.equal(sch.html('ci-hugo'), '');
   assert.match(sch.html('og-cema'), /Chef d&#39;état-major des armées<\/b><span>commande les opérations/);
+});
+
+test('avec la France : alliances, accords, forces présentes, Rafale et faits, sans doublon avec « à retenir »', () => {
+  const F = P.france;
+  assert.deepEqual(nu(C.avecLaFrance('FR')), []);
+  assert.deepEqual(nu(C.avecLaFrance('GR')), ['Alliée de la France au sein de l\'OTAN et de l\'Union européenne.', 'Client du Rafale.']);
+  assert.deepEqual(nu(C.avecLaFrance('AE')), ['Liée à la France par un accord de défense.', F.presence.AE, 'Client du Rafale : 80 appareils, le plus gros contrat.']);
+  assert.equal(C.avecLaFrance('DE')[0], F.traites.DE);
+  assert.deepEqual(nu(C.avecLaFrance('GF')), ['Des forces de souveraineté françaises y sont stationnées.']);
+  assert.deepEqual(nu(C.membres('rafale')).sort(), ['AE', 'EG', 'GR', 'HR', 'ID', 'IN', 'QA', 'RS']);
+  assert.deepEqual(nu(C.membres('presence')).sort(), ['AE', 'DJ', 'EE', 'GF', 'GP', 'IQ', 'LB', 'MQ', 'NC', 'PF', 'RE', 'RO', 'YT']);
+  const textes = [...Object.values(F.traites), ...Object.values(F.presence), ...Object.values(F.rafale).filter(Boolean), ...Object.values(F.faits).flat()];
+  for (const t of textes) { assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, t); assert.match(t, /\.$/, t); }
+  for (const c of [...Object.keys(F.traites), ...Object.keys(F.presence), ...Object.keys(F.rafale), ...Object.keys(F.faits), ...F.accords.split(' ')]) assert.ok(P.etats[c], c);
+  for (const [c, l] of Object.entries(P.retenir)) for (const t of l) assert.ok(!C.avecLaFrance(c).includes(t), c + ' : en double');
+  assert.match(C.panneau('DJ'), /<h4>Avec la France<\/h4>/);
+});
+
+test('organigramme : un arbre sans orpheline, des fiches existantes, l\'armée de l\'Air et de l\'Espace en détail', () => {
+  const O = ctx.PDV.organigramme, K = Object.keys(O.CASES), vues = [];
+  (function parcourir(id) { vues.push(id); (O.CASES[id].e || []).forEach(parcourir); })(O.RACINE);
+  assert.deepEqual([...vues].sort(), [...K].sort(), 'chaque case est atteinte une fois depuis la racine');
+  assert.equal(new Set(vues).size, vues.length);
+  for (const k of K) {
+    const c = O.CASES[k];
+    assert.ok(c.t && c.r.length, k);
+    for (const id of c.f || []) assert.ok(FICHES[id], k + ' : ' + id);
+    for (const t of [c.t, c.s, c.q, c.ou, ...c.r].filter(Boolean)) assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, k + ' : ' + t);
+    if (k !== O.RACINE) assert.ok(O.parent(k), k);
+  }
+  assert.deepEqual(nu(O.CASES.aae.e), ['emaae', 'cdaoa', 'cfas', 'cde', 'ctaae', 'drhaae', 'ceam', 'eae']);
+  assert.ok(O.CASES.aae.e.every((k) => O.CASES[k].air), 'la branche Air est mise en avant');
+  assert.ok(!K.some((k) => O.CASES[k].s === 'CFA'), 'le commandement des forces aériennes a disparu en 2023');
+  assert.match(O.detail('ctaae'), /septembre 2023/);
+  assert.match(O.detail('cema'), /<b>Qui<\/b>Général d&#39;armée aérienne Fabien Mandon/);
+  assert.match(O.detail('cde'), /data-a="fiche-voir" data-id="ae-cde"/);
+  assert.equal(O.MAJ, '2026-12-02');
+  assert.match(O.arbre({ ouvert: 'cdaoa' }), /aria-expanded="true"/);
 });

@@ -37,7 +37,7 @@ test('séance : rien n\'enchaîne tout seul par défaut, « En savoir plus » s\
   assert.equal(await plus.locator('.plus-corps').isVisible(), false);
   await plus.locator('summary').click();
   assert.ok(await plus.locator('.plus-corps').isVisible());
-  assert.match(await plus.locator('.plus-wiki a').getAttribute('href'), /^https:\/\/fr\.wikipedia\.org\/w\/index\.php\?search=/);
+  assert.match(await plus.locator('.plus-wiki a').getAttribute('href'), /^https:\/\/fr\.wikipedia\.org\/(w\/index\.php\?search=|wiki\/)/);
   assert.equal(await plus.locator('.plus-wiki a').getAttribute('target'), '_blank');
   await page.waitForTimeout(1200);
   assert.equal(await page.locator('.feuille.ok').count(), 1);

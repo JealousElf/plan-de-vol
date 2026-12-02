@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.19.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.20.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -165,7 +165,8 @@
 
   /* ---------- actualités de l'accueil (actualites.js) ---------- */
   var NEWS = DATA.actualites.suivre(function () { return page() === 'accueil' && !S.ses && !S.frise && !S.choix; });
-  if (DATA.cartes) DATA.cartes.brancher(function () { return page() === 'accueil' && !S.ses && !S.frise && !S.choix; });
+  if (DATA.cartes) DATA.cartes.brancher(function () { return page() === 'atlas' && S.atlas !== 'orga' && !S.ses && !S.frise && !S.choix; });
+  if (DATA.organigramme) DATA.organigramme.brancher();
 
   /* ---------- pack d'actualité servi comme fichier, et fonctionnement hors connexion ---------- */
   function chargerActu() {
@@ -236,7 +237,7 @@
   function indexPause(items) { return SEA.indexPause(items); }
 
   /* ---------- état de l'interface ---------- */
-  var S = { ses: null, frise: null, choix: null, oral: null, tirage: null, msg: null, raz: false, couper: false, haut: false, fiches: { pack: null, q: '', st: '' } };
+  var S = { ses: null, frise: null, choix: null, oral: null, tirage: null, msg: null, raz: false, couper: false, haut: false, fiches: { pack: null, q: '', st: '' }, atlas: 'carte' };
   var chrono = { id: 0, fin: 0, dur: 0, auto: 0 };
 
   /* La séance du jour (et la séance d'avance) est gardée jusqu'au soir dans la progression, donc synchronisée :
@@ -454,7 +455,11 @@
   function boutonFlag(f) {
     return '<a class="lien" data-a="flag" data-lien data-id="' + esc(f.id) + '" href="' + esc(lienSignalement(f)) + '" target="_blank" rel="noopener">Signaler une erreur</a>';
   }
-  function wikipedia(f) { return 'https://fr.wikipedia.org/w/index.php?search=' + encodeURIComponent(f.w || f.t); }
+  /** Le lien Wikipédia : l'article vérifié quand la fiche donne son adresse, sinon une recherche sur le nom donné ou le titre. */
+  function wikipedia(f) {
+    if (/^https:\/\/fr\.wikipedia\.org\/wiki\/[^\s"<>]+$/.test(f.w || '')) return f.w;
+    return 'https://fr.wikipedia.org/w/index.php?search=' + encodeURIComponent(f.w || f.t);
+  }
   function plusHtml(f) {
     return '<details class="plus"><summary data-a="plus" data-lien><span class="plus-signe" aria-hidden="true"></span>En savoir plus</summary><div class="plus-corps">' +
       (f.c ? '<p>' + esc(f.c) + '</p>' : '') + '<p class="plus-wiki"><a data-a="lien" data-lien href="' + esc(wikipedia(f)) + '" target="_blank" rel="noopener">' +
@@ -594,18 +599,8 @@
       }
       h += '</div>';
     }
-    h += '</div>';
+    h += NEWS.bloc();
 
-    var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
-    h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
-    h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
-    h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
-    h += '<a class="strip" href="#oral"><b>Grand oral</b><span class="desc">Deux sujets au choix, ' + P.set.prep + ' min de préparation, exposé, questions</span><span class="meta">' + (dernier ? 'Dernier ' + dernier.total + ' / 20' : '') + '</span></a>';
-    h += '</div></div>';
-
-    h += DATA.cartes ? DATA.cartes.bloc() : '';
-
-    h += '<div class="pile">' + NEWS.bloc();
     h += '<div class="bloc"><h2>Check-list de maîtrise</h2>';
     parTheme().forEach(function (t) {
       h += '<p class="groupe">' + esc(t.nom) + '</p>';
@@ -615,7 +610,13 @@
     });
     h += '</div></div>';
 
-    h += '<div class="pile">';
+    var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
+    h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
+    h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
+    h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
+    h += '<a class="strip" href="#oral"><b>Grand oral</b><span class="desc">Deux sujets au choix, ' + P.set.prep + ' min de préparation, exposé, questions</span><span class="meta">' + (dernier ? 'Dernier ' + dernier.total + ' / 20' : '') + '</span></a>';
+    h += '</div>';
+
     var sr = serie(), d = auj(), sept = [], maxJ = 0, i;
     for (i = 6; i >= 0; i--) {
       var x = P.days[d - i], n = x ? x.n || 0 : 0;
@@ -629,6 +630,17 @@
     } else if (Object.keys(P.days).length) h += '<p class="note">Aucune séance depuis une semaine. <a href="#carnet">Ouvrir le carnet</a></p>';
     else h += '<p class="note">Aucune séance pour l\'instant : le carnet se remplit dès la première.</p>';
     return h + '</div></div></section>';
+  }
+
+  /* ---------- atlas : carte du monde et organigramme ---------- */
+  function atlas() {
+    var vue = S.atlas === 'orga' ? 'orga' : 'carte', h = '<section class="pile vaste atlas"><h1 class="page-t">Atlas</h1>';
+    h += '<div class="onglets themes">' + [['carte', 'Carte du monde'], ['orga', 'Organigramme des armées']].map(function (o) {
+      return '<button data-a="atlas" data-v="' + o[0] + '" aria-pressed="' + (vue === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+    if (vue === 'carte') h += DATA.cartes ? DATA.cartes.bloc() : '';
+    else h += DATA.organigramme ? DATA.organigramme.bloc() : '';
+    return h + '</section>';
   }
 
   /* ---------- séance ---------- */
@@ -1254,7 +1266,7 @@
   }
 
   /* ---------- navigation ---------- */
-  var PAGES = { accueil: accueil, fiches: fiches, oral: oralPage, carnet: carnet, reglages: reglages };
+  var PAGES = { accueil: accueil, fiches: fiches, atlas: atlas, oral: oralPage, carnet: carnet, reglages: reglages };
   function page() { var h = (window.location.hash || '').replace('#', ''); return PAGES[h] ? h : 'accueil'; }
   function rendre() {
     var h, focus = false, p = page();
@@ -1344,6 +1356,7 @@
       if (page() !== 'fiches') window.location.hash = '#fiches'; else rendre();
     },
     fst: function (b) { S.fiches.st = b.getAttribute('data-s') || ''; rendre(); },
+    atlas: function (b) { S.atlas = b.getAttribute('data-v'); rendre(); },
     'frise-tap': function (b) {
       var c = S.frise && S.frise.cur; if (!c || c.valide) return;
       var id = b.getAttribute('data-id'), i = c.ordre.indexOf(id);
