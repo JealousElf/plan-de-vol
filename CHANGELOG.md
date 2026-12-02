@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.14.0, 2 décembre 2026
+
+- Nouveau pack « Afrique : acteurs et enjeux » dans le thème Géopolitique : 19 fiches sur la démographie, l'intangibilité des frontières, l'Union africaine, l'Alliance des États du Sahel, le JNIM et l'offensive d'avril 2026 au Mali, les dirigeants du Mali, du Burkina Faso et du Niger, le passage de Wagner à l'Africa Corps, les soutiens étrangers dans la guerre du Soudan, les minerais de la RDC, Khalifa Haftar et la Libye, le barrage de la Renaissance, le discours de Ouagadougou, le franc CFA, le sommet Africa Forward de Nairobi, Djibouti, la Chine et la Russie en Afrique.
+
 ## 1.13.0, 2 décembre 2026
 
 - Nouveau pack « Grandes puissances et forums » dans le thème Géopolitique : 23 fiches sur les États-Unis (élections de mi-mandat de 2026, budget militaire, Dôme d'or, département de la Guerre, doctrine Monroe), la Chine (Xi Jinping, Taïwan, marine, arsenal nucléaire, mer de Chine), la Russie (ministre de la Défense, soldats nord-coréens, économie de guerre), l'Inde, le Quad, le Japon, la Turquie, le Brésil, le Royaume-Uni, l'Allemagne, le G7 et l'Organisation de coopération de Shanghai.
