@@ -104,13 +104,15 @@ test('séance du jour : d\'abord la lecture des nouvelles fiches, puis le quiz, 
 
 test('séance du jour : le quiz tient en 20 questions, les révisions passent avant les nouvelles fiches', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
-  await semer(page, { neu: 20 });   // une quarantaine de révisions dues, 13 nouvelles fiches encore prévues aujourd'hui
-  assert.match(await texte(page, '.bloc.seance .chiffres'), /^5 nouvelles fiches à lire, puis un quiz de 20 questions/);
+  // une quarantaine de révisions dues, 13 nouvelles fiches encore prévues aujourd'hui ; sans date d'oral, le minimum
+  // est de trois nouvelles fiches par jour, quel que soit le nombre de fiches
+  await semer(page, { neu: 20, oral: null });
+  assert.match(await texte(page, '.bloc.seance .chiffres'), /^3 nouvelles fiches à lire, puis un quiz de 20 questions/);
   const notes = await page.locator('.bloc.seance .note').allTextContents();
-  assert.ok(notes.includes('Les révisions passent d\'abord : 5 nouvelles fiches aujourd\'hui au lieu de 13.'), notes.join(' | '));
+  assert.ok(notes.includes('Les révisions passent d\'abord : 3 nouvelles fiches aujourd\'hui au lieu de 13.'), notes.join(' | '));
   assert.ok(notes.some((n) => /^\d+ autres révisions attendent : tu pourras les faire après le quiz, sinon elles reviendront demain\.$/.test(n)), notes.join(' | '));
   await page.click('[data-a="jour"]');
-  for (let k = 0; k < 5; k++) await page.click('.bas [data-a="suite"]');
+  for (let k = 0; k < 3; k++) await page.click('.bas [data-a="suite"]');
   await page.waitForSelector('.pause-quiz');
   await page.click('.bas [data-a="suite"]');
   await page.waitForSelector('.compte');

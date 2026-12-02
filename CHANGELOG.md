@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.12.0, 2 décembre 2026
+
+- Nouveau pack « ONU, Union européenne et OTAN » dans le thème Géopolitique : 26 fiches sur le Conseil de sécurité et le veto, le secrétaire général et sa succession, le chapitre VII, la responsabilité de protéger, les cours de La Haye, les dirigeants de l'Union, la Boussole stratégique, les instruments de financement de la défense, l'élargissement, le traité de Lisbonne, l'OTAN (secrétaire général, commandements, Concept stratégique, article 4, flanc est, sommet d'Ankara).
+
 ## 1.11.0, 2 décembre 2026
 
 Premier lot de fiches sur les nouveaux thèmes de l'oral.
