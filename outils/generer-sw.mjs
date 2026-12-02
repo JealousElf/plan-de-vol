@@ -8,14 +8,16 @@ import { fileURLToPath } from 'node:url';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Fichiers mis en cache à l'installation. data/actu.json n'en fait pas partie : il est relu sur le réseau à chaque lancement. */
+/** Fichiers mis en cache à l'installation. data/actu.json n'en fait pas partie : il est relu sur le réseau à chaque lancement.
+    Les drapeaux non plus (1,6 Mo) : sw.js les garde au fil des consultations, dans un cache qui survit aux mises à jour. */
 export function fichiers() {
   const lister = (dossier, garder) => readdirSync(join(racine, dossier)).filter(garder).sort().map((f) => dossier + '/' + f);
   return [
-    'index.html', 'styles.css', 'config.js', 'app.js', 'suivi.js', 'formats.js', 'seance.js', 'questions.js', 'graph.js', 'synchro.js', 'synchronisation.js', 'actualites.js', 'manifest.webmanifest',
+    'index.html', 'styles.css', 'config.js', 'app.js', 'suivi.js', 'formats.js', 'seance.js', 'questions.js', 'graph.js', 'synchro.js', 'synchronisation.js', 'actualites.js', 'cartes.js', 'manifest.webmanifest',
     ...lister('fonts', (f) => /\.(css|woff2)$/.test(f)),
     ...lister('icons', (f) => /\.png$/.test(f)),
     ...lister('data', (f) => /\.js$/.test(f)),
+    ...lister('carte', (f) => /\.js$/.test(f)),
   ];
 }
 

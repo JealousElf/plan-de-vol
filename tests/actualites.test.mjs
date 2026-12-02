@@ -89,6 +89,14 @@ test('choisir : les histoires reprises par plusieurs médias d\'abord, deux par 
   assert.equal(new Set(r.articles.map((a) => a.u)).size, 5);
   assert.ok(!r.articles.some((a) => /kiev/.test(a.u) && a.u !== 'https://lemonde.fr/ukraine-kiev'), 'une seule carte par histoire');
   assert.ok(r.detail[0].une && r.detail[0].groupe.length === 3);
+  // le fil : les autres histoires, une par groupe, des plus récentes aux plus anciennes, sans celles des cartes ni les faits divers
+  const pris = new Set(r.articles.map((x) => x.u));
+  assert.ok(r.fil.length > 10 && r.fil.length <= 60);
+  assert.ok(r.fil.every((x) => !pris.has(x.u) && Object.keys(x).join() === 't,u,s,th,d'));
+  assert.ok(!r.fil.some((x) => /kiev/.test(x.u)), 'l\'histoire de Kiev est déjà en carte : ses reprises ne sont pas dans le fil');
+  assert.deepEqual(r.fil.map((x) => Date.parse(x.d)), r.fil.map((x) => Date.parse(x.d)).sort((x, y) => y - x));
+  const divers = choisir([{ flux: { s: 'S', th: 'int' }, items: [art('Football : la finale de la Ligue des champions ce soir', 'https://s.fr/1', 1)] }], MAINTENANT);
+  assert.equal(divers.fil.length, 0, 'pas de fait divers dans le fil');
 });
 
 test('les flux sont en https, chaque thème a plusieurs sources, et deux pages « à la une » signalent l\'importance', () => {
@@ -128,6 +136,9 @@ test('news.json : seuls les articles complets sont gardés, cinq au plus ; un fi
   const bon = (i) => ({ t: 'Titre ' + i, u: 'https://exemple.fr/' + i, s: 'Source' });
   const r = A.lire({ maj: '2026-11-14T11:00:00Z', articles: [{ t: '', u: 'https://x.fr', s: 'S' }, { t: 'T', u: 'http://x.fr', s: 'S' }, ...[1, 2, 3, 4, 5, 6].map(bon)] });
   assert.deepEqual(r.articles.map((a) => a.t), ['Titre 1', 'Titre 2', 'Titre 3', 'Titre 4', 'Titre 5']);
+  assert.deepEqual(r.fil, [], 'ancien fichier sans fil : un fil vide');
+  const f = A.lire({ articles: [], fil: [{ t: '', u: 'https://x.fr', s: 'S' }, ...Array.from({ length: 90 }, (_, i) => bon(i))] });
+  assert.equal(f.fil.length, 80, 'le fil garde 80 titres complets au plus');
   assert.equal(A.lire({ articles: 'non' }), null);
   assert.equal(A.lire(null), null);
   assert.match(A.bloc(null), /Chargement des actualités/);

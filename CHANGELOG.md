@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.17.0, 2 décembre 2026
+
+- Nouvelle carte du monde sur l'accueil. Au survol de la souris (au toucher sur téléphone), chaque pays montre son drapeau, sa capitale, ses dirigeants vérifiés le 2 décembre 2026, ses organisations, deux repères à retenir pour une soixantaine de pays clés, les titres d'actualité qui le citent et les fiches qui en parlent, qu'un geste ouvre. Les 197 États et 44 territoires sont couverts.
+- Zoom sur l'Europe, le Moyen-Orient, l'Afrique, l'Asie, les deux Amériques ou l'Océanie, recherche d'un pays par son nom, et calques qui colorient les membres de l'OTAN, de l'Union européenne, des BRICS, de l'OCS, du G20, de l'Alliance des États du Sahel ou les puissances nucléaires.
+- Les frontières suivent les positions de la France et de l'ONU : la Crimée est ukrainienne, le Sahara occidental est tracé à part, Chypre et la Somalie sont entières ; la Guyane, la Martinique, la Guadeloupe, La Réunion et Mayotte sont nommées.
+- Le robot des actualités publie aussi le fil des autres titres des trois derniers jours, où la carte cherche ceux qui citent chaque pays.
+- Les drapeaux se gardent une fois vus, pour rester visibles hors connexion sans alourdir les mises à jour.
+
 ## 1.16.0, 2 décembre 2026
 
 - Carnet : « Maîtrise par thème » affiche la même maîtrise que la check-list de l'accueil, le nombre de fiches vues et, sous chaque barre, les fiches acquises, en cours, à découvrir et le taux de bonnes réponses. Une note rappelle qu'une fiche est acquise après quatre bonnes réponses espacées.

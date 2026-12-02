@@ -1,0 +1,172 @@
+// La carte du monde de l'accueil : fond, données des pays, rapprochements avec l'actualité et les fiches (sans navigateur).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const racine = new URL('../', import.meta.url);
+const lire = (f) => readFileSync(new URL(f, racine), 'utf8');
+const ctx = vm.createContext({});
+ctx.window = ctx; ctx.globalThis = ctx;
+for (const f of readdirSync(new URL('data/', racine)).filter((f) => f.endsWith('.js') && f !== 'sujets.js').sort()) vm.runInContext(lire('data/' + f), ctx);
+for (const f of ['carte/monde.js', 'carte/pays.js', 'actualites.js', 'cartes.js']) vm.runInContext(lire(f), ctx);
+const { monde: M, pays: P, cartes: C } = ctx.PDV;
+const nu = (x) => JSON.parse(JSON.stringify(x));   // les tableaux nés dans le contexte vm n'ont pas le même prototype
+const codesCarte = [...new Set([...Object.keys(M.d), ...Object.keys(M.pts)])];
+const etats = Object.keys(P.etats), territoires = Object.keys(P.territoires);
+
+test('chaque forme de la carte a sa fiche pays, et chaque fiche pays sa forme', () => {
+  assert.deepEqual(codesCarte.filter((c) => !P.etats[c] && !P.territoires[c]), []);
+  assert.deepEqual([...etats, ...territoires].filter((c) => !codesCarte.includes(c)), []);
+  assert.deepEqual(etats.filter((c) => P.territoires[c]), []);
+  // les 193 membres de l'ONU, la Palestine et le Vatican (observateurs), le Kosovo et Taïwan
+  assert.equal(etats.length, 197);
+  for (const c of ['PS', 'VA', 'XK', 'TW', 'SS', 'TV', 'NR']) assert.ok(P.etats[c], c);
+  assert.ok(codesCarte.every((c) => M.c[c] && M.c[c].length === 2), 'un centre géographique pour chaque code');
+});
+
+test('frontières : la Crimée est ukrainienne, le Sahara occidental tracé à part, l\'outre-mer français nommé', () => {
+  const dedans = (d, [x, y]) => {   // point dans un tracé « M…L…Z », règle pair-impair
+    let c = false;
+    for (const anneau of d.split(/(?=M)/)) {
+      const p = anneau.replace(/Z$/, '').slice(1).split('L').map((s) => s.split(',').map(Number));
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
+    }
+    return c;
+  };
+  const ou = (lon, lat) => Object.keys(M.d).filter((k) => dedans(M.d[k], C.projeter(lon, lat)));
+  assert.deepEqual(ou(34.1, 44.95), ['UA'], 'Simferopol');
+  assert.deepEqual(ou(-13.2, 27.15), ['EH'], 'Laâyoune');
+  assert.deepEqual(ou(-6.84, 34.02), ['MA'], 'Rabat');
+  assert.deepEqual(ou(-53, 4), ['GF'], 'Guyane');
+  assert.deepEqual(ou(2.35, 48.86), ['FR'], 'Paris');
+  assert.ok(M.pts.YT && M.pts.RE && M.pts.GP && M.pts.MQ, 'les petits départements d\'outre-mer ont un point');
+});
+
+test('la projection refaite dans cartes.js retrouve les points de contrôle du générateur', () => {
+  for (const [lon, lat, x, y] of M.essais) {
+    const [a, b] = C.projeter(lon, lat);
+    assert.ok(Math.abs(a - x) < 0.1 && Math.abs(b - y) < 0.1, `${lon}, ${lat}`);
+  }
+});
+
+test('organisations : le bon nombre de membres, des États connus', () => {
+  const n = { p5: 5, nuc: 8, ue: 27, otan: 32, g7: 7, g20: 19, brics: 10, ocs: 10, asean: 11, ccg: 6, aes: 3 };
+  assert.deepEqual(Object.keys(P.org).sort(), Object.keys(n).sort());
+  for (const [k, v] of Object.entries(n)) {
+    const m = C.membres(k);
+    assert.equal(m.length, v, k);
+    assert.equal(new Set(m).size, v, k + ' sans doublon');
+    assert.ok(m.every((c) => P.etats[c]), k);
+  }
+  assert.ok(C.membres('p5').every((c) => C.membres('nuc').includes(c)));
+  assert.ok(C.membres('g7').every((c) => C.membres('g20').includes(c)));
+  assert.ok(!C.membres('nuc').includes('IL'), 'Israël n\'a jamais déclaré son arsenal');
+  assert.deepEqual(nu(C.organisations('FR').map((o) => o[0])), ['p5', 'nuc', 'ue', 'otan', 'g7', 'g20']);
+});
+
+test('textes : dirigeants bien formés, typographie de l\'application, « à retenir » courts et datés de fiches', () => {
+  const tous = [];
+  for (const c of etats) {
+    const [nom, capitale, chefs, k] = P.etats[c];
+    assert.ok(nom && capitale && chefs && k, c);
+    for (const [titre, qui] of C.chefs(c)) { assert.ok(titre && qui && !/\|/.test(qui), c + ' : ' + titre); tous.push(titre, qui); }
+    tous.push(nom, capitale);
+  }
+  for (const c of territoires) { const [nom, statut, parent] = P.territoires[c]; assert.ok(nom && statut, c); assert.ok(parent === '' || P.etats[parent], c); tous.push(nom, statut); }
+  for (const [c, l] of Object.entries(P.retenir)) {
+    assert.ok(P.etats[c] || P.territoires[c], c);
+    assert.ok(l.length >= 1 && l.length <= 2, c);
+    for (const t of l) { assert.ok(t.length <= 200 && /\.$/.test(t), c + ' : ' + t); tous.push(t); }
+  }
+  for (const t of tous) {
+    assert.doesNotMatch(t, /—|\s{2}|^\s|\s$/, t);
+    assert.doesNotMatch(t, /[’"]/, t);
+  }
+  assert.equal(P.maj, '2026-12-02');
+  assert.deepEqual(nu(C.chefs('FR')), [['Président de la République', 'Emmanuel Macron'], ['Premier ministre', 'Sébastien Lecornu']]);
+});
+
+test('mots-clés : chaque pays reconnaît son nom, sans prendre celui d\'un autre', () => {
+  const ambigus = ['CG', 'DM', 'GD', 'JE', 'MC', 'MU'];   // Congo, Dominique, Grenade, Jersey, Monaco, Maurice : un nom seul ne suffit pas
+  const noms = C.liste();
+  for (const [c, nom] of noms) if (!ambigus.includes(c)) assert.ok(C.cite(c, nom), c + ' : ' + nom);
+  for (const [a] of noms) {
+    for (const [b, nom] of noms) {
+      if (a === b || !C.cite(a, nom)) continue;
+      const t = P.territoires[b];
+      assert.ok(t && t[2] === a, `${a} reconnaît à tort « ${nom} »`);
+    }
+  }
+});
+
+test('mots-clés : les pièges des noms de pays', () => {
+  const cas = [
+    ['NE', 'Au Niger, la junte', true], ['NE', 'Le Nigeria vote', false], ['NE', 'Crue du fleuve Niger', false],
+    ['GN', 'La Guinée vote', true], ['GN', 'Guinée-Bissau : coup', false], ['GN', 'Piraterie dans le golfe de Guinée', false], ['GN', 'Papouasie-Nouvelle-Guinée', false],
+    ['SD', 'Au Soudan, El-Fasher', true], ['SD', 'Soudan du Sud : combats', false],
+    ['IR', 'L’Iran menace', true], ['IR', 'Irak : élections', false],
+    ['IN', 'Le gouvernement indien', true], ['IN', 'Une indemnité', false], ['IN', 'L\'océan Indien', false],
+    ['US', 'Le président américain', true], ['US', 'Le continent latino-américain', false], ['US', 'Les États-Unis d\'Europe de Victor Hugo', false],
+    ['ML', 'Bamako sous blocus', true], ['ML', 'La Somalie', false], ['OM', 'Un roman', false], ['CN', 'L\'Indochine française', false],
+    ['WS', 'Les Samoa votent', true], ['WS', 'Les Samoa américaines', false], ['GE', 'La Géorgie du Sud', false],
+    ['FR', 'Macron à Berlin', true], ['FR', 'Selon France Télévisions', false], ['LU', 'Au palais du Luxembourg', false],
+    ['RU', 'Le Kremlin dément', true], ['RU', 'L\'opposition biélorusse', false], ['UA', 'Frappes sur Kiev', true],
+  ];
+  for (const [c, t, v] of cas) assert.equal(C.cite(c, t), v, `${c} : « ${t} »`);
+});
+
+test('régions : cadres aux proportions de la carte, et chaque pays montré dans la sienne', () => {
+  for (const r of C.REGIONS) {
+    const [x, y, w, h] = C.cadre(r.id);
+    assert.ok(x >= 0 && y >= 0 && x + w <= M.l + 0.1 && y + h <= M.h + 0.1, r.id);
+    assert.ok(Math.abs(w / h - M.l / M.h) < 0.01, r.id + ' : proportions');
+  }
+  const attendu = { FR: 'europe', UA: 'europe', TN: 'afrique', ML: 'afrique', EG: 'afrique', RE: 'afrique', IR: 'orient', IL: 'orient', JP: 'asie',
+    IN: 'asie', ID: 'asie', US: 'amnord', GL: 'amnord', MX: 'amnord', BR: 'amsud', VE: 'amsud', AU: 'oceanie', NC: 'oceanie', RU: 'monde' };
+  for (const [c, r] of Object.entries(attendu)) assert.equal(C.regionDe(c), r, c);
+});
+
+test('dessin : toutes les formes, les membres de l\'organisation choisie, le pays choisi', () => {
+  const s = C.svg({ region: 'monde', calque: 'otan', choix: 'ML' });
+  const codes = new Set([...s.matchAll(/data-p="([A-Z]{2})"/g)].map((m) => m[1]));
+  assert.equal(codes.size, codesCarte.length);
+  const membres = new Set([...s.matchAll(/class="(?:ile )?pays membre[^"]*" data-p="([A-Z]{2})"/g)].map((m) => m[1]));
+  assert.deepEqual([...membres].sort(), nu(C.membres('otan')).sort());
+  assert.match(s, /class="pays choisi" data-p="ML"/);
+  assert.match(C.svg({ region: 'monde', calque: 'nuc', choix: null }), /class="pays doute" data-p="IL"/);
+  assert.match(C.svg({ region: 'europe', calque: '', choix: null }), new RegExp('viewBox="' + C.cadre('europe').join(' ') + '"'));
+  assert.match(C.legende('otan'), /les 32 membres de l'OTAN/);
+  assert.match(C.legende('nuc'), /8 puissances nucléaires déclarées ; Israël/);
+});
+
+test('panneau : drapeau, capitale, dirigeants, organisations, à retenir, actualité et fiches liées', () => {
+  const news = { articles: [{ t: 'Mali : la junte prolonge la transition', u: 'https://a.fr/1', s: 'Média A', d: '2026-12-01T08:00:00Z' }],
+    fil: [{ t: 'Au Mali, le blocus de Bamako se resserre', u: 'https://b.fr/2', s: 'Média B', d: '2026-12-02T08:00:00Z' }, { t: 'Le Nigeria vote', u: 'https://c.fr/3', s: 'Média C', d: '2026-12-02T09:00:00Z' }] };
+  assert.deepEqual(nu(C.actusDe('ML', news).map((a) => a.u)), ['https://b.fr/2', 'https://a.fr/1'], 'les plus récentes d\'abord, sans le Nigeria');
+  const h = C.panneau('ML', { news });
+  assert.match(h, /<img class="drapeau" src="carte\/drapeaux\/ml\.svg"/);
+  assert.match(h, /Capitale : Bamako/);
+  assert.match(h, /Assimi Goïta/);
+  assert.match(h, /Alliance des États du Sahel/);
+  assert.match(h, /À retenir/);
+  assert.match(h, /href="https:\/\/b\.fr\/2"/);
+  assert.match(h, /data-a="fiche-voir" data-id="af-goita"/);
+  const f = C.fichesDe('ML');
+  assert.ok(f.length <= 6 && f.every((x) => x.id && x.t && x.pack));
+  assert.deepEqual(nu(C.fichesDe('FR')), [], 'la France est partout : pas de fiches liées');
+  assert.doesNotMatch(C.panneau('EH'), /<img/, 'pas de drapeau pour le Sahara occidental');
+  assert.match(C.panneau('GF'), /data-carte-pays="FR"/);
+  assert.match(C.panneau('TW'), /Statut disputé/);
+  assert.match(C.panneau(null), /Dirigeants vérifiés le 2 décembre 2026/);
+  assert.equal(C.chercher('cote d ivoire'), 'CI');
+  assert.equal(C.chercher('ÉTATS-UNIS'), 'US');
+  assert.equal(C.chercher('Atlantide'), null);
+});
+
+test('drapeaux : un par forme de la carte, en SVG, sauf le Sahara occidental, que la France ne rattache à aucun État', () => {
+  const dossier = new URL('carte/drapeaux/', racine);
+  const fichiers = new Set(readdirSync(dossier));
+  assert.ok(fichiers.has('LICENCE'));
+  for (const c of codesCarte.filter((c) => c !== 'EH')) assert.ok(fichiers.has(c.toLowerCase() + '.svg'), c);
+});

@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.16.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.17.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -165,6 +165,7 @@
 
   /* ---------- actualités de l'accueil (actualites.js) ---------- */
   var NEWS = DATA.actualites.suivre(function () { return page() === 'accueil' && !S.ses && !S.frise && !S.choix; });
+  if (DATA.cartes) DATA.cartes.brancher(function () { return page() === 'accueil' && !S.ses && !S.frise && !S.choix; });
 
   /* ---------- pack d'actualité servi comme fichier, et fonctionnement hors connexion ---------- */
   function chargerActu() {
@@ -591,8 +592,18 @@
       }
       h += '</div>';
     }
-    h += NEWS.bloc();
+    h += '</div>';
 
+    var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
+    h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
+    h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
+    h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
+    h += '<a class="strip" href="#oral"><b>Grand oral</b><span class="desc">Deux sujets au choix, ' + P.set.prep + ' min de préparation, exposé, questions</span><span class="meta">' + (dernier ? 'Dernier ' + dernier.total + ' / 20' : '') + '</span></a>';
+    h += '</div></div>';
+
+    h += DATA.cartes ? DATA.cartes.bloc() : '';
+
+    h += '<div class="pile">' + NEWS.bloc();
     h += '<div class="bloc"><h2>Check-list de maîtrise</h2>';
     parTheme().forEach(function (t) {
       h += '<p class="groupe">' + esc(t.nom) + '</p>';
@@ -602,13 +613,7 @@
     });
     h += '</div></div>';
 
-    var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
-    h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
-    h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
-    h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
-    h += '<a class="strip" href="#oral"><b>Grand oral</b><span class="desc">Deux sujets au choix, ' + P.set.prep + ' min de préparation, exposé, questions</span><span class="meta">' + (dernier ? 'Dernier ' + dernier.total + ' / 20' : '') + '</span></a>';
-    h += '</div>';
-
+    h += '<div class="pile">';
     var sr = serie(), d = auj(), sept = [], maxJ = 0, i;
     for (i = 6; i >= 0; i--) {
       var x = P.days[d - i], n = x ? x.n || 0 : 0;
@@ -847,7 +852,7 @@
       if (f.g !== g) { g = f.g; if (g) h += '<p class="groupe">' + esc(g) + '</p>'; }
       n++;
       var e = etat(f);
-      h += '<details class="fiche' + (dates ? '' : ' sd') + '"><summary>' + (f.d ? '<span class="d">' + esc(f.d) + '</span>' : '') + '<span class="t' + (dates && !f.d ? ' nd' : '') + '">' + esc(f.t) + pilule(f) + '</span><span class="etat ' + e + '" title="' + (e === 'acquis' ? 'Acquis' : e === 'cours' ? 'En cours d\'apprentissage' : 'À découvrir') + '"></span></summary><div class="corps">' +
+      h += '<details class="fiche' + (dates ? '' : ' sd') + '"' + (S.fiches.ouvre === f.id ? ' open' : '') + '><summary>' + (f.d ? '<span class="d">' + esc(f.d) + '</span>' : '') + '<span class="t' + (dates && !f.d ? ' nd' : '') + '">' + esc(f.t) + pilule(f) + '</span><span class="etat ' + e + '" title="' + (e === 'acquis' ? 'Acquis' : e === 'cours' ? 'En cours d\'apprentissage' : 'À découvrir') + '"></span></summary><div class="corps">' +
         ficheHtml(f, p, { sansTitre: true, sansDate: true }) + boutonFlag(f) + '</div></details>';
     });
     return n ? h : '<p class="note">Aucune fiche ne correspond.</p>';
@@ -1328,8 +1333,13 @@
       s.auto = false; if (chrono.auto) { clearTimeout(chrono.auto); chrono.auto = 0; }
       var b = document.querySelector('.btn.rebours'); if (b) b.classList.remove('rebours');
     },
-    fiches: function (b) { S.fiches.pack = b.getAttribute('data-p'); S.fiches.q = ''; S.fiches.st = ''; S.haut = true; if (page() !== 'fiches') window.location.hash = '#fiches'; else rendre(); },
-    fpack: function (b) { S.fiches.pack = b.getAttribute('data-p'); S.fiches.st = ''; rendre(); },
+    fiches: function (b) { S.fiches.pack = b.getAttribute('data-p'); S.fiches.q = ''; S.fiches.st = ''; S.fiches.ouvre = null; S.haut = true; if (page() !== 'fiches') window.location.hash = '#fiches'; else rendre(); },
+    fpack: function (b) { S.fiches.pack = b.getAttribute('data-p'); S.fiches.st = ''; S.fiches.ouvre = null; rendre(); },
+    'fiche-voir': function (b) {   // depuis la carte de l'accueil : la fiche, ouverte, dans son pack
+      var f = FACTS[b.getAttribute('data-id')]; if (!f) return;
+      S.fiches.pack = f.pack; S.fiches.q = f.t; S.fiches.st = ''; S.fiches.ouvre = f.id; S.haut = true;
+      if (page() !== 'fiches') window.location.hash = '#fiches'; else rendre();
+    },
     fst: function (b) { S.fiches.st = b.getAttribute('data-s') || ''; rendre(); },
     'frise-tap': function (b) {
       var c = S.frise && S.frise.cur; if (!c || c.valide) return;

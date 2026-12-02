@@ -1,5 +1,5 @@
 /* Plan de vol : tout le contenu est mis en cache à l'installation, puis servi sans réseau. */
-var VERSION = "pdv-15e23494d6be";
+var VERSION = "pdv-2f35a3027256";
 var FICHIERS = [
   "index.html",
   "styles.css",
@@ -13,6 +13,7 @@ var FICHIERS = [
   "synchro.js",
   "synchronisation.js",
   "actualites.js",
+  "cartes.js",
   "manifest.webmanifest",
   "fonts/b612-latin-400-normal.woff2",
   "fonts/b612-latin-700-normal.woff2",
@@ -37,9 +38,11 @@ var FICHIERS = [
   "data/proche-orient.js",
   "data/programmes.js",
   "data/puissances.js",
-  "data/sujets.js"
+  "data/sujets.js",
+  "carte/monde.js",
+  "carte/pays.js"
 ];
-var ACTU = 'pdv-actu';
+var ACTU = 'pdv-actu', DRAPEAUX = 'pdv-drapeaux';
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
@@ -49,7 +52,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (cles) {
-    return Promise.all(cles.filter(function (k) { return k !== VERSION && k !== ACTU; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(cles.filter(function (k) { return k !== VERSION && k !== ACTU && k !== DRAPEAUX; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -65,6 +68,14 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () {
       return caches.open(ACTU).then(function (c) { return c.match(cle); }).then(function (rep) {
         return rep || new Response('{}', { headers: { 'Content-Type': 'application/json' } });
+      });
+    }));
+    return;
+  }
+  if (/\/carte\/drapeaux\/[a-z]{2}\.svg$/.test(url.pathname)) {   // drapeaux : gardés une fois vus, d'une version à l'autre
+    e.respondWith(caches.open(DRAPEAUX).then(function (c) {
+      return c.match(req).then(function (rep) {
+        return rep || fetch(req).then(function (r) { if (r.ok) c.put(req, r.clone()); return r; });
       });
     }));
     return;

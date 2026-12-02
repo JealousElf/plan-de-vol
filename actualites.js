@@ -5,7 +5,7 @@
   var DATA = racine.PDV || (racine.PDV = { packs: [], sujets: [] });
   var THEMES = { def: 'Défense', int: 'International', aero: 'Aéro et spatial', pol: 'Politique' };
   var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  var MAX = 5, RELIRE = 30 * 60000;
+  var MAX = 5, FIL = 80, RELIRE = 30 * 60000;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -13,8 +13,12 @@
     });
   }
   function valide(a) { return !!a && typeof a.t === 'string' && a.t !== '' && /^https:\/\//.test(a.u || '') && typeof a.s === 'string'; }
-  /** Le contenu de data/news.json, nettoyé : la date de mise à jour et cinq articles bien formés au plus. null si illisible. */
-  function lire(n) { return n && Array.isArray(n.articles) ? { maj: n.maj || null, articles: n.articles.filter(valide).slice(0, MAX) } : null; }
+  /** Le contenu de data/news.json, nettoyé : la date de mise à jour, cinq articles bien formés au plus, et le fil des autres titres
+      (la carte de l'accueil y cherche ceux qui parlent d'un pays). null si illisible. */
+  function lire(n) {
+    if (!n || !Array.isArray(n.articles)) return null;
+    return { maj: n.maj || null, articles: n.articles.filter(valide).slice(0, MAX), fil: Array.isArray(n.fil) ? n.fil.filter(valide).slice(0, FIL) : [] };
+  }
 
   /** « il y a 3 h », « hier », « le 12 nov. ». maintenant : en millisecondes, Date.now() par défaut. */
   function depuis(iso, maintenant) {
@@ -48,11 +52,17 @@
   }
 
   /** Branche les actualités sur la page. visible() dit si l'accueil est affiché sans séance en cours : le bloc y est alors remplacé sur place.
-      Les titres sont relus quand on revient sur l'application après une demi-heure. */
+      Les titres sont relus quand on revient sur l'application après une demi-heure ; DATA.actualites.courantes les garde pour la carte,
+      prévenue par l'événement « pdv-actualites ». */
   function suivre(visible) {
     var doc = racine.document, news = null, lu = 0;
     function html() { return bloc(news, { horsLigne: racine.navigator.onLine === false }); }
-    function maj() { var el = doc.getElementById('news'); if (el && visible()) el.outerHTML = html(); }
+    function maj() {
+      var el = doc.getElementById('news');
+      DATA.actualites.courantes = news;
+      if (el && visible()) el.outerHTML = html();
+      try { doc.dispatchEvent(new racine.CustomEvent('pdv-actualites')); } catch (e) { /* navigateur ancien : la carte se mettra à jour au prochain affichage */ }
+    }
     function charger() {
       if (!racine.fetch || !/^https?:$/.test(racine.location.protocol)) return;
       lu = Date.now();

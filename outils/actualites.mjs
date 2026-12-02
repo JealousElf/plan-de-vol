@@ -28,7 +28,7 @@ export const FLUX = [
   { u: 'https://www.publicsenat.fr/feed', s: 'Public Sénat', th: 'pol' },
 ];
 
-export const REGLES = { heures: 72, nombre: 5, parTheme: 2, seuil: 5, commun: 0.2, une: 1.5 };
+export const REGLES = { heures: 72, nombre: 5, parTheme: 2, seuil: 5, commun: 0.2, une: 1.5, fil: 60 };
 
 const ENTITES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”',
@@ -150,7 +150,8 @@ const court = (t) => (t.length > 180 ? t.slice(0, 177).replace(/\s+\S*$/, '') + 
  * Les directs, vidéos et revues de presse sont écartés : leurs titres ne racontent pas une histoire. Une histoire vaut le nombre de
  * médias qui la racontent, plus un bonus si elle est à la une ou si son sujet compte pour l'oral, plus un peu de fraîcheur ;
  * un fait divers recule.
- * Renvoie { maj, articles: [{ t, u, s, th, d, n, i? }], detail } ; detail sert au journal du robot.
+ * Renvoie { maj, articles: [{ t, u, s, th, d, n, i? }], fil: [{ t, u, s, th, d }], detail } : fil réunit les autres histoires, une par groupe,
+ * des plus récentes aux plus anciennes, sans faits divers (la carte de l'accueil y cherche les pays) ; detail sert au journal du robot.
  */
 export function choisir(resultats, maintenant = Date.now(), regles = REGLES) {
   const limite = maintenant - regles.heures * 3600000, alaune = new Set(), vus = new Set(), articles = [];
@@ -195,6 +196,12 @@ export function choisir(resultats, maintenant = Date.now(), regles = REGLES) {
     const meme = g.filter((b) => b.th === meilleur.th);
     choisis.push({ a: meme.find((b) => alaune.has(b.cle)) || meme.find((b) => b.i) || meilleur, g, v });
   }
+  const fil = [], vu = new Set(pris);
+  for (const a of [...articles].sort((x, y) => y.ts - x.ts)) {
+    if (fil.length >= regles.fil) break;
+    if (vu.has(a) || pertinence(a.t, a.th) < 0) continue;
+    fil.push(a); vu.add(a); a.voisins.forEach((b) => vu.add(b));
+  }
   return {
     maj: new Date(maintenant).toISOString(),
     articles: choisis.map(({ a, g }) => {
@@ -202,6 +209,7 @@ export function choisir(resultats, maintenant = Date.now(), regles = REGLES) {
       if (a.i) sortie.i = a.i;
       return sortie;
     }),
+    fil: fil.map((a) => ({ t: court(a.t), u: a.u, s: a.s, th: a.th, d: new Date(a.ts).toISOString() })),
     detail: choisis.map(({ a, g, v }) => ({ v: Math.round(v * 100) / 100, une: g.some((b) => alaune.has(b.cle)), groupe: g.map((b) => b.s + ' : ' + b.t), secours: (g.find((b) => b !== a && b.i) || {}).i || '' })),
   };
 }
@@ -248,9 +256,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (existsSync(sortie)) {
     try {
       const avant = JSON.parse(readFileSync(sortie, 'utf8'));
-      if (JSON.stringify(avant.articles) === JSON.stringify(n.articles)) { console.log('\nAucun changement.'); process.exit(0); }
+      if (JSON.stringify([avant.articles, avant.fil]) === JSON.stringify([n.articles, n.fil])) { console.log('\nAucun changement.'); process.exit(0); }
     } catch { /* fichier illisible : on le remplace */ }
   }
   writeFileSync(sortie, JSON.stringify(n, null, 1) + '\n');
-  console.log(`\n${n.articles.length} actualités écrites dans ${sortie}.`);
+  console.log(`\n${n.articles.length} actualités et ${n.fil.length} autres titres écrits dans ${sortie}.`);
 }

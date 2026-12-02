@@ -26,6 +26,7 @@
   --g-vide: #E6EDF5;
   --g-grille: #E3EAF2;
   --g-1: #8FB6E6; --g-2: #5E97DA; --g-3: #2F6BB8; --g-4: #173F73;
+  --mer: #DCE7F2; --terre: #C3CFDD; --terre-survol: #8EA4BE; --frontiere: #F7FAFD; --membre: #2F6BB8; --membre-survol: #173F73;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -35,6 +36,7 @@
     --balise: #FF8A4C; --sur-balise: #1F0E04; --piste: #070D17;
     --ok: #63D6A0; --ok-fond: #12382A; --ko: #FF9A8B; --ko-fond: #43201C; --attn: #F2B95F; --attn-fond: #3D2E12;
     --g-vide: #1F3050; --g-grille: #22324B; --g-1: #3A629A; --g-2: #5587C7; --g-3: #7FB0EC; --g-4: #BFDAFA;
+    --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA;
   }
 }
 :root[data-theme="dark"] {
@@ -44,6 +46,7 @@
   --balise: #FF8A4C; --sur-balise: #1F0E04; --piste: #070D17;
   --ok: #63D6A0; --ok-fond: #12382A; --ko: #FF9A8B; --ko-fond: #43201C; --attn: #F2B95F; --attn-fond: #3D2E12;
   --g-vide: #1F3050; --g-grille: #22324B; --g-1: #3A629A; --g-2: #5587C7; --g-3: #7FB0EC; --g-4: #BFDAFA;
+  --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA;
 }
 
 * { box-sizing: border-box; }
@@ -543,3 +546,57 @@ button.mr-nom:hover { text-decoration: underline; }
 .pause-quiz { padding-top: 9vh; }
 .pause-quiz .chiffres { margin-top: 14px; }
 .bas .btn.large + .btn.large { margin-top: 10px; }
+
+/* ---------- carte du monde (cartes.js) ---------- */
+.carte-bloc { grid-column: 1 / -1; }
+.carte-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.carte-tete h2 { font-size: 15px; font-weight: 700; }
+.carte-regions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.carte-regions button { flex: none; min-height: 36px; font-size: 14px; }
+.carte-outils { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.carte-outils .champ { flex: 1 1 220px; width: auto; }
+.carte-outils select { min-height: 46px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--trait); background: var(--papier); flex: 0 1 260px; max-width: 100%; }
+.carte-corps { position: relative; display: grid; gap: 12px; }
+.carte-fond { position: relative; border-radius: 8px; overflow: hidden; background: var(--mer); }
+.carte-svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 447; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.carte-svg .mer { fill: var(--mer); }
+.carte-svg .pays { fill: var(--terre); stroke: var(--frontiere); stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; }
+.carte-svg .pays:hover { fill: var(--terre-survol); }
+.carte-svg .membre { fill: var(--membre); }
+.carte-svg .membre:hover { fill: var(--membre-survol); }
+.carte-svg .doute { fill: url(#carte-hachures); }
+.carte-svg .h-fond { fill: var(--terre); }
+.carte-svg .h-trait { fill: var(--membre); }
+.carte-svg .choisi, .carte-svg .choisi:hover { fill: var(--balise); }
+.carte-svg .ile { stroke-width: 1px; }
+.carte-svg .cible { fill: transparent; cursor: pointer; }
+.carte-bulle { position: absolute; transform: translate(-50%, -100%); padding: 3px 8px; border-radius: 6px; background: var(--piste); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+.carte-bulle.gauche { transform: translate(-100%, -100%); }
+.carte-pays { font-size: 14px; min-height: 96px; }
+.carte-aide { color: var(--encre-2); }
+.pays-tete { display: flex; align-items: center; gap: 12px; }
+.drapeau { flex: none; width: 48px; height: 36px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--trait); }
+.drapeau.vide { display: inline-block; background: repeating-linear-gradient(45deg, var(--g-vide), var(--g-vide) 4px, var(--papier) 4px, var(--papier) 8px); }
+.pays-tete h3 { font-size: 18px; line-height: 1.2; }
+.pays-sous, .pays-ligne { font-size: 13px; color: var(--encre-2); }
+.pays-ligne { margin-top: 8px; }
+.pays-ligne .lien { min-height: 0; padding: 0; }
+.pays-chefs { margin: 12px 0 0; }
+.pays-chefs dt { font-size: 12px; color: var(--encre-2); }
+.pays-chefs dd { margin: 0 0 6px; font-weight: 700; }
+.pays-orgs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pays-orgs span { font-size: 12px; line-height: 1.3; padding: 3px 8px; border-radius: 999px; background: var(--bleu-fond); color: var(--encre); }
+.carte-pays h4 { font-size: 13px; margin: 14px 0 4px; color: var(--encre-2); }
+.pays-retenir { margin: 0; padding-left: 18px; font-family: var(--texte); font-size: 15px; line-height: 1.45; }
+.pays-retenir li + li { margin-top: 4px; }
+.pays-actu, .pays-fiches { list-style: none; margin: 0; padding: 0; }
+.pays-actu li, .pays-fiches li { padding: 5px 0; border-top: 1px solid var(--trait); }
+.pays-actu li:first-child, .pays-fiches li:first-child { border-top: 0; }
+.pays-actu a { color: var(--encre); }
+.pays-actu span, .pays-fiches span { display: block; font-size: 12px; color: var(--encre-2); }
+.pays-fiches .lien { min-height: 0; padding: 0; text-align: left; }
+.carte-legende { margin-top: 10px; }
+@media (min-width: 760px) {
+  .carte-corps { padding-right: calc(clamp(260px, 32%, 340px) + 16px); }
+  .carte-pays { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(260px, 32%, 340px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+}

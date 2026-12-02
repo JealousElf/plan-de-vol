@@ -16,6 +16,7 @@ Application de révision pour préparer un grand oral de culture générale, d'h
 
 - **483 fiches en 13 packs** : histoire de France, conflits depuis 1976, dates clés de l'ordre mondial, Proche et Moyen-Orient, ONU, Union européenne et OTAN, grandes puissances et forums, Afrique, armée de l'Air et de l'Espace, opérations et missions, programmes et projets, organisation et doctrine, dissuasion nucléaire, citations célèbres. Un pack d'actualité s'y ajoute chaque semaine.
 - **« En savoir plus »** : sous une fiche, un paragraphe de contexte et un lien vers Wikipédia.
+- **Une carte du monde** sur l'accueil : au survol de la souris ou au toucher, chaque pays montre son drapeau, sa capitale, ses dirigeants (vérifiés à la date indiquée), ses organisations, ce qu'il faut en retenir, les titres d'actualité qui le citent et les fiches qui en parlent. Zoom par région, recherche par nom, et calques qui colorient les membres de l'OTAN, de l'Union européenne, des BRICS, de l'OCS, du G20, de l'Alliance des États du Sahel ou les puissances nucléaires.
 - **Les cinq actualités du moment** sur l'accueil, illustrées : les histoires que les médias suivent le plus (défense, international, aéronautique et spatial, politique française), mises à jour plusieurs fois par jour ; chaque carte ouvre l'article chez le média qui l'a publié.
 - **Une séance par jour en deux temps** : la lecture des nouvelles fiches, puis un quiz de 20 questions au plus qui mêle ces fiches et les révisions, calculées par répétition espacée. Les questions alternent choix multiple, citation à trous, nom ou année à écrire et événements à remettre dans l'ordre, puis deviennent ouvertes à mesure qu'une fiche est acquise. Une flèche retour permet de revoir la fiche ou la question précédente. Une séance interrompue se reprend là où tu t'étais arrêté.
 - **Deux entraînements** : le blitz chronométré et la frise chronologique.
@@ -86,6 +87,7 @@ Pour ne vérifier que les fiches, sans navigateur : `node --test tests/donnees.t
 | `synchro.js` | La synchronisation par code, côté technique : code, clés, chiffrement, échanges avec le service (testé sans navigateur) |
 | `synchronisation.js` | La synchronisation côté application : quand envoyer et relire, fusion des copies, état affiché ; par code ou par le compte Claude |
 | `actualites.js` | Les cartes d'actualités de l'accueil, faites à partir de `data/news.json` |
+| `cartes.js`, `carte/` | La carte du monde de l'accueil : dessin, survol, recherche, rapprochement avec l'actualité et les fiches (`cartes.js`, testé sans navigateur) ; fond de carte `monde.js` (produit par `outils/carte.mjs`), pays et dirigeants `pays.js`, drapeaux |
 | `config.js` | Les deux réglages propres au site : adresse du service de synchronisation, dépôt des signalements |
 | `data/` | Les fiches (un fichier par pack, avec leur paragraphe « En savoir plus »), les sujets de grand oral, le pack d'actualité `actu.json`, les cinq actualités du moment `news.json` |
 | `sw.js` | Le service worker : mise en cache à l'installation, fonctionnement hors connexion |
@@ -98,6 +100,7 @@ Pour ne vérifier que les fiches, sans navigateur : `node --test tests/donnees.t
 - Code : [MIT](LICENSE).
 - Fiches et sujets du dossier `data/` : [CC BY-SA 4.0](LICENCE-CONTENU.md).
 - Polices B612 et Spectral : SIL Open Font License 1.1, voir `fonts/OFL.txt`.
+- Fond de carte : Natural Earth (domaine public), frontières corrigées selon les positions de la France et de l'ONU (Crimée ukrainienne, Sahara occidental à part). Drapeaux : flag-icons, licence MIT, voir `carte/drapeaux/LICENCE`.
 
 ## Avertissement
 
