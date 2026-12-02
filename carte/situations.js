@@ -184,5 +184,7 @@ window.PDV.situations = {
   /* ---------- commandement et budgets ---------- */
   "cm-cfas": { s: "FR", l: [[2.21, 49.03, "Taverny"], [4.9, 48.64, "Saint-Dizier"], [4.92, 43.52, "Istres"]], z: [-5.5, 41.2, 9.8, 51.3] },
   "cm-cfot": { s: "FR", l: [[3.06, 50.63, "Lille"], [6.02, 47.24, "Besançon"], [5.37, 43.3, "Marseille"]], z: [-5.5, 41.2, 9.8, 51.3] },
-  "cm-premar": { s: "FR", l: [[-1.62, 49.64, "Cherbourg"], [-4.49, 48.39, "Brest"], [5.93, 43.12, "Toulon"]], z: [-5.5, 41.2, 9.8, 51.3] }
+  "cm-premar": { s: "FR", l: [[-1.62, 49.64, "Cherbourg"], [-4.49, 48.39, "Brest"], [5.93, 43.12, "Toulon"]], z: [-5.5, 41.2, 9.8, 51.3] },
+  /* ---------- armement français ---------- */
+  "ar-exocet": { p: "FK", s: "AR", z: [-76, -56, -50, -38] }
 };

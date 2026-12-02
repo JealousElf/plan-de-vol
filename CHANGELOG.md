@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.26.0, 2 décembre 2026
+
+- Nouveau pack « Armement français », 15 fiches vérifiées : l'Exocet et la guerre des Malouines, le SCALP (Storm Shadow), le missile de croisière naval, le Meteor, l'AASM Hammer livré à l'Ukraine, le planeur hypersonique VMaX, le Mirage 2000 et la dissuasion, le char Leclerc et sa rénovation, le HK416F, les frégates multimissions, les Mistral de la Russie vendus à l'Égypte, MBDA, KNDS, Naval Group et la rupture australienne, le contrôle des exportations d'armement.
+- Un schéma du contrôle des exportations (dans deux fiches) et une carte des Malouines. Les cases de l'organigramme mènent aussi aux nouvelles fiches.
+
 ## 1.25.0, 2 décembre 2026
 
 - Nouvel onglet « Quiz » dans l'Atlas, à part de la séance du jour : rien n'entre dans le suivi des révisions. Deux quiz de dix questions à quatre choix, tirées des données de l'application.

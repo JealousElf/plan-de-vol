@@ -85,6 +85,20 @@
       pied: 'Plan Altaïr, lancé en mars 2022 : le CTAAE remplace en septembre 2023 le commandement des forces aériennes.',
       fiches: ['ae-cdaoa', 'ae-cde', 'cm-ctaae', 'cm-brigades', 'cm-cfas']
     },
+    exportations: {
+      titre: 'Le contrôle des exportations d\'armement',
+      tete: ['Principe : l\'interdiction', 'sauf autorisation de l\'État, opération par opération'],
+      colonnes: [
+        { titre: 'Instruire', etapes: [
+          ['Demande de l\'industriel', 'une licence pour chaque exportation'],
+          ['CIEEMG, présidée par le SGDSN', 'défense, affaires étrangères, économie : un avis motivé']] },
+        { titre: 'Décider et rendre compte', etapes: [
+          ['Premier ministre', 'signe la licence, ou le SGDSN par délégation'],
+          ['Parlement', 'reçoit chaque année un rapport sur les exportations']] }
+      ],
+      pied: 'Cadres internationaux : position commune de l\'Union européenne de 2008 et traité sur le commerce des armes, en vigueur depuis le 24 décembre 2014.',
+      fiches: ['ar-cieemg', 'pg-export']
+    },
     budget: {
       titre: 'Le budget des armées : la mission Défense',
       tete: ['57,1 milliards d\'euros en 2026', 'hors pensions ; 63,4 milliards prévus en 2027'],
