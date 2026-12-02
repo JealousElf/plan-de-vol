@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.24.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.25.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -165,8 +165,9 @@
 
   /* ---------- actualités de l'accueil (actualites.js) ---------- */
   var NEWS = DATA.actualites.suivre(function () { return page() === 'accueil' && !S.ses && !S.frise && !S.choix; });
-  if (DATA.cartes) DATA.cartes.brancher(function () { return page() === 'atlas' && S.atlas !== 'orga' && !S.ses && !S.frise && !S.choix; });
+  if (DATA.cartes) DATA.cartes.brancher(function () { return page() === 'atlas' && S.atlas !== 'orga' && S.atlas !== 'jeux' && !S.ses && !S.frise && !S.choix; });
   if (DATA.organigramme) DATA.organigramme.brancher();
+  if (DATA.jeux) DATA.jeux.brancher();
 
   /* ---------- pack d'actualité servi comme fichier, et fonctionnement hors connexion ---------- */
   function chargerActu() {
@@ -634,12 +635,13 @@
 
   /* ---------- atlas : carte du monde et organigramme ---------- */
   function atlas() {
-    var vue = S.atlas === 'orga' ? 'orga' : 'carte', h = '<section class="pile vaste atlas"><h1 class="page-t">Atlas</h1>';
-    h += '<div class="onglets themes">' + [['carte', 'Carte du monde'], ['orga', 'Organigramme des armées']].map(function (o) {
+    var vue = S.atlas === 'orga' || S.atlas === 'jeux' ? S.atlas : 'carte', h = '<section class="pile vaste atlas"><h1 class="page-t">Atlas</h1>';
+    h += '<div class="onglets themes">' + [['carte', 'Carte du monde'], ['orga', 'Organigramme des armées'], ['jeux', 'Quiz']].map(function (o) {
       return '<button data-a="atlas" data-v="' + o[0] + '" aria-pressed="' + (vue === o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div>';
     if (vue === 'carte') h += DATA.cartes ? DATA.cartes.bloc() : '';
-    else h += DATA.organigramme ? DATA.organigramme.bloc() : '';
+    else if (vue === 'orga') h += DATA.organigramme ? DATA.organigramme.bloc() : '';
+    else h += DATA.jeux ? DATA.jeux.bloc() : '';
     return h + '</section>';
   }
 

@@ -377,8 +377,8 @@
     return [x, y, w, h].map(function (v) { return Math.round(v * 10) / 10; });
   }
   /** La carte de situation d'une fiche, en SVG avec sa légende ; '' si la fiche n'en a pas. */
-  function situation(id) {
-    var S = DATA.situations || {}, e = S[id], M = DATA.monde;
+  function situation(id, spec) {   // spec : une carte faite sur mesure, { p, s, l, z, muet } ; muet : sans nommer les pays (les quiz)
+    var S = DATA.situations || {}, e = spec || S[id], M = DATA.monde;
     if (!e || !M) return '';
     var vb = cadreSituation(e), u = vb[2] / 340, p = codes(e.p), s = codes(e.s), h = '', k, noms = [];
     function voit(q) { return q[2] >= vb[0] && q[0] <= vb[0] + vb[2] && q[3] >= vb[1] && q[1] <= vb[1] + vb[3]; }
@@ -408,7 +408,7 @@
     });
     p.concat(s).forEach(function (c) { noms.push(info(c).nom); });
     (e.l || []).forEach(function (x) { noms.push(x[2]); });
-    return '<svg class="situation-svg" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + esc('Carte de situation : ' + noms.join(', ')) + '">' +
+    return '<svg class="situation-svg" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + esc(e.muet ? 'Carte : le pays à reconnaître est en couleur' : 'Carte de situation : ' + noms.join(', ')) + '">' +
       '<rect class="mer" x="' + vb[0] + '" y="' + vb[1] + '" width="' + vb[2] + '" height="' + vb[3] + '"/>' + h + '</svg>' +
       (e.t ? '<figcaption>' + txt(e.t) + '</figcaption>' : '');
   }

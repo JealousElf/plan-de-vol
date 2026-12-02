@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.25.0, 2 décembre 2026
+
+- Nouvel onglet « Quiz » dans l'Atlas, à part de la séance du jour : rien n'entre dans le suivi des révisions. Deux quiz de dix questions à quatre choix, tirées des données de l'application.
+- Carte du monde : capitales, pays d'une capitale, drapeaux, pays à reconnaître sur la carte, dirigeants, membres des grandes organisations (OTAN, Union européenne, BRICS, OCS, G7, G20, Conseil de sécurité, puissances nucléaires déclarées…) et bases aériennes (numéro, unités, sièges des commandements).
+- Organigramme : titulaires, postes, sigles, rattachements et sièges des grands commandements.
+- Après chaque réponse, la bonne réponse et un détail à retenir ; à la fin, le score, les questions à revoir et le meilleur score, gardé sur l'appareil. Réponse au clavier avec les touches 1 à 4.
+
 ## 1.24.0, 2 décembre 2026
 
 - Carte du monde : un clic sur la France cadre la métropole et montre les 31 implantations de l'armée de l'Air et de l'Espace, 24 en métropole, 4 outre-mer et 3 à l'étranger (Al Dhafra, Djibouti, la base aérienne projetée en Jordanie). Au survol, ou au toucher sur téléphone, chaque base dit son numéro, sa ville, ce qu'elle abrite, ses escadrons et leurs appareils, d'après la synthèse officielle de mai 2025. Nouveau bouton « Bases aériennes », nouvelle région « France », bases listées dans le panneau de la France et de chaque pays ou territoire qui en accueille, recherche par numéro ou par nom.

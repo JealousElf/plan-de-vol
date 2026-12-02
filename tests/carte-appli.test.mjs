@@ -215,6 +215,39 @@ test('organigramme : une pyramide qui se déplie, du président aux grands comma
   await contexte.close();
 });
 
+test('quiz de l\'Atlas : une partie de dix questions, le score, le record gardé, la séance du jour intacte', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.click('#nav a[href="#atlas"]');
+  await page.click('[data-a="atlas"][data-v="jeux"]');
+  await page.waitForSelector('#jeux .jeu-choix');
+  const avant = await page.evaluate(() => localStorage.getItem('pdv.progression.v1'));
+  await page.click('[data-jeu="carte"]');
+  for (let i = 0; i < 10; i++) {
+    await page.waitForSelector('#jeux [data-jeu-rep]:not([disabled])');
+    const bon = await page.evaluate(() => { const p = window.PDV.jeux.etat().p; return p.qs[p.i].bon; });
+    await page.click('#jeux [data-jeu-rep="' + (i === 3 ? (bon + 1) % 4 : bon) + '"]');   // une erreur, à la quatrième
+    assert.equal(await page.locator('#jeux .opt.juste').count(), 1);
+    assert.equal(await page.locator('#jeux .opt.faux').count(), i === 3 ? 1 : 0);
+    if (i === 0) assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
+    await page.click('#jeux [data-jeu-suite]');
+  }
+  assert.equal(await texte(page, '#jeux .jeu-score'), '9 sur 10');
+  assert.match(await texte(page, '#jeux'), /Nouveau record\..*À revoir/);
+  assert.equal(await page.locator('#jeux .jeu-rates li').count(), 1);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('pdv.jeux.v1')).carte), 9);
+  assert.equal(await page.evaluate(() => localStorage.getItem('pdv.progression.v1')), avant, 'le suivi des révisions ne bouge pas');
+  await page.click('#jeux [data-jeu-menu]');
+  assert.match(await texte(page, '#jeux [data-jeu="carte"]'), /Meilleur score : 9 sur 10/);
+  await page.click('[data-jeu="orga"]');
+  await page.keyboard.press('2');   // au clavier, 1 à 4
+  assert.equal(await page.locator('#jeux [data-jeu-suite]').count(), 1);
+  await page.click('[data-a="atlas"][data-v="carte"]');
+  await page.click('[data-a="atlas"][data-v="jeux"]');
+  assert.equal(await page.locator('#jeux [data-jeu-suite]').count(), 1, 'la partie en cours attend son joueur');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('fiches : « Pour aller plus loin » ouvre l\'article Wikipédia vérifié quand la fiche en donne l\'adresse', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   await page.evaluate(() => window.PDV.test.lancer('avance', [{ id: 'af-cfa', fmt: 'decouverte' }, { id: 'ci-hugo', fmt: 'decouverte' }]));
