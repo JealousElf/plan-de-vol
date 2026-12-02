@@ -246,24 +246,40 @@ test('avec la France : alliances, accords, forces présentes, Rafale et faits, s
   assert.match(C.panneau('DJ'), /<h4>Avec la France<\/h4>/);
 });
 
-test('organigramme : un arbre sans orpheline, des fiches existantes, l\'armée de l\'Air et de l\'Espace en détail', () => {
+test('organigramme : une pyramide sans orpheline, chaque titulaire nommé, l\'armée de l\'Air et de l\'Espace en détail', () => {
   const O = ctx.PDV.organigramme, K = Object.keys(O.CASES), vues = [];
   (function parcourir(id) { vues.push(id); (O.CASES[id].e || []).forEach(parcourir); })(O.RACINE);
   assert.deepEqual([...vues].sort(), [...K].sort(), 'chaque case est atteinte une fois depuis la racine');
   assert.equal(new Set(vues).size, vues.length);
   for (const k of K) {
     const c = O.CASES[k];
-    assert.ok(c.t && c.r.length, k);
+    assert.ok(c.t && c.c && c.r.length, k);
     for (const id of c.f || []) assert.ok(FICHES[id], k + ' : ' + id);
-    for (const t of [c.t, c.s, c.q, c.ou, ...c.r].filter(Boolean)) assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, k + ' : ' + t);
+    for (const t of [c.t, c.c, c.s, c.g, c.n, c.p, c.q, c.ou, c.sous, ...c.r].filter(Boolean)) assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, k + ' : ' + t);
     if (k !== O.RACINE) assert.ok(O.parent(k), k);
+    if (c.e) assert.ok(c.sous, k + ' : la rangée de ses subordonnés a un titre');
+    if (c.p) assert.ok(c.n && c.q && c.q.includes(c.n), k + ' : le titulaire figure dans le détail');
+    if (c.g) assert.ok(c.q.startsWith(c.g + ' ' + c.n), k + ' : le détail commence par le grade et le nom');
   }
+  assert.equal(K.filter((k) => O.CASES[k].p).length, 31, 'un titulaire nommé dans 31 cases sur 35');
+  assert.deepEqual([O.CASES.cema.g, O.CASES.cema.n], ['Général d\'armée aérienne', 'Fabien Mandon']);
+  assert.deepEqual([O.CASES.aae.s, O.CASES.aae.g, O.CASES.aae.n], ['CEMAAE', 'Général d\'armée aérienne', 'Jérôme Bellanger']);
   assert.deepEqual(nu(O.CASES.aae.e), ['emaae', 'cdaoa', 'cfas', 'cde', 'ctaae', 'drhaae', 'ceam', 'eae']);
   assert.ok(O.CASES.aae.e.every((k) => O.CASES[k].air), 'la branche Air est mise en avant');
   assert.ok(!K.some((k) => O.CASES[k].s === 'CFA'), 'le commandement des forces aériennes a disparu en 2023');
+  assert.deepEqual(nu(O.chemin('ctaae')), ['pr', 'pm', 'min', 'cema', 'aae', 'ctaae']);
+  assert.equal(O.parent('gend'), 'pm', 'la gendarmerie relève du Gouvernement, par le ministre de l\'Intérieur');
+  assert.equal(O.parent('soutien'), 'cema', 'les services interarmées relèvent du chef d\'état-major des armées');
   assert.match(O.detail('ctaae'), /septembre 2023/);
   assert.match(O.detail('cema'), /<b>Qui<\/b>Général d&#39;armée aérienne Fabien Mandon/);
   assert.match(O.detail('cde'), /data-a="fiche-voir" data-id="ae-cde"/);
+  assert.match(O.detail('ceam'), /aucune source publique récente/);
   assert.equal(O.MAJ, '2026-12-02');
-  assert.match(O.arbre({ ouvert: 'cdaoa' }), /aria-expanded="true"/);
+  const compte = (h) => (h.match(/data-orga="/g) || []).length;
+  assert.equal(compte(O.pyramide({ chemin: ['pr'] })), 3, 'au départ : le président et sa rangée');
+  assert.equal(compte(O.pyramide({ chemin: O.chemin('aae') })), 26);
+  const h = O.pyramide({ chemin: O.chemin('cdaoa'), detail: true });
+  assert.match(h, /data-orga="cdaoa" aria-expanded="true" aria-current="true"/);
+  assert.ok(h.indexOf('id="org-detail"') > h.indexOf('data-orga="cdaoa"') && /Marc Le Bouil/.test(h.slice(h.indexOf('id="org-detail"'))), 'le détail suit la rangée de la case touchée');
+  assert.doesNotMatch(O.pyramide({ chemin: O.chemin('cdaoa') }), /org-detail/);
 });

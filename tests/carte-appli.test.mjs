@@ -149,23 +149,34 @@ test('carte de l\'Atlas : la relation avec la France et le calque des forces fra
   await contexte.close();
 });
 
-test('organigramme : de l\'Élysée aux grands commandements, une case s\'ouvre et mène aux fiches', async () => {
+test('organigramme : une pyramide qui se déplie, du président aux grands commandements, avec chaque titulaire', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  const cases = () => page.locator('#org-pyr [data-orga]').count();
   await page.click('#nav a[href="#atlas"]');
   await page.click('[data-a="atlas"][data-v="orga"]');
-  await page.waitForSelector('#organigramme');
-  assert.equal(await page.locator('#organigramme [data-orga]').count(), await page.evaluate(() => Object.keys(window.PDV.organigramme.CASES).length));
-  assert.equal(await page.locator('#organigramme .org-detail:not([hidden])').count(), 0);
+  await page.waitForSelector('#org-pyr');
+  assert.equal(await cases(), 3);
+  assert.equal(await page.locator('#org-detail').count(), 0);
+  for (const id of ['pm', 'min', 'cema', 'aae']) await page.click('[data-orga="' + id + '"]');
+  assert.equal(await cases(), 26);
+  assert.match(await texte(page, '[data-orga="cema"]'), /CEMA.*Général d'armée aérienne.*Fabien Mandon/s);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
   await page.click('[data-orga="ctaae"]');
-  await page.waitForSelector('#org-ctaae:not([hidden])');
-  assert.match(await texte(page, '#org-ctaae'), /Bordeaux-Mérignac.*septembre 2023/);
+  assert.match(await texte(page, '#org-detail'), /Cyrille Duvivier.*Bordeaux-Mérignac.*septembre 2023/s);
+  assert.equal(await page.locator('[data-orga="ctaae"]').getAttribute('aria-expanded'), 'true');
+  await page.click('[data-orga="ctaae"]');
+  assert.equal(await page.locator('#org-detail').count(), 0, 'retoucher la case referme son détail');
+  await page.click('[data-orga-va="marine"]');
+  assert.match(await texte(page, '#org-detail'), /Christophe Cluzel/);
+  assert.equal(await page.locator('[data-orga="alfan"]').count(), 1);
+  assert.equal(await page.locator('[data-orga="ctaae"]').count(), 0, 'une seule branche dépliée à la fois');
+  await page.click('[data-orga-va="pr"]');
+  assert.equal(await cases(), 3);
+  await page.click('[data-orga-va="aae"]');
   await page.click('[data-orga="cde"]');
-  await page.waitForSelector('#org-cde:not([hidden])');
-  assert.equal(await page.locator('#org-ctaae').isHidden(), true, 'une seule case ouverte à la fois');
-  await page.click('#org-cde [data-a="fiche-voir"]');
+  await page.click('#org-detail [data-a="fiche-voir"]');
   await page.waitForSelector('#liste details[open]');
   assert.equal(await page.evaluate(() => window.location.hash), '#fiches');
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });

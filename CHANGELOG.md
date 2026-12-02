@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.23.0, 2 décembre 2026
+
+- Organigramme en pyramide : le président en haut ; toucher une case fait apparaître ses subordonnés sur la rangée du dessous, avec son détail (qui, où, quoi, fiches liées). Des raccourcis mènent directement à l'armée de l'Air et de l'Espace, à l'armée de Terre, à la Marine et au chef d'état-major des armées.
+- Chaque case donne le grade et le nom de son titulaire, vérifiés le 2 décembre 2026 : président, Premier ministre, ministre, CEMA, DGA, SGA, DGSE, DRSD, CPCO, COS, COMCYBER, DRM, CEMAT, CEMM, CEMAAE, les grands commandements des trois armées et les trois préfets maritimes. Seul le titulaire actuel du CEAM n'est confirmé par aucune source publique récente : la case le dit.
+- Le commandement des opérations spéciales et celui de la cyberdéfense ont chacun leur case, comme la DGSE et la DRSD.
+- Corrections : la gendarmerie relève du Gouvernement, par le ministre de l'Intérieur, et non directement du président ; les services interarmées de soutien relèvent du chef d'état-major des armées, le service d'infrastructure de la défense du secrétariat général pour l'administration.
+
 ## 1.22.0, 2 décembre 2026
 
 - Nouveau pack « Officier, stratégie et tactique », 14 fiches vérifiées : les niveaux de la guerre, les principes enseignés depuis Foch, le commandement à la française, les principes du droit des conflits armés, le centre de gravité de Clausewitz, l'approche indirecte de Liddell Hart, la définition de la stratégie de Beaufre, Galula et la contre-insurrection, Billy Mitchell, les cinq cercles de Warden, la boucle OODA de Boyd, le rôle social de l'officier selon Lyautey, Vers l'armée de métier de De Gaulle, Ardant du Picq.
