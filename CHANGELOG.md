@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.18.0, 2 décembre 2026
+
+- Cartes de situation dans 159 fiches, là où la géographie aide à retenir : les 63 conflits depuis 1976, 29 opérations, 27 dates clés de l'ordre mondial, 12 repères d'histoire de France, et des fiches d'Afrique, du Proche-Orient, des grandes puissances, de la dissuasion et de l'armée de l'Air et de l'Espace. Les pays au cœur de la fiche sont en orange, les autres acteurs en bleu, et seuls sont nommés les lieux que la fiche cite ou les capitales des pays montrés. Les fiches sans intérêt géographique n'en ont pas.
+- La carte apparaît pendant la lecture des nouvelles fiches, dans la correction et dans la liste des fiches, où elle ne se dessine qu'à l'ouverture.
+
 ## 1.17.0, 2 décembre 2026
 
 - Nouvelle carte du monde sur l'accueil. Au survol de la souris (au toucher sur téléphone), chaque pays montre son drapeau, sa capitale, ses dirigeants vérifiés le 2 décembre 2026, ses organisations, deux repères à retenir pour une soixantaine de pays clés, les titres d'actualité qui le citent et les fiches qui en parlent, qu'un geste ouvre. Les 197 États et 44 territoires sont couverts.

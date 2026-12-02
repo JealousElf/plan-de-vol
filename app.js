@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.17.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.18.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -469,6 +469,7 @@
       if (!o.sansA) h += '<p class="fait-a">' + esc(f.a) + '</p>';
     }
     h += '<p class="fait-r">' + esc(f.r) + '</p>';
+    if (DATA.cartes && DATA.cartes.a(f.id)) h += '<figure class="situation" data-situation="' + esc(f.id) + '"></figure>';   // remplie par cartes.js une fois visible
     if (f.o) h += '<div class="oral-bloc"><small>À placer à l\'oral</small>' + esc(f.o) + '</div>';
     h += plusHtml(f);
     if (f.maj && p && p.maj) h += '<p class="note espace">Situation vérifiée le ' + dateFr(p.maj) + '.</p>';
@@ -1271,6 +1272,7 @@
     var ancien = document.getElementById('reponse'), garde = ancien ? { q: ancien.getAttribute('data-q'), v: ancien.value } : null;
     app.classList.toggle('arrive', !!S.haut);
     app.innerHTML = h;
+    if (DATA.cartes) DATA.cartes.remplir(app);
     if (S.haut) { S.haut = false; window.scrollTo(0, 0); }
     var champ = document.getElementById('reponse');   // une réponse en cours de frappe survit à un nouvel affichage
     if (champ && garde && garde.q === champ.getAttribute('data-q')) champ.value = garde.v;
@@ -1468,7 +1470,7 @@
     if (!e.target || e.target.id !== 'rech') return;
     S.fiches.q = e.target.value;
     var l = document.getElementById('liste'), p = pack(S.fiches.pack);
-    if (l && p) l.innerHTML = listeFiches(p);
+    if (l && p) { l.innerHTML = listeFiches(p); if (DATA.cartes) DATA.cartes.remplir(l); }
   });
   document.addEventListener('keydown', function (e) {
     var t = e.target, tag = t && t.tagName ? t.tagName : '';

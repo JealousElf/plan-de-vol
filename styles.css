@@ -27,6 +27,7 @@
   --g-grille: #E3EAF2;
   --g-1: #8FB6E6; --g-2: #5E97DA; --g-3: #2F6BB8; --g-4: #173F73;
   --mer: #DCE7F2; --terre: #C3CFDD; --terre-survol: #8EA4BE; --frontiere: #F7FAFD; --membre: #2F6BB8; --membre-survol: #173F73;
+  --acteur: #E2783F; --voisin: #8FB6E6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -36,7 +37,7 @@
     --balise: #FF8A4C; --sur-balise: #1F0E04; --piste: #070D17;
     --ok: #63D6A0; --ok-fond: #12382A; --ko: #FF9A8B; --ko-fond: #43201C; --attn: #F2B95F; --attn-fond: #3D2E12;
     --g-vide: #1F3050; --g-grille: #22324B; --g-1: #3A629A; --g-2: #5587C7; --g-3: #7FB0EC; --g-4: #BFDAFA;
-    --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA;
+    --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA; --acteur: #E8834F; --voisin: #3A629A;
   }
 }
 :root[data-theme="dark"] {
@@ -46,7 +47,7 @@
   --balise: #FF8A4C; --sur-balise: #1F0E04; --piste: #070D17;
   --ok: #63D6A0; --ok-fond: #12382A; --ko: #FF9A8B; --ko-fond: #43201C; --attn: #F2B95F; --attn-fond: #3D2E12;
   --g-vide: #1F3050; --g-grille: #22324B; --g-1: #3A629A; --g-2: #5587C7; --g-3: #7FB0EC; --g-4: #BFDAFA;
-  --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA;
+  --mer: #0E1A2C; --terre: #2C3F5E; --terre-survol: #48638C; --frontiere: #16233A; --membre: #7FB0EC; --membre-survol: #BFDAFA; --acteur: #E8834F; --voisin: #3A629A;
 }
 
 * { box-sizing: border-box; }
@@ -600,3 +601,15 @@ button.mr-nom:hover { text-decoration: underline; }
   .carte-corps { padding-right: calc(clamp(260px, 32%, 340px) + 16px); }
   .carte-pays { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(260px, 32%, 340px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
 }
+
+/* ---------- cartes de situation des fiches ---------- */
+.situation { margin: 12px 0 0; max-width: 460px; }
+.situation:empty { display: none; }
+.situation-svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 8px; }
+.situation-svg .mer { fill: var(--mer); }
+.situation-svg .pays { fill: var(--terre); stroke: var(--frontiere); stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.situation-svg .acteur { fill: var(--acteur); }
+.situation-svg .voisin { fill: var(--voisin); }
+.situation-svg .lieu { fill: var(--encre); stroke: var(--papier); }
+.situation-svg text { font-family: var(--ui); font-weight: 700; fill: var(--encre); stroke: var(--papier); paint-order: stroke; stroke-linejoin: round; }
+.situation figcaption { margin-top: 4px; font-size: 12px; color: var(--encre-2); }

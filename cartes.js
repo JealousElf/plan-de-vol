@@ -241,6 +241,101 @@
     return h + '</div>';
   }
 
+  /* ---------- cartes de situation des fiches (carte/situations.js) ---------- */
+  var BOITES = {};
+  /** Les anneaux d'un tracé : [{ x0, y0, x1, y1, a }], a étant l'aire. */
+  function anneaux(code) {
+    if (BOITES[code]) return BOITES[code];
+    var d = DATA.monde.d[code], r = [], p = DATA.monde.pts[code];
+    if (d) d.split(/(?=M)/).forEach(function (a) {
+      var q = a.replace(/[MZ]/g, '').split('L').map(function (c) { var v = c.split(','); return [+v[0], +v[1]]; }), b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, a: 0 }, i, j;
+      for (i = 0, j = q.length - 1; i < q.length; j = i++) {
+        b.a += (q[j][0] + q[i][0]) * (q[j][1] - q[i][1]) / 2;
+        b.x0 = Math.min(b.x0, q[i][0]); b.x1 = Math.max(b.x1, q[i][0]); b.y0 = Math.min(b.y0, q[i][1]); b.y1 = Math.max(b.y1, q[i][1]);
+      }
+      b.a = Math.abs(b.a); r.push(b);
+    });
+    if (p) r.push({ x0: p[0], y0: p[1], x1: p[0], y1: p[1], a: 0 });
+    BOITES[code] = r;
+    return r;
+  }
+  /** Le rectangle d'un pays : tous ses anneaux (tout), ou seulement les principaux, sans les îles lointaines (corps). */
+  function rectangle(code, tout) {
+    var l = anneaux(code), max = 0, r = [Infinity, Infinity, -Infinity, -Infinity];
+    l.forEach(function (b) { if (b.a > max) max = b.a; });
+    l.forEach(function (b) {
+      if (!tout && max && b.a < 0.05 * max) return;
+      r = [Math.min(r[0], b.x0), Math.min(r[1], b.y0), Math.max(r[2], b.x1), Math.max(r[3], b.y1)];
+    });
+    return r;
+  }
+  function codes(t) { return String(t || '').split(' ').filter(function (c) { return c && info(c); }); }
+  /** Le cadre [x, y, largeur, hauteur] d'une carte de situation : ses pays principaux et ses lieux, ou la zone z, avec une marge. */
+  function cadreSituation(e) {
+    var M = DATA.monde, r = [Infinity, Infinity, -Infinity, -Infinity], RATIO = 1.6;
+    function ajouter(q) { r = [Math.min(r[0], q[0]), Math.min(r[1], q[1]), Math.max(r[2], q[2]), Math.max(r[3], q[3])]; }
+    if (e.z) ajouter(boite(e.z));
+    else {
+      codes(e.p).forEach(function (c) { ajouter(rectangle(c)); });
+      (e.l || []).forEach(function (x) { var q = projeter(x[0], x[1]); ajouter([q[0], q[1], q[0], q[1]]); });
+      if (r[0] === Infinity) codes(e.s).forEach(function (c) { ajouter(rectangle(c)); });
+      var mx = Math.max(3, (r[2] - r[0]) * 0.15), my = Math.max(3, (r[3] - r[1]) * 0.15);
+      r = [r[0] - mx, r[1] - my, r[2] + mx, r[3] + my];
+    }
+    var w = Math.max(r[2] - r[0], 30), h = Math.max(r[3] - r[1], 18), cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
+    if (w / h > RATIO) h = w / RATIO; else w = h * RATIO;
+    if (w > M.l) { w = M.l; h = w / RATIO; }
+    if (h > M.h) { h = M.h; w = h * RATIO; }
+    var x = Math.max(0, Math.min(cx - w / 2, M.l - w)), y = Math.max(0, Math.min(cy - h / 2, M.h - h));
+    return [x, y, w, h].map(function (v) { return Math.round(v * 10) / 10; });
+  }
+  /** La carte de situation d'une fiche, en SVG avec sa légende ; '' si la fiche n'en a pas. */
+  function situation(id) {
+    var S = DATA.situations || {}, e = S[id], M = DATA.monde;
+    if (!e || !M) return '';
+    var vb = cadreSituation(e), u = vb[2] / 340, p = codes(e.p), s = codes(e.s), h = '', k, noms = [];
+    function voit(q) { return q[2] >= vb[0] && q[0] <= vb[0] + vb[2] && q[3] >= vb[1] && q[1] <= vb[1] + vb[3]; }
+    function classe(c) { return 'pays' + (p.indexOf(c) >= 0 ? ' acteur' : s.indexOf(c) >= 0 ? ' voisin' : ''); }
+    for (k in M.d) if (Object.prototype.hasOwnProperty.call(M.d, k) && voit(rectangle(k, true))) h += '<path class="' + classe(k) + '" d="' + M.d[k] + '"/>';
+    for (k in M.pts) if (Object.prototype.hasOwnProperty.call(M.pts, k) && voit([M.pts[k][0], M.pts[k][1], M.pts[k][0], M.pts[k][1]])) {
+      h += '<circle class="ile ' + classe(k) + '" cx="' + M.pts[k][0] + '" cy="' + M.pts[k][1] + '" r="' + (2.2 * u).toFixed(2) + '"/>';
+    }
+    /* Les lieux : un point et son nom, placé à droite, à gauche, au-dessus ou au-dessous, là où il ne chevauche ni un autre nom ni un point. */
+    var pris = [], places = (e.l || []).map(function (x) { return projeter(x[0], x[1]); }), fs = 11.5 * u;
+    places.forEach(function (q) { pris.push([q[0] - 3.2 * u, q[1] - 3.2 * u, q[0] + 3.2 * u, q[1] + 3.2 * u]); });
+    (e.l || []).forEach(function (x, n) {
+      var q = places[n], lw = 0.62 * fs * x[2].length, choix = null, j;
+      var essais = [[q[0] + 6 * u, q[1] + 4 * u, 'start'], [q[0] - 6 * u, q[1] + 4 * u, 'end'], [q[0], q[1] - 7 * u, 'middle'], [q[0], q[1] + 14 * u, 'middle']];
+      function rect(t) { var x0 = t[2] === 'start' ? t[0] : t[2] === 'end' ? t[0] - lw : t[0] - lw / 2; return [x0, t[1] - fs * 0.8, x0 + lw, t[1] + fs * 0.2]; }
+      function libre(r) {
+        if (r[0] < vb[0] || r[2] > vb[0] + vb[2] || r[1] < vb[1] || r[3] > vb[1] + vb[3]) return false;
+        for (var m = 0; m < pris.length; m++) if (m !== n && r[0] < pris[m][2] && r[2] > pris[m][0] && r[1] < pris[m][3] && r[3] > pris[m][1]) return false;
+        return true;
+      }
+      for (j = 0; j < essais.length && !choix; j++) if (libre(rect(essais[j]))) choix = essais[j];
+      if (!choix) choix = q[0] > vb[0] + vb[2] * 0.68 ? essais[1] : essais[0];
+      pris.push(rect(choix));
+      h += '<circle class="lieu" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (3.2 * u).toFixed(2) + '" stroke-width="' + (1.2 * u).toFixed(2) + '"/>' +
+        '<text x="' + choix[0].toFixed(1) + '" y="' + choix[1].toFixed(1) + '" font-size="' + fs.toFixed(2) + '" stroke-width="' + (3 * u).toFixed(2) + '"' +
+        (choix[2] !== 'start' ? ' text-anchor="' + choix[2] + '"' : '') + '>' + esc(x[2]) + '</text>';
+    });
+    p.concat(s).forEach(function (c) { noms.push(info(c).nom); });
+    (e.l || []).forEach(function (x) { noms.push(x[2]); });
+    return '<svg class="situation-svg" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + esc('Carte de situation : ' + noms.join(', ')) + '">' +
+      '<rect class="mer" x="' + vb[0] + '" y="' + vb[1] + '" width="' + vb[2] + '" height="' + vb[3] + '"/>' + h + '</svg>' +
+      (e.t ? '<figcaption>' + txt(e.t) + '</figcaption>' : '');
+  }
+  /** Remplit les cartes de situation visibles d'un élément : celles des fiches repliées attendent qu'on les ouvre. */
+  function remplir(el) {
+    if (!el || !el.querySelectorAll) return;
+    var l = el.querySelectorAll('.situation[data-situation]'), i, f, d;
+    for (i = 0; i < l.length; i++) {
+      f = l[i]; d = f.closest('details');
+      if (f.firstChild || (d && !d.open)) continue;
+      f.innerHTML = situation(f.getAttribute('data-situation'));
+    }
+  }
+
   /* ---------- page ---------- */
   var E = { region: 'monde', calque: '', choix: null, vb: null };   // l'état de la carte, gardé d'un affichage de l'accueil à l'autre
   function etat() { return { region: E.region, calque: E.calque, choix: E.choix, vb: E.vb, news: DATA.actualites && DATA.actualites.courantes }; }
@@ -332,6 +427,8 @@
       marquer();
       var l = el('carte-legende'); if (l) l.textContent = E.calque ? legende(E.calque) : 'Frontières selon les positions de la France et de l\'ONU. Fond Natural Earth, drapeaux flag-icons.';
     });
+    /* Une fiche qu'on déplie montre sa carte de situation. */
+    doc.addEventListener('toggle', function (ev) { if (ev.target && ev.target.tagName === 'DETAILS' && ev.target.open) remplir(ev.target); }, true);
     /* Les titres d'actualité arrivent après l'affichage : le panneau ouvert les reprend. */
     doc.addEventListener('pdv-actualites', function () { if (visible() && el('carte-pays')) montrer(survol || E.choix); });
     /* Un drapeau introuvable (hors connexion, jamais vu) : un cadre vide à la place. */
@@ -343,5 +440,6 @@
 
   DATA.cartes = { REGIONS: REGIONS, CALQUES: CALQUES, info: info, chefs: chefs, organisations: organisations, membres: membres, liste: liste, chercher: chercher,
     cite: cite, actusDe: actusDe, fichesDe: fichesDe, projeter: projeter, cadre: cadre, regionDe: regionDe, svg: svg, legende: legende,
-    panneau: panneau, bloc: function (e) { return bloc(e || etat()); }, etat: function () { return E; }, brancher: brancher };
+    panneau: panneau, bloc: function (e) { return bloc(e || etat()); }, etat: function () { return E; }, brancher: brancher,
+    situation: situation, cadreSituation: cadreSituation, remplir: remplir, a: function (id) { return !!(DATA.situations && DATA.situations[id] && DATA.monde); } };
 })(typeof window !== 'undefined' ? window : globalThis);

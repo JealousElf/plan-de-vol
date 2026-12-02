@@ -9,8 +9,8 @@ const lire = (f) => readFileSync(new URL(f, racine), 'utf8');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of readdirSync(new URL('data/', racine)).filter((f) => f.endsWith('.js') && f !== 'sujets.js').sort()) vm.runInContext(lire('data/' + f), ctx);
-for (const f of ['carte/monde.js', 'carte/pays.js', 'actualites.js', 'cartes.js']) vm.runInContext(lire(f), ctx);
-const { monde: M, pays: P, cartes: C } = ctx.PDV;
+for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js']) vm.runInContext(lire(f), ctx);
+const { monde: M, pays: P, cartes: C, situations: S } = ctx.PDV;
 const nu = (x) => JSON.parse(JSON.stringify(x));   // les tableaux nés dans le contexte vm n'ont pas le même prototype
 const codesCarte = [...new Set([...Object.keys(M.d), ...Object.keys(M.pts)])];
 const etats = Object.keys(P.etats), territoires = Object.keys(P.territoires);
@@ -169,4 +169,48 @@ test('drapeaux : un par forme de la carte, en SVG, sauf le Sahara occidental, qu
   const fichiers = new Set(readdirSync(dossier));
   assert.ok(fichiers.has('LICENCE'));
   for (const c of codesCarte.filter((c) => c !== 'EH')) assert.ok(fichiers.has(c.toLowerCase() + '.svg'), c);
+});
+
+/* ---------- cartes de situation des fiches ---------- */
+const FICHES = {};
+for (const p of ctx.PDV.packs) for (const f of p.faits) FICHES[f.id] = f;
+const sansAccent = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, '\'');
+
+test('cartes de situation : des fiches existantes, des pays connus, des lieux cités par la fiche ou capitales', () => {
+  assert.ok(Object.keys(S).length >= 150);
+  for (const [id, e] of Object.entries(S)) {
+    const f = FICHES[id];
+    assert.ok(f, id);
+    assert.deepEqual(Object.keys(e).filter((k) => !['p', 's', 'l', 'z', 't'].includes(k)), [], id);
+    const p = (e.p || '').split(' ').filter(Boolean), s = (e.s || '').split(' ').filter(Boolean);
+    assert.ok(p.length || s.length || (e.l || []).length, id + ' : rien à montrer');
+    for (const c of [...p, ...s]) assert.ok(codesCarte.includes(c), id + ' : ' + c);
+    assert.equal(new Set([...p, ...s]).size, p.length + s.length, id + ' : un pays en double');
+    const texte = sansAccent([f.t, f.d, f.q, f.a, f.r, f.o, f.c, f.g].join(' '));
+    const capitales = [...p, ...s].filter((c) => P.etats[c]).map((c) => P.etats[c][1].split(/ \(|,/)[0]);
+    for (const [lon, lat, nom] of e.l || []) {
+      assert.ok(lon >= -180 && lon <= 180 && lat >= -60 && lat <= 85, id + ' : ' + nom);
+      assert.ok(texte.includes(sansAccent(nom)) || capitales.includes(nom), id + ' : « ' + nom + ' » n\'est ni cité par la fiche ni une capitale montrée');
+    }
+    if (e.z) assert.ok(e.z[0] < e.z[2] && e.z[1] < e.z[3], id + ' : cadrage');
+    if (e.t) assert.doesNotMatch(e.t, /—|\s{2}|[’"]/, id);
+  }
+});
+
+test('cartes de situation : cadre aux proportions fixes, lieux dans le cadre, pays mis en avant dessinés', () => {
+  for (const [id, e] of Object.entries(S)) {
+    const [x, y, w, h] = C.cadreSituation(e);
+    assert.ok(x >= 0 && y >= 0 && x + w <= M.l + 0.1 && y + h <= M.h + 0.1, id);
+    assert.ok(Math.abs(w / h - 1.6) < 0.01, id + ' : proportions');
+    for (const [lon, lat, nom] of e.l || []) {
+      const [a, b] = C.projeter(lon, lat);
+      assert.ok(a >= x && a <= x + w && b >= y && b <= y + h, id + ' : ' + nom + ' hors du cadre');
+    }
+    const svg = C.situation(id);
+    assert.equal((svg.match(/<text /g) || []).length, (e.l || []).length, id);
+    for (const c of (e.p || '').split(' ').filter(Boolean)) assert.ok(svg.includes(' acteur'), id + ' : ' + c);
+    assert.equal(svg.includes('<figcaption>'), !!e.t, id);
+  }
+  assert.equal(C.situation('pas-une-fiche'), '');
+  assert.ok(C.a('cf-ukraine') && !C.a('ci-hugo'));
 });

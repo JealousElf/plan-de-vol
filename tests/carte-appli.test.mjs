@@ -92,3 +92,24 @@ test('carte de l\'accueil sur téléphone : un pays se touche, la bulle reste ca
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });
+
+test('fiches : la carte de situation se dessine quand on déplie la fiche, et pendant la lecture d\'une séance', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
+  await page.evaluate(() => { window.location.hash = '#fiches'; });
+  await page.click('.onglets.themes button:has-text("Histoire")');
+  await page.click('[data-a="fpack"][data-p="cf"]');
+  const fiche = page.locator('#liste details.fiche', { hasText: 'Guerre russo-ukrainienne' });
+  assert.equal(await fiche.locator('.situation svg').count(), 0, 'rien n\'est dessiné tant que la fiche est repliée');
+  await fiche.locator(':scope > summary').click();
+  await fiche.locator('.situation svg').waitFor();
+  assert.match(await fiche.locator('.situation svg').getAttribute('aria-label'), /^Carte de situation : Ukraine, Russie, Biélorussie, Kiev/);
+  assert.equal(await fiche.locator('.situation svg text').count(), 3);
+
+  await page.evaluate(() => { window.location.hash = '#accueil'; });
+  await page.waitForSelector('#carte');
+  await page.evaluate(() => window.PDV.test.lancer('avance', [{ id: 'af-djibouti', fmt: 'decouverte' }, { id: 'ci-hugo', fmt: 'decouverte' }]));
+  await page.waitForSelector('.situation svg');
+  assert.match(await page.locator('.situation svg').getAttribute('aria-label'), /Djibouti/);
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
