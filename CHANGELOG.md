@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.13.0, 2 décembre 2026
+
+- Nouveau pack « Grandes puissances et forums » dans le thème Géopolitique : 23 fiches sur les États-Unis (élections de mi-mandat de 2026, budget militaire, Dôme d'or, département de la Guerre, doctrine Monroe), la Chine (Xi Jinping, Taïwan, marine, arsenal nucléaire, mer de Chine), la Russie (ministre de la Défense, soldats nord-coréens, économie de guerre), l'Inde, le Quad, le Japon, la Turquie, le Brésil, le Royaume-Uni, l'Allemagne, le G7 et l'Organisation de coopération de Shanghai.
+
 ## 1.12.0, 2 décembre 2026
 
 - Nouveau pack « ONU, Union européenne et OTAN » dans le thème Géopolitique : 26 fiches sur le Conseil de sécurité et le veto, le secrétaire général et sa succession, le chapitre VII, la responsabilité de protéger, les cours de La Haye, les dirigeants de l'Union, la Boussole stratégique, les instruments de financement de la défense, l'élargissement, le traité de Lisbonne, l'OTAN (secrétaire général, commandements, Concept stratégique, article 4, flanc est, sommet d'Ankara).

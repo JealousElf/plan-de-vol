@@ -1,5 +1,5 @@
 /* Plan de vol : tout le contenu est mis en cache à l'installation, puis servi sans réseau. */
-var VERSION = "pdv-5ad0c8b651cf";
+var VERSION = "pdv-ef571dcedac4";
 var FICHIERS = [
   "index.html",
   "styles.css",
@@ -34,6 +34,7 @@ var FICHIERS = [
   "data/organisations.js",
   "data/proche-orient.js",
   "data/programmes.js",
+  "data/puissances.js",
   "data/sujets.js"
 ];
 var ACTU = 'pdv-actu';
