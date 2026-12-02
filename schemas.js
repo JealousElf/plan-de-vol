@@ -170,6 +170,20 @@
       ],
       pied: 'Chaque technique de renseignement est autorisée par le Premier ministre après avis de la CNCTR, autorité administrative indépendante ; la délégation parlementaire au renseignement assure le contrôle du Parlement.',
       fiches: ['rl-cercle', 'rl-cnctr', 'rl-dgse', 'rl-dgsi', 'rl-drsd']
+    },
+    ia: {
+      titre: 'Le règlement européen sur l\'IA : quatre niveaux de risque',
+      tete: ['Règlement du 13 juin 2024', 'en vigueur depuis le 1er août 2024, appliqué par étapes'],
+      colonnes: [
+        { titre: 'Interdire ou encadrer', etapes: [
+          ['Risque inacceptable', 'interdit depuis le 2 février 2025, comme la notation sociale'],
+          ['Haut risque', 'recrutement, éducation, infrastructures critiques : qualité des données, transparence, contrôle humain']] },
+        { titre: 'Informer ou laisser libre', etapes: [
+          ['Risque limité', 'les agents conversationnels signalent qu\'ils sont des IA'],
+          ['Risque minimal', 'pas d\'obligation particulière']] }
+      ],
+      pied: 'Hors champ : les systèmes utilisés exclusivement à des fins militaires, de défense ou de sécurité nationale, qui relèvent des États.',
+      fiches: ['tc-aiact']
     }
   };
   var PAR_FICHE = {};

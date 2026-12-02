@@ -190,5 +190,11 @@ window.PDV.situations = {
   /* ---------- renseignement et logistique ---------- */
   "rl-rainbow": { p: "NZ", l: [[174.76, -36.85, "Auckland"], [174.78, -41.29, "Wellington"]], z: [165, -48, 180, -33] },
   "rl-skripal": { p: "GB", l: [[-1.79, 51.07, "Salisbury"], [-0.13, 51.51, "Londres"]], z: [-6.5, 49.8, 2, 55.8] },
-  "rl-voiesacree": { s: "FR", l: [[5.16, 48.77, "Bar-le-Duc"], [5.38, 49.16, "Verdun"], [2.35, 48.86, "Paris"]], z: [1, 47, 8, 50.6] }
+  "rl-voiesacree": { s: "FR", l: [[5.16, 48.77, "Bar-le-Duc"], [5.38, 49.16, "Verdun"], [2.35, 48.86, "Paris"]], z: [1, 47, 8, 50.6] },
+  /* ---------- espace, cyber, IA et drones ---------- */
+  "tc-asterix": { p: "DZ GF", s: "FR", l: [[-3.05, 30.88, "Hammaguir"], [-52.77, 5.24, "Kourou"]], z: [-60, 0, 12, 52] },
+  "tc-estonie": { p: "EE", s: "RU", l: [[24.75, 59.44, "Tallinn"]], z: [19, 55.5, 32, 61.5] },
+  "tc-stuxnet": { p: "IR", l: [[51.73, 33.72, "Natanz"], [51.39, 35.69, "Téhéran"]] },
+  "tc-tb2": { p: "AZ AM", s: "TR", l: [[46.75, 39.82, "Haut-Karabakh"], [49.87, 40.41, "Bakou"], [44.51, 40.18, "Erevan"]], z: [36, 36.5, 51.5, 43.5] },
+  "tc-toile": { p: "UA", s: "RU", l: [[33.46, 68.15, "Olenia"], [103.57, 52.92, "Belaïa"], [39.57, 54.64, "Diaguilevo"], [40.98, 57.06, "Ivanovo"], [30.52, 50.45, "Kiev"]], z: [20, 42, 110, 72] }
 };

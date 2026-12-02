@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.28.0, 2 décembre 2026
+
+- Nouveau pack « Espace, cyber, IA et drones », 16 fiches vérifiées : Spoutnik, Astérix et la France troisième puissance spatiale, la guerre des étoiles et le Dôme d'or, les tirs antisatellites, Galileo, Starlink en Ukraine, les cyberattaques contre l'Estonie, Stuxnet, TV5 Monde et NotPetya, les SALA et SALIA, le règlement européen sur l'IA, le sommet de Paris sur l'IA, le Bayraktar TB2, le Shahed et l'opération Toile d'araignée.
+- Un schéma des niveaux de risque du règlement européen sur l'IA et cinq cartes : Hammaguir et Kourou, l'Estonie, Natanz, le Haut-Karabakh, les bases russes frappées le 1er juin 2025. Les cases de l'organigramme (ministre, cyberdéfense, Commandement de l'espace) mènent aussi aux nouvelles fiches.
+
 ## 1.27.0, 2 décembre 2026
 
 - Nouveau pack « Renseignement et logistique », 13 fiches vérifiées : le premier cercle du renseignement et sa coordination, la DGSE, la DGSI, la DRSD, la loi renseignement de 2015 et la CNCTR, VIGINUM et le réseau Portal Kombat, Enigma et le renseignement français, l'affaire du Rainbow Warrior, l'affaire Skripal, la Voie sacrée, le commissariat des armées, le Service de l'énergie opérationnelle, le service de santé et le module Morphée.
