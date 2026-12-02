@@ -1,0 +1,97 @@
+/* Plan de vol : les schémas des fiches, pour voir d'un coup d'œil une organisation que le texte décrit en plusieurs phrases.
+   Chaque schéma reprend les faits de ses fiches, sans rien y ajouter d'autre que des repères stables. Testé sans navigateur. */
+(function (racine) {
+  'use strict';
+  var DATA = racine.PDV || (racine.PDV = { packs: [], sujets: [] });
+
+  /* Un schéma : titre ; tete, la case du haut [titre, précision] ; colonnes [{ titre, etapes: [[titre, précision], ...] }], lues de haut en bas ;
+     pied, une remarque ; fiches, celles qui le montrent. */
+  var SCHEMAS = {
+    commandement: {
+      titre: 'Qui décide, qui commande, qui prépare',
+      tete: ['Conseil de défense et de sécurité nationale', 'présidé par le chef de l\'État : les grandes décisions de défense'],
+      colonnes: [
+        { titre: 'Employer les forces : la chaîne opérationnelle', etapes: [
+          ['Président de la République', 'chef des armées (article 15)'],
+          ['Chef d\'état-major des armées', 'commande les opérations, conseiller militaire du Gouvernement'],
+          ['Centre de planification et de conduite des opérations', 'à Balard : planifie et conduit, jour et nuit'],
+          ['Commandants sur le terrain', 'conduisent l\'action sur le théâtre']] },
+        { titre: 'Préparer les forces : la chaîne organique', etapes: [
+          ['Premier ministre', 'responsable de la défense nationale (article 21)'],
+          ['Ministre des Armées', 'budget, équipements, personnel, infrastructures'],
+          ['Chef d\'état-major des armées', 'organisation interarmées, avenir des forces'],
+          ['Chefs d\'état-major d\'armée', 'Terre, Marine, Air et Espace : recruter, former, entraîner, équiper']] }
+      ],
+      pied: 'Le Gouvernement dispose de la force armée (article 20) ; le Parlement vote les moyens et contrôle les opérations extérieures (article 35).',
+      fiches: ['og-art15', 'og-art20', 'og-cdsn', 'og-cema', 'og-ministre', 'og-chefs', 'og-cpco']
+    },
+    dissuasion: {
+      titre: 'La dissuasion nucléaire française',
+      tete: ['Président de la République', 'seul à pouvoir ordonner l\'engagement des forces nucléaires (décret du 14 janvier 1964)'],
+      colonnes: [
+        { titre: 'Composante océanique', etapes: [
+          ['Quatre sous-marins lanceurs d\'engins', 'basés à l\'Île Longue, près de Brest'],
+          ['Au moins un en patrouille', 'en permanence depuis 1972'],
+          ['Missile M51', 'seize par sous-marin'],
+          ['Invulnérable', 'garantit la riposte']] },
+        { titre: 'Composante aéroportée', etapes: [
+          ['Rafale des Forces aériennes stratégiques', 'armée de l\'Air et de l\'Espace'],
+          ['Rafale de la force aéronavale nucléaire', 'Marine nationale'],
+          ['Missile ASMPA', 'air-sol moyenne portée amélioré'],
+          ['Visible', 'signifie la détermination']] }
+      ],
+      pied: 'La composante sol-sol a disparu : silos du plateau d\'Albion fermés en 1996, dernier Hadès démantelé en 1997.',
+      fiches: ['og-composantes', 'og-nucl', 'nu-1996']
+    },
+    securite: {
+      titre: 'Le Conseil de sécurité des Nations unies',
+      tete: ['Quinze membres', 'responsabilité principale du maintien de la paix (Charte de 1945)'],
+      colonnes: [
+        { titre: 'Cinq membres permanents', etapes: [
+          ['États-Unis, Russie, Chine, Royaume-Uni, France', 'vainqueurs de 1945'],
+          ['Droit de veto', 'sur toute résolution de fond']] },
+        { titre: 'Dix membres non permanents', etapes: [
+          ['Élus pour deux ans', 'par l\'Assemblée générale'],
+          ['Cinq renouvelés chaque année', 'selon une répartition régionale']] }
+      ],
+      pied: 'Une décision de fond exige neuf voix, sans veto d\'un membre permanent.',
+      fiches: ['oi-conseil', 'oi-veto']
+    },
+    otan: {
+      titre: 'L\'organisation de l\'OTAN',
+      tete: ['Conseil de l\'Atlantique nord', 'les 32 Alliés, décisions par consensus ; présidé par le secrétaire général, Mark Rutte'],
+      colonnes: [
+        { titre: 'Commandement allié Opérations', etapes: [
+          ['Commandant suprême en Europe (SACEUR)', 'toujours un général américain, depuis Eisenhower en 1951'],
+          ['SHAPE, à Mons (Belgique)', 'planifie et conduit les opérations']] },
+        { titre: 'Commandement allié Transformation', etapes: [
+          ['Un officier général français', 'depuis le retour dans le commandement intégré, en 2009'],
+          ['Norfolk (États-Unis)', 'prépare l\'Alliance aux guerres futures']] }
+      ],
+      fiches: ['oi-saceur', 'oi-rutte', 'og-otan']
+    }
+  };
+  var PAR_FICHE = {};
+  Object.keys(SCHEMAS).forEach(function (k) { SCHEMAS[k].fiches.forEach(function (id) { PAR_FICHE[id] = k; }); });
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    }).replace(/ ([;:!?])/g, ' $1');
+  }
+  function cas(c) { return '<b>' + esc(c[0]) + '</b>' + (c[1] ? '<span>' + esc(c[1]) + '</span>' : ''); }
+  /** Le schéma d'une fiche, en HTML ; '' si elle n'en a pas. */
+  function html(id) {
+    var s = SCHEMAS[PAR_FICHE[id]];
+    if (!s) return '';
+    var h = '<figure class="schema"><figcaption class="schema-titre">' + esc(s.titre) + '</figcaption>';
+    if (s.tete) h += '<div class="schema-tete">' + cas(s.tete) + '</div>';
+    h += '<div class="schema-colonnes">' + s.colonnes.map(function (c) {
+      return '<div class="schema-col"><p class="schema-col-t">' + esc(c.titre) + '</p><ol>' + c.etapes.map(function (e) { return '<li>' + cas(e) + '</li>'; }).join('') + '</ol></div>';
+    }).join('') + '</div>';
+    if (s.pied) h += '<p class="schema-pied">' + esc(s.pied) + '</p>';
+    return h + '</figure>';
+  }
+
+  DATA.schemas = { SCHEMAS: SCHEMAS, de: function (id) { return PAR_FICHE[id] || null; }, html: html };
+})(typeof window !== 'undefined' ? window : globalThis);

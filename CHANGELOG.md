@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.19.0, 2 décembre 2026
+
+- Schémas dans quatorze fiches : la chaîne de commandement, avec la chaîne opérationnelle (employer les forces) et la chaîne organique (les préparer), dans les sept fiches sur le président, le Gouvernement, le Conseil de défense, le ministre, le chef d'état-major des armées, les chefs d'état-major d'armée et le centre des opérations ; les deux composantes de la dissuasion ; la composition du Conseil de sécurité ; l'organisation de l'OTAN. Chaque schéma reprend les faits de ses fiches.
+
 ## 1.18.0, 2 décembre 2026
 
 - Cartes de situation dans 159 fiches, là où la géographie aide à retenir : les 63 conflits depuis 1976, 29 opérations, 27 dates clés de l'ordre mondial, 12 repères d'histoire de France, et des fiches d'Afrique, du Proche-Orient, des grandes puissances, de la dissuasion et de l'armée de l'Air et de l'Espace. Les pays au cœur de la fiche sont en orange, les autres acteurs en bleu, et seuls sont nommés les lieux que la fiche cite ou les capitales des pays montrés. Les fiches sans intérêt géographique n'en ont pas.

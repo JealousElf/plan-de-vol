@@ -1,5 +1,5 @@
 /* Plan de vol : tout le contenu est mis en cache à l'installation, puis servi sans réseau. */
-var VERSION = "pdv-3877509658f0";
+var VERSION = "pdv-c6fddd13ca52";
 var FICHIERS = [
   "index.html",
   "styles.css",
@@ -14,6 +14,7 @@ var FICHIERS = [
   "synchronisation.js",
   "actualites.js",
   "cartes.js",
+  "schemas.js",
   "manifest.webmanifest",
   "fonts/b612-latin-400-normal.woff2",
   "fonts/b612-latin-700-normal.woff2",

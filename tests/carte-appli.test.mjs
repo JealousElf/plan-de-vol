@@ -113,3 +113,19 @@ test('fiches : la carte de situation se dessine quand on déplie la fiche, et pe
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });
+
+test('fiches : le schéma de la chaîne de commandement accompagne la fiche du chef d\'état-major des armées', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.evaluate(() => { window.location.hash = '#fiches'; });
+  await page.click('.onglets.themes button:has-text("Armées françaises")');
+  await page.click('[data-a="fpack"][data-p="org"]');
+  const fiche = page.locator('#liste details.fiche', { hasText: 'Chef d\'état-major des armées' }).first();
+  await fiche.locator(':scope > summary').click();
+  const schema = fiche.locator('.schema');
+  await schema.waitFor();
+  assert.equal(await schema.locator('.schema-col').count(), 2);
+  assert.match(await texte(page, '#liste details[open] .schema-tete'), /^Conseil de défense et de sécurité nationale/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});

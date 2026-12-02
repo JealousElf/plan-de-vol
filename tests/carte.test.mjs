@@ -9,7 +9,7 @@ const lire = (f) => readFileSync(new URL(f, racine), 'utf8');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of readdirSync(new URL('data/', racine)).filter((f) => f.endsWith('.js') && f !== 'sujets.js').sort()) vm.runInContext(lire('data/' + f), ctx);
-for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js']) vm.runInContext(lire(f), ctx);
+for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js', 'schemas.js']) vm.runInContext(lire(f), ctx);
 const { monde: M, pays: P, cartes: C, situations: S } = ctx.PDV;
 const nu = (x) => JSON.parse(JSON.stringify(x));   // les tableaux nés dans le contexte vm n'ont pas le même prototype
 const codesCarte = [...new Set([...Object.keys(M.d), ...Object.keys(M.pts)])];
@@ -213,4 +213,19 @@ test('cartes de situation : cadre aux proportions fixes, lieux dans le cadre, pa
   }
   assert.equal(C.situation('pas-une-fiche'), '');
   assert.ok(C.a('cf-ukraine') && !C.a('ci-hugo'));
+});
+
+test('schémas : chaque schéma va à des fiches existantes, une seule fois chacune, dans la typographie de l\'application', () => {
+  const sch = ctx.PDV.schemas, vues = new Set();
+  for (const [k, sc] of Object.entries(sch.SCHEMAS)) {
+    assert.ok(sc.titre && sc.colonnes.length >= 2 && sc.fiches.length, k);
+    for (const id of sc.fiches) { assert.ok(FICHES[id], k + ' : ' + id); assert.ok(!vues.has(id), id + ' a deux schémas'); vues.add(id); assert.equal(sch.de(id), k); }
+    const textes = [sc.titre, sc.pied || '', ...(sc.tete || []), ...sc.colonnes.flatMap((c) => [c.titre, ...c.etapes.flat()])];
+    for (const t of textes) assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, k + ' : ' + t);
+    const h = sch.html(sc.fiches[0]);
+    assert.equal((h.match(/<li>/g) || []).length, sc.colonnes.reduce((n, c) => n + c.etapes.length, 0));
+    assert.match(h, /^<figure class="schema">/);
+  }
+  assert.equal(sch.html('ci-hugo'), '');
+  assert.match(sch.html('og-cema'), /Chef d&#39;état-major des armées<\/b><span>commande les opérations/);
 });
