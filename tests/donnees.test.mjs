@@ -117,6 +117,13 @@ test('chaque fiche des packs a son paragraphe « En savoir plus », rangé dans 
   for (const p of packs) for (const f of p.faits) assert.ok(typeof f.c === 'string', `${f.id} : il manque le paragraphe « En savoir plus » (champ c)`);
 });
 
+test('le nombre annoncé sous le titre d\'un pack est son vrai nombre de fiches', () => {
+  for (const p of packs) {
+    const m = String(p.sous || '').match(/^(\d+) /);
+    if (m) assert.equal(+m[1], p.faits.length, `pack ${p.id} : « ${p.sous.slice(0, 30)}… » pour ${p.faits.length} fiches`);
+  }
+});
+
 test('le pack de citations : un auteur à trouver, un paragraphe, et jamais dans la frise', () => {
   const cit = packs.find((p) => p.id === 'cit');
   assert.ok(cit, 'pack cit absent');

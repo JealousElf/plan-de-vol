@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.16.0, 2 décembre 2026
+
+- Carnet : « Maîtrise par thème » affiche la même maîtrise que la check-list de l'accueil, le nombre de fiches vues et, sous chaque barre, les fiches acquises, en cours, à découvrir et le taux de bonnes réponses. Une note rappelle qu'une fiche est acquise après quatre bonnes réponses espacées.
+- Une séance commencée sur un appareil se reprend sur un autre relié par le même code : la séance en cours voyage avec la progression synchronisée, et un abandon part sans attendre.
+- Correction : le pack « ONU, Union européenne et OTAN » compte 25 fiches, et non 26 ; un test vérifie désormais le nombre annoncé sous chaque pack.
+
 ## 1.15.0, 2 décembre 2026
 
 - Nouveau pack « Dissuasion nucléaire » dans le thème Armées françaises : 18 fiches sur Lucien Poirier et la dissuasion du faible au fort, Charles Ailleret et la défense tous azimuts, la capacité de seconde frappe, le non-emploi en premier, les grands discours présidentiels de 2006 à 2026, Canopus, Le Redoutable, l'abandon de la composante terrestre en 1996, la Direction des applications militaires du CEA, l'exercice Poker, les arsenaux mondiaux selon le SIPRI 2026, Israël, la dissuasion britannique, le partage nucléaire de l'OTAN, l'Orechnik et la doctrine russe, les traités TICE et TIAN, et l'AIEA.
@@ -14,7 +20,7 @@
 
 ## 1.12.0, 2 décembre 2026
 
-- Nouveau pack « ONU, Union européenne et OTAN » dans le thème Géopolitique : 26 fiches sur le Conseil de sécurité et le veto, le secrétaire général et sa succession, le chapitre VII, la responsabilité de protéger, les cours de La Haye, les dirigeants de l'Union, la Boussole stratégique, les instruments de financement de la défense, l'élargissement, le traité de Lisbonne, l'OTAN (secrétaire général, commandements, Concept stratégique, article 4, flanc est, sommet d'Ankara).
+- Nouveau pack « ONU, Union européenne et OTAN » dans le thème Géopolitique : 25 fiches sur le Conseil de sécurité et le veto, le secrétaire général et sa succession, le chapitre VII, la responsabilité de protéger, les cours de La Haye, les dirigeants de l'Union, la Boussole stratégique, les instruments de financement de la défense, l'élargissement, le traité de Lisbonne, l'OTAN (secrétaire général, commandements, Concept stratégique, article 4, flanc est, sommet d'Ankara).
 
 ## 1.11.0, 2 décembre 2026
 

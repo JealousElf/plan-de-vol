@@ -4,7 +4,7 @@ window.PDV.packs.push({
   theme: "Géopolitique",
   titre: "ONU, Union européenne et OTAN",
   court: "ONU, UE, OTAN",
-  sous: "26 repères : institutions, dirigeants, règles et décisions récentes",
+  sous: "25 repères : institutions, dirigeants, règles et décisions récentes",
   maj: "2026-12-02",
   faits: [
     /* ---------- Nations unies ---------- */

@@ -47,7 +47,9 @@ async function appareil(service, options) {
 const progression = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('pdv.progression.v1') || '{"cards":{}}'));
 async function unePartie(page, bonnes) {
   await page.goto(env.url + '#accueil');
-  await page.click('[data-a="jour"]');
+  await page.waitForSelector('.bloc.seance');
+  // une séance laissée en cours sur l'autre appareil se reprend ici
+  if (await page.locator('[data-a="reprendre"]').count()) await page.click('[data-a="reprendre"]'); else await page.click('[data-a="jour"]');
   for (let i = 0; i < bonnes; i++) {
     await jusquAuxChoix(page);
     await repondre(page, true);
@@ -114,6 +116,54 @@ test('un code relie deux appareils : la progression suit dans les deux sens', as
 
   assert.equal(service.preflights, 0, 'aucune requête ne demande d\'autorisation préalable au navigateur');
   assert.deepEqual([...service.types], ['text/plain']);
+  assert.deepEqual(a.erreurs.concat(b.erreurs), []);
+  await a.contexte.close(); await b.contexte.close();
+});
+
+test('une séance commencée sur un appareil se reprend sur l\'autre, et une séance abandonnée ne revient pas', async () => {
+  const service = fauxService();
+  const a = await appareil(service);
+  await a.page.click('[data-a="code-creer"]');
+  await attendreSync(a.page, 'Synchronisé');
+  const code = await texte(a.page, '#code-affiche');
+
+  // A commence la séance du jour, répond à une question puis s'arrête
+  await a.page.goto(env.url + '#accueil');
+  await a.page.click('[data-a="jour"]');
+  await jusquAuxChoix(a.page);
+  await repondre(a.page, true);
+  await a.page.waitForSelector('.opt[disabled]');
+  await a.page.click('.feuille [data-a="suite"]');
+  await jusquAuxChoix(a.page);
+  const ou = await texte(a.page, '.compte');
+  await a.page.click('[data-a="quitter"]');
+  await attendreSync(a.page, 'Synchronisé');
+
+  // B, relié par le code, propose de reprendre au même endroit
+  const b = await appareil(service);
+  await b.page.fill('#code', code);
+  await b.page.click('[data-a="code-relier"]');
+  await b.page.waitForSelector('#code-affiche');
+  await attendreSync(b.page, 'Synchronisé');
+  await b.page.goto(env.url + '#accueil');
+  await b.page.waitForSelector('[data-a="reprendre"]');
+  assert.match(await texte(b.page, '.bloc.seance .chiffres'), /^Quiz commencé/);
+  await b.page.click('[data-a="reprendre"]');
+  await b.page.waitForSelector('.compte');
+  assert.equal(await texte(b.page, '.compte'), ou);
+
+  // B abandonne : A, à sa prochaine ouverture, ne propose plus de reprendre
+  await b.page.click('[data-a="quitter"]');
+  await attendreSync(b.page, 'Synchronisé');
+  const ecritures = service.ecritures;
+  await b.page.click('[data-a="seance-abandon"]');
+  for (let i = 0; i < 40 && service.ecritures === ecritures; i++) await b.page.waitForTimeout(100);
+  assert.ok(service.ecritures > ecritures, 'l\'abandon part sans attendre');
+  await attendreSync(b.page, 'Synchronisé');
+  await a.page.reload();
+  await attendreSync(a.page, 'Synchronisé');
+  await a.page.waitForSelector('.bloc.seance');
+  assert.equal(await a.page.locator('[data-a="reprendre"]').count(), 0);
   assert.deepEqual(a.erreurs.concat(b.erreurs), []);
   await a.contexte.close(); await b.contexte.close();
 });

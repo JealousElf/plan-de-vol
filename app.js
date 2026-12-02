@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.15.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.16.0', DATE_APP = '2 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -84,8 +84,13 @@
 
   /* ---------- progression ---------- */
   function vide() {
-    return { v: 1, epoch: 0, cards: {}, days: {}, best: {}, oraux: [], flags: {}, diag: 0,
+    return { v: 1, epoch: 0, cards: {}, days: {}, best: {}, oraux: [], flags: {}, diag: 0, seance: null,
       set: { exam: null, neu: 10, prep: 30, expo: 10, quest: 10, blitz: 15, enchaine: 0, t: 0 } };
+  }
+  /** La séance en cours voyage avec la progression : { jour, kind, items, i, ok, n, rates, t }, ou { jour, fini: true, t } une fois finie ou abandonnée. */
+  function seanceValide(x) {
+    if (!x || typeof x !== 'object' || typeof x.t !== 'number' || typeof x.jour !== 'number') return false;
+    return x.fini === true || (Array.isArray(x.items) && typeof x.i === 'number');
   }
   function normaliser(p) {
     var b = vide(), k;
@@ -96,6 +101,7 @@
       for (k in b.set) if (Object.prototype.hasOwnProperty.call(p.set, k) && (p.set[k] !== null || k === 'exam')) b.set[k] = p.set[k];
     }
     b.diag = +p.diag || 0; b.epoch = +p.epoch || 0;
+    b.seance = seanceValide(p.seance) ? p.seance : null;
     return b;
   }
   function lireLocal() {
@@ -143,6 +149,9 @@
     m.diag = Math.max(a.diag || 0, b.diag || 0);
     if ((a.diag || 0) > (b.diag || 0)) A = true;
     if ((b.diag || 0) > (a.diag || 0)) B = true;
+    var ta = a.seance ? a.seance.t : -1, tb = b.seance ? b.seance.t : -1;
+    m.seance = ta >= tb ? a.seance || null : b.seance;
+    if (ta > tb) A = true; else if (tb > ta) B = true;
     return { m: m, aPlus: A, bPlus: B };
   }
 
@@ -229,25 +238,31 @@
   var S = { ses: null, frise: null, choix: null, oral: null, tirage: null, msg: null, raz: false, couper: false, haut: false, fiches: { pack: null, q: '', st: '' } };
   var chrono = { id: 0, fin: 0, dur: 0, auto: 0 };
 
-  /* La séance du jour (et la séance d'avance) est gardée sur l'appareil jusqu'au soir : on la reprend là où on l'a quittée. */
-  var SEANCE = 'pdv.seance.v1';
+  /* La séance du jour (et la séance d'avance) est gardée jusqu'au soir dans la progression, donc synchronisée :
+     on la reprend là où on l'a quittée, sur cet appareil ou sur un autre. */
+  var SEANCE = 'pdv.seance.v1';   // ancienne place, sur l'appareil seulement (avant 1.16.0)
   function sauverSeance() {
     var s = S.ses;
     if (!s || (s.kind !== 'jour' && s.kind !== 'avance' && s.kind !== 'revision')) return;
-    try {
-      if (s.fini) { window.localStorage.removeItem(SEANCE); return; }
-      var i = s.q && s.q.fmt !== 'decouverte' && s.rep !== null && s.rep !== 'vu' ? s.i + 1 : s.i;
-      window.localStorage.setItem(SEANCE, JSON.stringify({ jour: auj(), kind: s.kind, items: s.items, i: i, ok: s.ok, n: s.n, rates: s.rates }));
-    } catch (e) { /* stockage plein ou absent : la séance n'est simplement pas gardée */ }
+    if (s.fini) { P.seance = { jour: auj(), fini: true, t: Date.now() }; commit(); return; }
+    var i = s.q && s.q.fmt !== 'decouverte' && s.rep !== null && s.rep !== 'vu' ? s.i + 1 : s.i;
+    P.seance = { jour: auj(), kind: s.kind, items: s.items, i: i, ok: s.ok, n: s.n, rates: s.rates, t: Date.now() };
+    commit();
   }
   function seanceEnCours() {
+    var r = P.seance;
+    if (!r || r.fini || r.jour !== auj() || !Array.isArray(r.items) || typeof r.i !== 'number') return null;
+    return r.items.slice(r.i).some(function (it) { return it && FACTS[it.id]; }) ? r : null;
+  }
+  function oublierSeance() { P.seance = { jour: auj(), fini: true, t: Date.now() }; commit(); }
+  /* Une séance gardée par une version précédente passe dans la progression. */
+  (function () {
     try {
       var r = JSON.parse(window.localStorage.getItem(SEANCE) || 'null');
-      if (!r || r.jour !== auj() || !Array.isArray(r.items) || typeof r.i !== 'number') return null;
-      return r.items.slice(r.i).some(function (it) { return it && FACTS[it.id]; }) ? r : null;
-    } catch (e) { return null; }
-  }
-  function oublierSeance() { try { window.localStorage.removeItem(SEANCE); } catch (e) { /* rien à faire */ } }
+      window.localStorage.removeItem(SEANCE);
+      if (r && !P.seance && r.jour === auj() && Array.isArray(r.items) && typeof r.i === 'number') { r.t = Date.now(); P.seance = r; ecrireLocal(); }
+    } catch (e) { /* stockage absent */ }
+  })();
   function lancer(kind, items, opt) {
     if (!items.length) return;
     S.choix = null;
@@ -1107,18 +1122,20 @@
       G.barres(items, { max: SUIVI.plafond(max), aria: 'Révisions programmées sur les quatorze prochains jours', h: 88 }) +
       G.tableau('Voir les chiffres', ['Jour', 'Révisions'], items.map(function (it) { return [it.lib, String(it.v)]; })) + '</div>';
   }
+  /* Même mesure que la check-list de l'accueil (bilan) : vues, puis maîtrise ; le détail dit combien de fiches sont acquises, en cours, à découvrir. */
   function blocMaitrise() {
-    var par = {}, h = '<div class="bloc"><h2>Maîtrise par thème</h2>';
+    var par = {}, h = '<div class="bloc"><h2>Maîtrise par thème</h2><p class="note">La maîtrise est la même que sur l\'accueil. Une fiche est acquise après quatre bonnes réponses espacées, soit une semaine au moins : au début, les fiches vues sont « en cours », c\'est normal.</p>';
     SUIVI.parPack(DATA.packs, P.cards).forEach(function (e) { par[e.id] = e; });
     parTheme().forEach(function (t, i) {
-      h += i ? '<p class="groupe">' + esc(t.nom) + '</p>' : '<div class="mr tete"><span class="groupe">' + esc(t.nom) + '</span><span class="mr-sec">Réussite</span><span class="mr-val">Acquis</span></div>';
+      h += i ? '<p class="groupe">' + esc(t.nom) + '</p>' : '<div class="mr tete"><span class="groupe">' + esc(t.nom) + '</span><span class="mr-sec">Vues</span><span class="mr-val">Maîtrise</span></div>';
       t.packs.forEach(function (p) {
-        var e = par[p.id];
-        h += '<div class="mr"><button class="mr-nom" data-a="fiches" data-p="' + esc(p.id) + '">' + esc(p.titre) + '</button><span class="mr-sec">' + (e.taux === null ? '' : pourcent(e.taux)) + '</span><span class="mr-val">' + e.acquis + ' / ' + e.n + '</span>' +
-          G.segments([{ v: e.acquis, cl: 'acquis' }, { v: e.cours, cl: 'cours' }, { v: e.neuf, cl: 'reste' }], e.acquis + ' acquis, ' + e.cours + ' en cours, ' + e.neuf + ' à découvrir') + '</div>';
+        var e = par[p.id], vues = e.acquis + e.cours;
+        var detail = pluriel(e.acquis, 'acquise', 'acquises') + ', ' + e.cours + ' en cours, ' + e.neuf + ' à découvrir' + (e.taux === null ? '' : ' ; ' + pourcent(e.taux) + ' de bonnes réponses');
+        h += '<div class="mr"><button class="mr-nom" data-a="fiches" data-p="' + esc(p.id) + '">' + esc(p.titre) + '</button><span class="mr-sec">' + vues + ' / ' + e.n + '</span><span class="mr-val">' + bilan(p.faits).pct + ' %</span>' +
+          G.segments([{ v: e.acquis, cl: 'acquis' }, { v: e.cours, cl: 'cours' }, { v: e.neuf, cl: 'reste' }], detail) + '<span class="mr-det">' + esc(detail) + '</span></div>';
       });
     });
-    return h + '<div class="legende seg-leg"><span class="l-acquis">Acquis</span><span class="l-encours">En cours</span><span class="l-reste">À découvrir</span></div></div>';
+    return h + '<div class="legende seg-leg"><span class="l-acquis">Acquises</span><span class="l-encours">En cours</span><span class="l-reste">À découvrir</span></div></div>';
   }
   function blocFragiles() {
     if (!Object.keys(P.cards).length) return '';
@@ -1276,11 +1293,11 @@
     reprendre: function () {
       var r = seanceEnCours(); if (!r) return rendre();
       fermer();
-      S.ses = nouvelleSeance({ kind: r.kind, items: r.items, i: r.i, ok: r.ok || 0, n: r.n || 0, rates: r.rates || [], opt: {} });
+      S.ses = nouvelleSeance({ kind: r.kind, items: clone(r.items), i: r.i, ok: r.ok || 0, n: r.n || 0, rates: (r.rates || []).slice(), opt: {} });
       if (r.items[r.i] && r.items[r.i].fmt === 'pause') S.ses.i++;   // lecture faite : on passe directement au quiz
       suivante();
     },
-    'seance-abandon': function () { oublierSeance(); rendre(); },
+    'seance-abandon': function () { oublierSeance(); Sync.vite(); rendre(); },
     plus: function () { ACT.lire(); },   // le volet s'ouvre tout seul ; lire suspend l'enchaînement automatique
     lien: function () { /* le lien s'ouvre tout seul */ },
     accueil: function () { fermer(); S.haut = true; if (page() !== 'accueil') window.location.hash = '#accueil'; else rendre(); },
