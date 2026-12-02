@@ -1,13 +1,15 @@
-/* Plan de vol : la carte du monde de l'accueil. Le fond (carte/monde.js) et les pays (carte/pays.js) sont des données ;
-   ce fichier dessine la carte, rapproche chaque pays des titres d'actualité et des fiches, et répond au survol, au toucher et à la recherche.
+/* Plan de vol : la carte du monde de l'Atlas. Le fond (carte/monde.js), les pays (carte/pays.js) et les bases aériennes (carte/bases.js) sont des données ;
+   ce fichier dessine la carte, rapproche chaque pays des titres d'actualité et des fiches, place les bases et répond au survol, au toucher et à la recherche.
    Tout sauf brancher() se teste sans navigateur. */
 (function (racine) {
   'use strict';
   var DATA = racine.PDV || (racine.PDV = { packs: [], sujets: [] });
   var LETTRE = '0-9A-Za-zÀ-ÖØ-öø-ÿŒœ';   // ce qui colle à un mot ; tout le reste le sépare
-  /* b : la zone montrée (longitudes et latitudes extrêmes) ; m : la zone où un pays doit avoir son centre pour qu'on l'y montre, si elle diffère. */
+  /* b : la zone montrée (longitudes et latitudes extrêmes) ; m : la zone où un pays doit avoir son centre pour qu'on l'y montre, si elle diffère ;
+     seul : une région qu'on ne choisit jamais pour montrer un pays (la France, cadrée pour ses bases aériennes). */
   var REGIONS = [
     { id: 'monde', nom: 'Monde' },
+    { id: 'france', nom: 'France', b: [-5.8, 40.9, 10.2, 51.8], seul: true },
     { id: 'europe', nom: 'Europe', b: [-25, 34, 45, 71], m: [-25, 35, 45, 72] },
     { id: 'orient', nom: 'Moyen-Orient', b: [24, 11, 64, 43], m: [34, 12, 63, 42] },
     { id: 'afrique', nom: 'Afrique', b: [-20, -36, 60, 38], m: [-26, -36, 60, 38] },
@@ -26,6 +28,9 @@
     VA: 'Le Saint-Siège est observateur permanent à l\'ONU.'
   };
   var ILE = 2.4, CIBLE = 7;   // rayons à l'écran, en pixels de la carte entière, d'une petite île et de sa zone sensible
+  var BASE = 6, BASE_CIBLE = 11;   // de même pour une base aérienne
+  var FOND = 'Frontières selon les positions de la France et de l\'ONU. Fond Natural Earth, drapeaux flag-icons.';
+  var LEGENDE_BASES = 'Les points cerclés de blanc sont les bases de l\'armée de l\'Air et de l\'Espace : survole-les ou touche-les.';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -168,6 +173,7 @@
     var c = (DATA.monde.c || {})[code], r = 'monde', aire = Infinity, i, z, a;
     if (!c) return r;
     for (i = 1; i < REGIONS.length; i++) {
+      if (REGIONS[i].seul) continue;
       z = REGIONS[i].m || REGIONS[i].b; a = (z[2] - z[0]) * (z[3] - z[1]);
       if (c[0] >= z[0] && c[0] <= z[2] && c[1] >= z[1] && c[1] <= z[3] && a < aire) { r = REGIONS[i].id; aire = a; }
     }
@@ -204,8 +210,64 @@
       h += '<circle class="ile ' + classes(k, e) + '" data-p="' + k + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (ILE * s).toFixed(2) + '"/>' +
         '<circle class="cible" data-p="' + k + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (CIBLE * s).toFixed(2) + '"/>';
     }
-    return h + '</svg>';
+    return h + (e.bases ? calqueBases(vb, e.base) : '') + '</svg>';
   }
+  /* ---------- bases aériennes (carte/bases.js) ---------- */
+  function bases() { return (DATA.bases && DATA.bases.l) || []; }
+  function base(id) { var l = bases(), i; for (i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  /** Les appareils d'une base, tirés des parenthèses de ses escadrons, sans doublon. */
+  function appareils(b) {
+    var r = [];
+    (b && b.u || []).forEach(function (u) {
+      var m = /\(([^)]*)\)$/.exec(u);
+      if (m) m[1].split(', ').forEach(function (a) { if (r.indexOf(a) < 0) r.push(a); });
+    });
+    return r;
+  }
+  /** Ce que dit la bulle au survol : la base et ses appareils. */
+  function etiquette(b) { var a = appareils(b); return b.d + ' ' + b.nom + (a.length ? ' : ' + a.slice(0, 3).join(', ') + (a.length > 3 ? ', etc.' : '') : ''); }
+  function nature(b) { return b.d === 'BAP' ? 'Base aérienne projetée' : b.d.indexOf('DA') === 0 ? 'Détachement air' : 'Base aérienne'; }
+  /** Les bases sur la carte : un point par base, puis, au-dessus, les zones sensibles. */
+  function calqueBases(vb, choisie) {
+    var s = vb[2] / DATA.monde.l, l = bases(), h = '<g class="bases">', c = '';
+    l.forEach(function (b) {
+      var q = projeter(b.x[0], b.x[1]), xy = '" cx="' + q[0].toFixed(2) + '" cy="' + q[1].toFixed(2) + '" r="';
+      h += '<circle class="base ' + b.z + (b.id === choisie ? ' choisie' : '') + '" data-base="' + b.id + xy + ((b.id === choisie ? BASE * 1.5 : BASE) * s).toFixed(2) + '"/>';
+      c += '<circle class="cible-base" data-base="' + b.id + xy + (BASE_CIBLE * s).toFixed(2) + '"/>';
+    });
+    return h + c + '</g>';
+  }
+  var ZONES = [['metro', 'En métropole'], ['om', 'Outre-mer'], ['etr', 'À l\'étranger']];
+  /** Les boutons des bases ; groupes : rangées par métropole, outre-mer, étranger. */
+  function puces(l, groupes) {
+    function bouton(b) { return '<button type="button" class="base-puce" data-carte-base="' + b.id + '">' + esc(b.d + ' ' + b.nom) + '</button>'; }
+    if (!groupes) return '<p class="bases-puces">' + l.map(bouton).join('') + '</p>';
+    return ZONES.map(function (z) {
+      var m = l.filter(function (b) { return b.z === z[0]; });
+      return m.length ? '<p class="bases-zone">' + z[1] + '</p><p class="bases-puces">' + m.map(bouton).join('') + '</p>' : '';
+    }).join('');
+  }
+  /** La fiche d'une base : où, ce qu'elle abrite, ses escadrons et leurs appareils. */
+  function carteBase(id) {
+    var b = base(id), h, t;
+    if (!b) return '';
+    h = '<div class="pays-tete"><span class="base-insigne" aria-hidden="true">' + esc(b.d === 'BAP' ? 'BAP' : b.d.slice(3)) + '</span><div><h3>' +
+      esc(b.d === 'BAP' ? 'Base aérienne projetée' : b.d + ' ' + b.nom) + '</h3><p class="pays-sous">' + esc(b.d === 'BAP' ? b.o : nature(b) + ', ' + b.o) + '</p></div></div>';
+    t = info(b.p);
+    if (b.p !== 'FR' && t) h += '<p class="pays-ligne">' + (b.z === 'om' ? 'Outre-mer' : 'À l\'étranger') + ' : <button class="lien" data-carte-pays="' + b.p + '">' + esc(t.nom) + '</button></p>';
+    if (b.r) h += '<p class="base-role">' + txt(b.r) + '</p>';
+    if (b.u.length) h += '<h4>Escadrons et appareils</h4><ul class="pays-retenir">' + b.u.map(function (u) { return '<li>' + txt(u) + '</li>'; }).join('') + '</ul>';
+    return h + '<p class="note espace">Escadrons et appareils selon la synthèse officielle de l\'armée de l\'Air et de l\'Espace (mai 2025) ; emplacement approché.</p>' +
+      '<p class="pays-ligne"><button class="lien" data-carte-pays="FR">Toutes les bases aériennes</button></p>';
+  }
+  /** L'identifiant d'une base tapée dans la recherche : « BA 113 Saint-Dizier-Robinson », « BA 113 » ou « Saint-Dizier-Robinson ». */
+  function chercherBase(texte) {
+    var q = norm(texte), l = bases(), i;
+    if (!q) return null;
+    for (i = 0; i < l.length; i++) if (norm(l[i].d + ' ' + l[i].nom) === q || (l[i].d !== 'BAP' && norm(l[i].d) === q) || norm(l[i].nom) === q) return l[i].id;
+    return null;
+  }
+  function legendeComplete(e) { return (e.calque ? legende(e.calque) : FOND) + (e.bases ? ' ' + LEGENDE_BASES : ''); }
   function legende(calque) {
     var n = membres(calque).length, nom = '';
     CALQUES.forEach(function (c) { if (c[0] === calque) nom = c[1]; });
@@ -235,6 +297,8 @@
     if (P.retenir[code]) h += '<h4>À retenir</h4><ul class="pays-retenir">' + P.retenir[code].map(function (t) { return '<li>' + txt(t) + '</li>'; }).join('') + '</ul>';
     a = avecLaFrance(code);
     if (a.length) h += '<h4>Avec la France</h4><ul class="pays-retenir pays-france">' + a.map(function (t) { return '<li>' + txt(t) + '</li>'; }).join('') + '</ul>';
+    a = bases().filter(function (b) { return code === 'FR' || b.p === code; });
+    if (a.length) h += '<h4>' + (code === 'FR' ? 'Bases aériennes' : a.length > 1 ? 'Bases aériennes françaises' : 'Base aérienne française') + '</h4>' + puces(a, code === 'FR');
     a = actusDe(code, o.news);
     if (a.length) {
       h += '<h4>Dans l\'actualité</h4><ul class="pays-actu">' + a.map(function (x) {
@@ -253,13 +317,14 @@
     var h = '<div class="bloc carte-bloc" id="carte"><div class="carte-tete"><h2>Carte du monde</h2><div class="onglets carte-regions" role="group" aria-label="Région affichée">';
     REGIONS.forEach(function (r) { h += '<button type="button" data-carte-region="' + r.id + '" aria-pressed="' + (r.id === e.region) + '">' + r.nom + '</button>'; });
     h += '</div></div><div class="carte-outils"><input class="champ" id="carte-q" type="search" list="carte-liste" placeholder="Chercher un pays" aria-label="Chercher un pays sur la carte" autocomplete="off" spellcheck="false">' +
-      '<datalist id="carte-liste">' + liste().map(function (x) { return '<option value="' + esc(x[1]) + '"></option>'; }).join('') + '</datalist>' +
+      '<datalist id="carte-liste">' + liste().map(function (x) { return '<option value="' + esc(x[1]) + '"></option>'; }).join('') +
+      bases().map(function (b) { return '<option value="' + esc(b.d + ' ' + b.nom) + '"></option>'; }).join('') + '</datalist>' +
       '<select id="carte-calque" aria-label="Calque : colorier des pays">' + CALQUES.map(function (c) {
         return '<option value="' + c[0] + '"' + (c[0] === e.calque ? ' selected' : '') + '>' + c[1] + '</option>';
-      }).join('') + '</select></div>';
+      }).join('') + '</select>' + (bases().length ? '<button type="button" class="carte-bases-btn" data-carte-bases aria-pressed="' + !!e.bases + '">Bases aériennes</button>' : '') + '</div>';
     h += '<div class="carte-corps"><div class="carte-fond">' + svg(e) + '<span class="carte-bulle" hidden></span></div>' +
-      '<div class="carte-pays" id="carte-pays" aria-live="polite">' + panneau(e.choix, e) + '</div></div>';
-    h += '<p class="note espace carte-legende" id="carte-legende">' + esc(e.calque ? legende(e.calque) : 'Frontières selon les positions de la France et de l\'ONU. Fond Natural Earth, drapeaux flag-icons.') + '</p>';
+      '<div class="carte-pays" id="carte-pays" aria-live="polite">' + (e.base && base(e.base) ? carteBase(e.base) : panneau(e.choix, e)) + '</div></div>';
+    h += '<p class="note espace carte-legende" id="carte-legende">' + esc(legendeComplete(e)) + '</p>';
     return h + '</div>';
   }
 
@@ -359,15 +424,40 @@
   }
 
   /* ---------- page ---------- */
-  var E = { region: 'monde', calque: '', choix: null, vb: null };   // l'état de la carte, gardé d'un affichage de l'accueil à l'autre
-  function etat() { return { region: E.region, calque: E.calque, choix: E.choix, vb: E.vb, news: DATA.actualites && DATA.actualites.courantes }; }
+  var E = { region: 'monde', calque: '', choix: null, vb: null, bases: false, base: null };   // l'état de la carte, gardé d'un affichage de l'Atlas à l'autre
+  function etat() { return { region: E.region, calque: E.calque, choix: E.choix, vb: E.vb, bases: E.bases, base: E.base, news: DATA.actualites && DATA.actualites.courantes }; }
 
   /** Branche la carte sur la page : survol à la souris, toucher, recherche, régions et calques. visible() dit si l'accueil est affiché. */
   function brancher(visible) {
-    var doc = racine.document, survol = null, anim = 0;
+    var doc = racine.document, survol = null, survolBase = null, anim = 0;
     var calme = racine.matchMedia && racine.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function el(id) { return doc.getElementById(id); }
     function montrer(code) { var p = el('carte-pays'); if (p) p.innerHTML = panneau(code, etat()); }
+    function montrerBase(id) { var p = el('carte-pays'); if (p) p.innerHTML = carteBase(id); }
+    function afficher() { if (E.base) montrerBase(E.base); else montrer(E.choix); }
+    function legendeMaj() { var l = el('carte-legende'); if (l) l.textContent = legendeComplete(E); }
+    function marquerBases() {
+      var l = doc.querySelectorAll('#carte circle.base'), i;
+      for (i = 0; i < l.length; i++) l[i].classList.toggle('choisie', l[i].getAttribute('data-base') === E.base);
+      rayons(E.vb || cadre(E.region));
+    }
+    function montrerBases(oui) {
+      var s = doc.querySelector('#carte .carte-svg'), g = s && s.querySelector('.bases'), t = doc.querySelector('#carte [data-carte-bases]');
+      E.bases = !!oui;
+      if (!E.bases && E.base) { E.base = null; afficher(); }
+      if (g) g.parentNode.removeChild(g);
+      if (s && E.bases) s.insertAdjacentHTML('beforeend', calqueBases(E.vb || cadre(E.region), E.base));
+      if (t) t.setAttribute('aria-pressed', String(E.bases));
+      legendeMaj();
+    }
+    function choisirBase(id, zoomer) {
+      var b = base(id);
+      if (!b) return;
+      E.base = id;
+      if (E.bases) marquerBases(); else montrerBases(true);
+      montrerBase(id);
+      if (zoomer) { var r = b.p === 'FR' ? 'france' : regionDe(b.p); if (r !== E.region) cadrer(r); }
+    }
     function marquer() {
       var l = doc.querySelectorAll('#carte [data-p]'), i, n;
       for (i = 0; i < l.length; i++) {
@@ -377,8 +467,11 @@
       }
     }
     function rayons(vb) {
-      var s = vb[2] / DATA.monde.l, l = doc.querySelectorAll('#carte circle'), i;
-      for (i = 0; i < l.length; i++) l[i].setAttribute('r', ((l[i].classList.contains('cible') ? CIBLE : ILE) * s).toFixed(2));
+      var s = vb[2] / DATA.monde.l, l = doc.querySelectorAll('#carte circle'), i, c;
+      for (i = 0; i < l.length; i++) {
+        c = l[i].classList;
+        l[i].setAttribute('r', ((c.contains('cible') ? CIBLE : c.contains('cible-base') ? BASE_CIBLE : c.contains('base') ? (c.contains('choisie') ? BASE * 1.5 : BASE) : ILE) * s).toFixed(2));
+      }
     }
     function cadrer(id) {
       var s = doc.querySelector('#carte .carte-svg'), de = E.vb || cadre(E.region), vers = cadre(id), t0 = 0;
@@ -398,9 +491,12 @@
       anim = racine.requestAnimationFrame(pas);
     }
     function choisir(code, zoomer) {
-      E.choix = code;
-      marquer(); montrer(code);
-      if (zoomer && code) { var r = regionDe(code); if (r !== E.region) cadrer(r); }
+      E.choix = code; E.base = null;
+      marquer(); marquerBases(); montrer(code);
+      if (code === 'FR' && bases().length) {   // la France : ses bases aériennes, et la carte cadrée sur la métropole
+        if (!E.bases) montrerBases(true);
+        if (E.region !== 'france') cadrer('france');
+      } else if (zoomer && code) { var r = regionDe(code); if (r !== E.region) cadrer(r); }
     }
     function bulle(texte, ev) {
       var b = doc.querySelector('#carte .carte-bulle'), f = doc.querySelector('#carte .carte-fond');
@@ -411,48 +507,53 @@
       b.style.left = Math.min(Math.max(x, 0), r.width) + 'px';
       b.style.top = Math.max(y - 12, 0) + 'px';
       b.classList.toggle('gauche', x > r.width - 140);
+      b.classList.toggle('droite', x < 140 && x <= r.width - 140);
     }
     doc.addEventListener('pointerover', function (ev) {
       if (ev.pointerType === 'touch' || !visible()) return;
-      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p]') : null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p], #carte [data-base]') : null;
       if (!t) return;
-      var c = t.getAttribute('data-p');
-      if (c !== survol) { survol = c; montrer(c); }
+      var c = t.getAttribute('data-p'), b = t.getAttribute('data-base');
+      if (b) { if (b !== survolBase) { survolBase = b; survol = null; montrerBase(b); } return; }
+      if (c !== survol || survolBase) { survol = c; survolBase = null; montrer(c); }
     });
     doc.addEventListener('pointermove', function (ev) {
       if (ev.pointerType === 'touch') return;
-      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p]') : null, e = t && info(t.getAttribute('data-p'));
-      if (t || (ev.target && ev.target.closest && ev.target.closest('#carte .carte-fond'))) bulle(e ? e.nom : '', ev);
+      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p], #carte [data-base]') : null, b = t && base(t.getAttribute('data-base')), e = t && info(t.getAttribute('data-p'));
+      if (t || (ev.target && ev.target.closest && ev.target.closest('#carte .carte-fond'))) bulle(b ? etiquette(b) : e ? e.nom : '', ev);
     });
     doc.addEventListener('pointerout', function (ev) {
       var f = ev.target && ev.target.closest ? ev.target.closest('#carte .carte-fond') : null;
       if (!f || (ev.relatedTarget && f.contains(ev.relatedTarget))) return;
       bulle('', ev);
-      if (survol !== null) { survol = null; montrer(E.choix); }
+      if (survol !== null || survolBase !== null) { survol = null; survolBase = null; afficher(); }
     });
     doc.addEventListener('click', function (ev) {
-      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p], #carte [data-carte-region], #carte [data-carte-pays]') : null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('#carte [data-p], #carte [data-base], #carte [data-carte-region], #carte [data-carte-pays], #carte [data-carte-base], #carte [data-carte-bases]') : null, r;
       if (!t) return;
-      if (t.hasAttribute('data-carte-region')) return cadrer(t.getAttribute('data-carte-region'));
+      if (t.hasAttribute('data-carte-region')) { r = t.getAttribute('data-carte-region'); cadrer(r); if (r === 'france' && !E.bases) montrerBases(true); return; }
       if (t.hasAttribute('data-carte-pays')) return choisir(t.getAttribute('data-carte-pays'), true);
-      survol = null;
+      if (t.hasAttribute('data-carte-bases')) return montrerBases(!E.bases);
+      if (t.hasAttribute('data-carte-base')) return choisirBase(t.getAttribute('data-carte-base'), true);
+      survol = null; survolBase = null;
+      if (t.hasAttribute('data-base')) return choisirBase(t.getAttribute('data-base'), false);
       choisir(t.getAttribute('data-p'), false);
     });
     doc.addEventListener('input', function (ev) {
       if (!ev.target || ev.target.id !== 'carte-q') return;
-      var c = chercher(ev.target.value);
-      if (c) choisir(c, true);
+      var c = chercher(ev.target.value), b = c ? null : chercherBase(ev.target.value);
+      if (c) choisir(c, true); else if (b) choisirBase(b, true);
     });
     doc.addEventListener('change', function (ev) {
       if (!ev.target || ev.target.id !== 'carte-calque') return;
       E.calque = ev.target.value;
       marquer();
-      var l = el('carte-legende'); if (l) l.textContent = E.calque ? legende(E.calque) : 'Frontières selon les positions de la France et de l\'ONU. Fond Natural Earth, drapeaux flag-icons.';
+      legendeMaj();
     });
     /* Une fiche qu'on déplie montre sa carte de situation. */
     doc.addEventListener('toggle', function (ev) { if (ev.target && ev.target.tagName === 'DETAILS' && ev.target.open) remplir(ev.target); }, true);
     /* Les titres d'actualité arrivent après l'affichage : le panneau ouvert les reprend. */
-    doc.addEventListener('pdv-actualites', function () { if (visible() && el('carte-pays')) montrer(survol || E.choix); });
+    doc.addEventListener('pdv-actualites', function () { if (visible() && el('carte-pays') && !survolBase && !E.base) montrer(survol || E.choix); });
     /* Un drapeau introuvable (hors connexion, jamais vu) : un cadre vide à la place. */
     doc.addEventListener('error', function (ev) {
       var t = ev.target;
@@ -463,5 +564,6 @@
   DATA.cartes = { REGIONS: REGIONS, CALQUES: CALQUES, info: info, chefs: chefs, organisations: organisations, membres: membres, liste: liste, chercher: chercher,
     cite: cite, actusDe: actusDe, fichesDe: fichesDe, avecLaFrance: avecLaFrance, projeter: projeter, cadre: cadre, regionDe: regionDe, svg: svg, legende: legende,
     panneau: panneau, bloc: function (e) { return bloc(e || etat()); }, etat: function () { return E; }, brancher: brancher,
-    situation: situation, cadreSituation: cadreSituation, remplir: remplir, a: function (id) { return !!(DATA.situations && DATA.situations[id] && DATA.monde); } };
+    situation: situation, cadreSituation: cadreSituation, remplir: remplir, a: function (id) { return !!(DATA.situations && DATA.situations[id] && DATA.monde); },
+    bases: bases, base: base, appareils: appareils, etiquette: etiquette, calqueBases: calqueBases, carteBase: carteBase, chercherBase: chercherBase, LEGENDE_BASES: LEGENDE_BASES };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,5 @@
 /* Plan de vol : tout le contenu est mis en cache à l'installation, puis servi sans réseau. */
-var VERSION = "pdv-c73effb80726";
+var VERSION = "pdv-d82c06bfb56d";
 var FICHIERS = [
   "index.html",
   "styles.css",
@@ -43,6 +43,7 @@ var FICHIERS = [
   "data/puissances.js",
   "data/strategie.js",
   "data/sujets.js",
+  "carte/bases.js",
   "carte/monde.js",
   "carte/pays.js",
   "carte/situations.js"

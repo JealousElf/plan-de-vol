@@ -9,7 +9,7 @@ const lire = (f) => readFileSync(new URL(f, racine), 'utf8');
 const ctx = vm.createContext({});
 ctx.window = ctx; ctx.globalThis = ctx;
 for (const f of readdirSync(new URL('data/', racine)).filter((f) => f.endsWith('.js') && f !== 'sujets.js').sort()) vm.runInContext(lire('data/' + f), ctx);
-for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'actualites.js', 'cartes.js', 'schemas.js', 'organigramme.js']) vm.runInContext(lire(f), ctx);
+for (const f of ['carte/monde.js', 'carte/pays.js', 'carte/situations.js', 'carte/bases.js', 'actualites.js', 'cartes.js', 'schemas.js', 'organigramme.js']) vm.runInContext(lire(f), ctx);
 const { monde: M, pays: P, cartes: C, situations: S } = ctx.PDV;
 const nu = (x) => JSON.parse(JSON.stringify(x));   // les tableaux nés dans le contexte vm n'ont pas le même prototype
 const codesCarte = [...new Set([...Object.keys(M.d), ...Object.keys(M.pts)])];
@@ -125,6 +125,48 @@ test('régions : cadres aux proportions de la carte, et chaque pays montré dans
   const attendu = { FR: 'europe', UA: 'europe', TN: 'afrique', ML: 'afrique', EG: 'afrique', RE: 'afrique', IR: 'orient', IL: 'orient', JP: 'asie',
     IN: 'asie', ID: 'asie', US: 'amnord', GL: 'amnord', MX: 'amnord', BR: 'amsud', VE: 'amsud', AU: 'oceanie', NC: 'oceanie', RU: 'monde' };
   for (const [c, r] of Object.entries(attendu)) assert.equal(C.regionDe(c), r, c);
+});
+
+test('bases aériennes : 31 implantations complètes, sur la carte, dans les panneaux et la recherche', () => {
+  const B = ctx.PDV.bases, l = B.l;
+  assert.equal(B.maj, '2026-12-02');
+  assert.equal(new Set(l.map((b) => b.id)).size, 31);
+  assert.deepEqual(['metro', 'om', 'etr'].map((z) => l.filter((b) => b.z === z).length), [24, 4, 3]);
+  for (const b of l) {
+    assert.match(b.d, /^(BA|DA) \d{3}$|^BAP$/, b.id);
+    assert.ok(C.info(b.p) && b.o, b.id);
+    assert.equal(b.z === 'metro', b.p === 'FR', b.id);
+    if (b.z === 'metro') assert.ok(b.x[0] > -5 && b.x[0] < 9.6 && b.x[1] > 41.3 && b.x[1] < 51.1, b.id + ' : en métropole');
+    assert.ok(b.r || b.u.length, b.id + ' : la fiche dit quelque chose');
+    for (const t of [b.nom, b.o, b.r, ...b.u].filter(Boolean)) assert.doesNotMatch(t, /—|\s{2}|^\s|\s$|[’"]/, b.id + ' : ' + t);
+  }
+  assert.ok(!l.some((b) => b.u.some((u) => /Sologne|C-135/.test(u))), 'les KC-135 et l\'escadron Sologne ont quitté le service le 30 juin 2025');
+  assert.ok(!l.some((b) => /168|928/.test(b.d)), 'ni Abidjan, rendue à la Côte d\'Ivoire, ni Brest-Loperhet');
+  assert.match(C.base('ba921').r, /état-major des forces aériennes stratégiques depuis septembre 2024/);
+  assert.deepEqual(nu(C.appareils(C.base('ba701'))), ['Alphajet', 'Extra 330', 'Cirrus SR20 et SR22', 'Jodel D140', 'planeurs']);
+  assert.equal(C.etiquette(C.base('ba113')), 'BA 113 Saint-Dizier-Robinson : Rafale');
+  assert.equal(C.etiquette(C.base('ba701')), 'BA 701 Salon-de-Provence : Alphajet, Extra 330, Cirrus SR20 et SR22, etc.');
+  const vb = C.cadre('france'), g = C.calqueBases(vb, 'ba113');
+  assert.equal((g.match(/class="base /g) || []).length, 31);
+  assert.equal((g.match(/class="cible-base"/g) || []).length, 31);
+  assert.match(g, /class="base metro choisie" data-base="ba113"/);
+  assert.equal(C.regionDe('FR'), 'europe', 'la région France ne sert qu\'aux bases');
+  assert.doesNotMatch(C.svg({ region: 'monde', calque: '' }), /data-base/);
+  assert.match(C.svg({ region: 'france', calque: '', bases: true }), /data-base="ba188"/);
+  const fr = C.panneau('FR');
+  assert.equal((fr.match(/data-carte-base="/g) || []).length, 31);
+  assert.ok(fr.indexOf('En métropole') < fr.indexOf('Outre-mer') && fr.indexOf('Outre-mer') < fr.indexOf('À l\'étranger'));
+  assert.match(C.panneau('DJ'), /<h4>Base aérienne française<\/h4>.*data-carte-base="ba188"/);
+  assert.doesNotMatch(C.panneau('DE'), /data-carte-base/);
+  const c = C.carteBase('ba188');
+  assert.match(c, /<h3>BA 188 Djibouti<\/h3>/);
+  assert.match(c, /data-carte-pays="DJ"/);
+  assert.match(c, /EC 3\/11 « Corse » \(Mirage 2000-5\)/);
+  assert.match(C.carteBase('bap'), /<h3>Base aérienne projetée<\/h3>/);
+  assert.equal(C.chercherBase('BA 113 Saint-Dizier-Robinson'), 'ba113');
+  assert.equal(C.chercherBase('ba 701'), 'ba701');
+  assert.equal(C.chercherBase('avord'), 'ba702');
+  assert.equal(C.chercherBase('BAP'), null, 'BAP seul est ambigu : on tape Jordanie, qui mène au pays');
 });
 
 test('dessin : toutes les formes, les membres de l\'organisation choisie, le pays choisi', () => {

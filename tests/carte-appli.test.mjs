@@ -149,6 +149,40 @@ test('carte de l\'Atlas : la relation avec la France et le calque des forces fra
   await contexte.close();
 });
 
+test('bases aériennes : un clic sur la France les montre, le survol les décrit, la liste et la recherche y mènent', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
+  const vue = (r) => page.waitForFunction((vb) => document.querySelector('#carte .carte-svg').getAttribute('viewBox') === vb, r);
+  const cadre = (r) => page.evaluate((x) => window.PDV.cartes.cadre(x).map((v) => v.toFixed(1)).join(' '), r);
+  await versAtlas(page);
+  assert.equal(await page.locator('#carte circle.base').count(), 0);
+  await page.locator('#carte path[data-p="FR"]').click();
+  await vue(await cadre('france'));
+  await page.mouse.move(2, 2);   // après le recadrage, la souris pourrait se trouver sur une base
+  assert.equal(await page.locator('#carte [data-carte-region="france"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#carte circle.base').count(), 31);
+  assert.equal(await page.locator('#carte [data-carte-bases]').getAttribute('aria-pressed'), 'true');
+  await panneau(page, /Bases aériennesEn métropoleBA 101 Toulouse/);
+  assert.match(await texte(page, '#carte-legende'), /bases de l'armée de l'Air et de l'Espace/);
+  await page.locator('#carte circle.cible-base[data-base="ba133"]').hover();
+  await panneau(page, /BA 133 Nancy-Ochey.*EC 1\/3 « Navarre » \(Mirage 2000D\)/);
+  assert.equal(await texte(page, '#carte .carte-bulle'), 'BA 133 Nancy-Ochey : Mirage 2000D, Mirage 2000B');
+  await page.mouse.move(2, 2);
+  await panneau(page, /Bases aériennesEn métropole/);   // la France choisie revient
+  await page.click('#carte-pays [data-carte-base="ba188"]');
+  await panneau(page, /BA 188 Djibouti.*EC 3\/11 « Corse »/);
+  await vue(await cadre(await page.evaluate(() => window.PDV.cartes.regionDe('DJ'))));
+  assert.match(await page.locator('#carte circle.base[data-base="ba188"]').getAttribute('class'), /choisie/);
+  await page.click('#carte [data-carte-bases]');
+  assert.equal(await page.locator('#carte circle.base').count(), 0);
+  await panneau(page, /Bases aériennesEn métropole/);
+  await page.fill('#carte-q', 'BA 701 Salon-de-Provence');
+  await panneau(page, /BA 701 Salon-de-Provence.*Patrouille de France \(Alphajet\)/);
+  await vue(await cadre('france'));
+  assert.equal(await page.locator('#carte circle.base').count(), 31);
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('organigramme : une pyramide qui se déplie, du président aux grands commandements, avec chaque titulaire', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   const cases = () => page.locator('#org-pyr [data-orga]').count();

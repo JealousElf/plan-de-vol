@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.24.0, 2 décembre 2026
+
+- Carte du monde : un clic sur la France cadre la métropole et montre les 31 implantations de l'armée de l'Air et de l'Espace, 24 en métropole, 4 outre-mer et 3 à l'étranger (Al Dhafra, Djibouti, la base aérienne projetée en Jordanie). Au survol, ou au toucher sur téléphone, chaque base dit son numéro, sa ville, ce qu'elle abrite, ses escadrons et leurs appareils, d'après la synthèse officielle de mai 2025. Nouveau bouton « Bases aériennes », nouvelle région « France », bases listées dans le panneau de la France et de chaque pays ou territoire qui en accueille, recherche par numéro ou par nom.
+- Correction : l'état-major des forces aériennes stratégiques siège depuis septembre 2024 sur la base aérienne 921 de Taverny, et non plus à Villacoublay. La fiche, sa question, sa carte de situation, le schéma des grands commandements et l'organigramme sont corrigés.
+
 ## 1.23.0, 2 décembre 2026
 
 - Organigramme en pyramide : le président en haut ; toucher une case fait apparaître ses subordonnés sur la rangée du dessous, avec son détail (qui, où, quoi, fiches liées). Des raccourcis mènent directement à l'armée de l'Air et de l'Espace, à l'armée de Terre, à la Marine et au chef d'état-major des armées.

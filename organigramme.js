@@ -115,7 +115,7 @@
       r: ['La tour de contrôle militaire du ciel français : posture permanente de sûreté aérienne, avec radars et chasseurs en alerte, et planification et conduite des opérations aériennes.', 'Depuis juillet 2026, il arme l\'état-major de la composante aérienne de la force de réaction de l\'OTAN.'],
       f: ['ae-cdaoa', 'ae-pps'] },
     cfas: { t: 'Commandement des forces aériennes stratégiques', c: 'Forces aériennes stratégiques', s: 'CFAS', air: true, g: 'Général de corps aérien', n: 'Stéphane Virem',
-      p: 'commandant des forces aériennes stratégiques', q: 'Général de corps aérien Stéphane Virem', ou: 'Villacoublay (base aérienne 107)',
+      p: 'commandant des forces aériennes stratégiques', q: 'Général de corps aérien Stéphane Virem', ou: 'Taverny (base aérienne 921), depuis septembre 2024',
       r: ['La composante aéroportée de la dissuasion : les Rafale de Saint-Dizier, armés du missile ASMPA rénové, et les ravitailleurs Phénix d\'Istres.', 'Les exercices Poker simulent une mission nucléaire.'],
       f: ['ae-cfas', 'ae-fas64', 'nu-poker', 'cm-cfas'] },
     cde: { t: 'Commandement de l\'espace', c: 'Espace', s: 'CDE', air: true, g: 'Général de division aérienne', n: 'Vincent Chusseau',

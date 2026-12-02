@@ -76,7 +76,7 @@
       colonnes: [
         { titre: 'Opérer', etapes: [
           ['CDAOA, à Lyon-Mont Verdun', 'surveille le ciel, conduit les opérations aériennes'],
-          ['CFAS, à Villacoublay', 'met en œuvre la dissuasion aéroportée'],
+          ['CFAS, à Taverny', 'met en œuvre la dissuasion aéroportée'],
           ['CDE, à Toulouse', 'conduit les opérations spatiales militaires']] },
         { titre: 'Préparer et soutenir', etapes: [
           ['Brigades aériennes', 'chasse, assaut et projection, forces spéciales air'],
