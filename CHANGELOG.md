@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.15.0, 2 décembre 2026
+
+- Nouveau pack « Dissuasion nucléaire » dans le thème Armées françaises : 18 fiches sur Lucien Poirier et la dissuasion du faible au fort, Charles Ailleret et la défense tous azimuts, la capacité de seconde frappe, le non-emploi en premier, les grands discours présidentiels de 2006 à 2026, Canopus, Le Redoutable, l'abandon de la composante terrestre en 1996, la Direction des applications militaires du CEA, l'exercice Poker, les arsenaux mondiaux selon le SIPRI 2026, Israël, la dissuasion britannique, le partage nucléaire de l'OTAN, l'Orechnik et la doctrine russe, les traités TICE et TIAN, et l'AIEA.
+
 ## 1.14.0, 2 décembre 2026
 
 - Nouveau pack « Afrique : acteurs et enjeux » dans le thème Géopolitique : 19 fiches sur la démographie, l'intangibilité des frontières, l'Union africaine, l'Alliance des États du Sahel, le JNIM et l'offensive d'avril 2026 au Mali, les dirigeants du Mali, du Burkina Faso et du Niger, le passage de Wagner à l'Africa Corps, les soutiens étrangers dans la guerre du Soudan, les minerais de la RDC, Khalifa Haftar et la Libye, le barrage de la Renaissance, le discours de Ouagadougou, le franc CFA, le sommet Africa Forward de Nairobi, Djibouti, la Chine et la Russie en Afrique.
