@@ -186,5 +186,9 @@ window.PDV.situations = {
   "cm-cfot": { s: "FR", l: [[3.06, 50.63, "Lille"], [6.02, 47.24, "Besançon"], [5.37, 43.3, "Marseille"]], z: [-5.5, 41.2, 9.8, 51.3] },
   "cm-premar": { s: "FR", l: [[-1.62, 49.64, "Cherbourg"], [-4.49, 48.39, "Brest"], [5.93, 43.12, "Toulon"]], z: [-5.5, 41.2, 9.8, 51.3] },
   /* ---------- armement français ---------- */
-  "ar-exocet": { p: "FK", s: "AR", z: [-76, -56, -50, -38] }
+  "ar-exocet": { p: "FK", s: "AR", z: [-76, -56, -50, -38] },
+  /* ---------- renseignement et logistique ---------- */
+  "rl-rainbow": { p: "NZ", l: [[174.76, -36.85, "Auckland"], [174.78, -41.29, "Wellington"]], z: [165, -48, 180, -33] },
+  "rl-skripal": { p: "GB", l: [[-1.79, 51.07, "Salisbury"], [-0.13, 51.51, "Londres"]], z: [-6.5, 49.8, 2, 55.8] },
+  "rl-voiesacree": { s: "FR", l: [[5.16, 48.77, "Bar-le-Duc"], [5.38, 49.16, "Verdun"], [2.35, 48.86, "Paris"]], z: [1, 47, 8, 50.6] }
 };

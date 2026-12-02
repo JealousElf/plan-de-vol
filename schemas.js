@@ -154,6 +154,22 @@
       ],
       pied: 'Chaque cercle est un centre de gravité ; Warden vise d\'abord le centre, quand Douhet visait le moral des populations.',
       fiches: ['st-warden']
+    },
+    renseignement: {
+      titre: 'Le premier cercle du renseignement',
+      tete: ['Coordination nationale du renseignement et de la lutte contre le terrorisme', 'auprès du président de la République, depuis 2017'],
+      colonnes: [
+        { titre: 'Ministère des Armées', etapes: [
+          ['DGSE', 'renseignement extérieur'],
+          ['DRM', 'renseignement militaire'],
+          ['DRSD', 'contre-ingérence de la défense']] },
+        { titre: 'Intérieur, Économie et Finances', etapes: [
+          ['DGSI', 'renseignement intérieur, ministère de l\'Intérieur'],
+          ['DNRED', 'renseignement douanier'],
+          ['Tracfin', 'renseignement financier']] }
+      ],
+      pied: 'Chaque technique de renseignement est autorisée par le Premier ministre après avis de la CNCTR, autorité administrative indépendante ; la délégation parlementaire au renseignement assure le contrôle du Parlement.',
+      fiches: ['rl-cercle', 'rl-cnctr', 'rl-dgse', 'rl-dgsi', 'rl-drsd']
     }
   };
   var PAR_FICHE = {};

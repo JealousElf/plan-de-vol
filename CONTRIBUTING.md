@@ -31,7 +31,7 @@ Une fiche à question écrite : tu fournis la question, la bonne réponse et au 
 
 | Champ | Rôle |
 | --- | --- |
-| `id` | Identifiant unique, préfixé par le pack (`fr-`, `cf-`, `om-`, `pm-`, `oi-`, `gp-`, `af-`, `ae-`, `op-`, `pg-`, `og-`, `nu-`, `cm-`, `st-`, `ar-`, `ci-`). Ne change jamais un identifiant existant : il porte la progression des utilisateurs. |
+| `id` | Identifiant unique, préfixé par le pack (`fr-`, `cf-`, `om-`, `pm-`, `oi-`, `gp-`, `af-`, `ae-`, `op-`, `pg-`, `og-`, `nu-`, `cm-`, `st-`, `ar-`, `rl-`, `ci-`). Ne change jamais un identifiant existant : il porte la progression des utilisateurs. |
 | `g` | Groupe affiché dans la liste des fiches. Les fiches d'un même groupe se suivent. |
 | `t` | Titre court, en forme d'événement pour une fiche datée. |
 | `y`, `y2`, `d` | Année de début (nombre), année de fin (`null` si c'est en cours), date en toutes lettres. |

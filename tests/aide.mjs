@@ -86,7 +86,8 @@ export async function semer(page, options = {}) {
         .map(([il, titre, notes]) => ({ t: Date.now() - il * 86400000, s: null, titre, notes, total: notes.reduce((a, b) => a + b, 0) }));
     }
     p.best = { 'blitz:tout': 2340, 'frise:tout': 12 };
-    if (o.oral !== null) p.set.exam = new Date(Date.now() + (o.oral === undefined ? 68 : o.oral) * 86400000).toISOString().slice(0, 10);
+    /* Par défaut, l'oral laisse trois semaines de marge au rythme semé (six nouveautés par jour), quel que soit le nombre de fiches. */
+    if (o.oral !== null) p.set.exam = new Date(Date.now() + (o.oral === undefined ? Math.max(68, Math.ceil((ids.length - vus) / 6) + 21) : o.oral) * 86400000).toISOString().slice(0, 10);
     if (o.neu) p.set.neu = o.neu;
     p.set.t = Date.now();
     window.localStorage.setItem('pdv.progression.v1', JSON.stringify(p));

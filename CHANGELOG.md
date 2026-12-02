@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.27.0, 2 décembre 2026
+
+- Nouveau pack « Renseignement et logistique », 13 fiches vérifiées : le premier cercle du renseignement et sa coordination, la DGSE, la DGSI, la DRSD, la loi renseignement de 2015 et la CNCTR, VIGINUM et le réseau Portal Kombat, Enigma et le renseignement français, l'affaire du Rainbow Warrior, l'affaire Skripal, la Voie sacrée, le commissariat des armées, le Service de l'énergie opérationnelle, le service de santé et le module Morphée.
+- Un schéma du premier cercle du renseignement (dans cinq fiches) et trois cartes : Auckland, Salisbury, la Voie sacrée. Les cases de l'organigramme (président, Premier ministre, DGSE, DRSD, services de soutien) mènent aussi aux nouvelles fiches.
+
 ## 1.26.0, 2 décembre 2026
 
 - Nouveau pack « Armement français », 15 fiches vérifiées : l'Exocet et la guerre des Malouines, le SCALP (Storm Shadow), le missile de croisière naval, le Meteor, l'AASM Hammer livré à l'Ukraine, le planeur hypersonique VMaX, le Mirage 2000 et la dissuasion, le char Leclerc et sa rénovation, le HK416F, les frégates multimissions, les Mistral de la Russie vendus à l'Égypte, MBDA, KNDS, Naval Group et la rupture australienne, le contrôle des exportations d'armement.
