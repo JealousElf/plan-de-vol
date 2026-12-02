@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.21.0, 2 décembre 2026
+
+- Nouveau pack « Commandement et budgets », 12 fiches vérifiées : le commandement territorial de l'armée de l'Air et de l'Espace, les brigades aériennes, le commandement des forces aériennes stratégiques, le commandement de la force et des opérations terrestres, les forces sous-marines, les préfets maritimes, le SGDSN, la DGRIS, les zones de défense et de sécurité, le budget des armées en 2026, le projet de budget pour 2027 et les quatre programmes de la mission Défense.
+- Deux nouveaux schémas : les grands commandements de l'armée de l'Air et de l'Espace (dans cinq fiches) et le budget des armées (dans cinq fiches, dont les deux sur la loi de programmation militaire). Trois cartes de France situent les bases des forces aériennes stratégiques, les sièges des commandements terrestres et les trois préfectures maritimes.
+- Organigramme : les cases mènent aussi aux nouvelles fiches, et celle du commandement de la force et des opérations terrestres est corrigée (le Corps européen et le décompte des commandements, non vérifiés, sont retirés ; le lien avec le commandement Terre pour l'Europe est ajouté).
+
 ## 1.20.0, 2 décembre 2026
 
 - Nouvel onglet « Atlas », entre Fiches et Grand oral, qui réunit la carte du monde (retirée de l'accueil, qui retrouve sa disposition d'avant) et un organigramme des armées.
@@ -10,7 +16,7 @@
 
 ## 1.19.0, 2 décembre 2026
 
-- Schémas dans quatorze fiches : la chaîne de commandement, avec la chaîne opérationnelle (employer les forces) et la chaîne organique (les préparer), dans les sept fiches sur le président, le Gouvernement, le Conseil de défense, le ministre, le chef d'état-major des armées, les chefs d'état-major d'armée et le centre des opérations ; les deux composantes de la dissuasion ; la composition du Conseil de sécurité ; l'organisation de l'OTAN. Chaque schéma reprend les faits de ses fiches.
+- Schémas dans quinze fiches : la chaîne de commandement, avec la chaîne opérationnelle (employer les forces) et la chaîne organique (les préparer), dans les sept fiches sur le président, le Gouvernement, le Conseil de défense, le ministre, le chef d'état-major des armées, les chefs d'état-major d'armée et le centre des opérations ; les deux composantes de la dissuasion ; la composition du Conseil de sécurité ; l'organisation de l'OTAN. Chaque schéma reprend les faits de ses fiches.
 
 ## 1.18.0, 2 décembre 2026
 

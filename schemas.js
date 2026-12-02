@@ -69,6 +69,35 @@
           ['Norfolk (États-Unis)', 'prépare l\'Alliance aux guerres futures']] }
       ],
       fiches: ['oi-saceur', 'oi-rutte', 'og-otan']
+    },
+    aae: {
+      titre: 'Les grands commandements de l\'armée de l\'Air et de l\'Espace',
+      tete: ['Chef d\'état-major de l\'armée de l\'Air et de l\'Espace', 'les brigades aériennes sont rattachées à son état-major depuis 2023'],
+      colonnes: [
+        { titre: 'Opérer', etapes: [
+          ['CDAOA, à Lyon-Mont Verdun', 'surveille le ciel, conduit les opérations aériennes'],
+          ['CFAS, à Villacoublay', 'met en œuvre la dissuasion aéroportée'],
+          ['CDE, à Toulouse', 'conduit les opérations spatiales militaires']] },
+        { titre: 'Préparer et soutenir', etapes: [
+          ['Brigades aériennes', 'chasse, assaut et projection, forces spéciales air'],
+          ['CTAAE, à Bordeaux-Mérignac', 'protège, défend et soutient les bases aériennes']] }
+      ],
+      pied: 'Plan Altaïr, lancé en mars 2022 : le CTAAE remplace en septembre 2023 le commandement des forces aériennes.',
+      fiches: ['ae-cdaoa', 'ae-cde', 'cm-ctaae', 'cm-brigades', 'cm-cfas']
+    },
+    budget: {
+      titre: 'Le budget des armées : la mission Défense',
+      tete: ['57,1 milliards d\'euros en 2026', 'hors pensions ; 63,4 milliards prévus en 2027'],
+      colonnes: [
+        { titre: 'Équiper et engager', etapes: [
+          ['Programme 146 : équipement des forces', 'copiloté par le chef d\'état-major des armées et le délégué général pour l\'armement ; 22,9 milliards en 2026'],
+          ['Programme 178 : préparation et emploi des forces', 'activité, entraînement, opérations']] },
+        { titre: 'Soutenir et anticiper', etapes: [
+          ['Programme 212 : soutien de la politique de la défense', 'personnel, infrastructure'],
+          ['Programme 144 : environnement et prospective', 'recherche stratégique, renseignement']] }
+      ],
+      pied: 'Trajectoire hors pensions : 32,7 milliards en 2017, 50,5 en 2025, 57,1 en 2026, 63,4 prévus en 2027.',
+      fiches: ['cm-budget26', 'cm-plf27', 'cm-programmes', 'pg-lpm', 'pg-lpm-actu']
     }
   };
   var PAR_FICHE = {};

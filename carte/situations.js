@@ -179,5 +179,10 @@ window.PDV.situations = {
   /* ---------- armée de l'Air et de l'Espace ---------- */
   "ae-aldhafra": { p: "AE", s: "IR SA OM QA", l: [[54.55, 24.25, "Al Dhafra"]], z: [49, 21, 59, 28] },
   "ae-salon": { s: "FR", l: [[5.1, 43.64, "Salon-de-Provence"]] },
-  "ae-baltes": { p: "EE LV LT", s: "RU BY PL" }
+  "ae-baltes": { p: "EE LV LT", s: "RU BY PL" },
+
+  /* ---------- commandement et budgets ---------- */
+  "cm-cfas": { s: "FR", l: [[2.2, 48.77, "Villacoublay"], [4.9, 48.64, "Saint-Dizier"], [4.92, 43.52, "Istres"]], z: [-5.5, 41.2, 9.8, 51.3] },
+  "cm-cfot": { s: "FR", l: [[3.06, 50.63, "Lille"], [6.02, 47.24, "Besançon"], [5.37, 43.3, "Marseille"]], z: [-5.5, 41.2, 9.8, 51.3] },
+  "cm-premar": { s: "FR", l: [[-1.62, 49.64, "Cherbourg"], [-4.49, 48.39, "Brest"], [5.93, 43.12, "Toulon"]], z: [-5.5, 41.2, 9.8, 51.3] }
 };
