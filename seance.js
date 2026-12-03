@@ -5,9 +5,7 @@
   'use strict';
   var DATA = racine.PDV || (racine.PDV = { packs: [], sujets: [] });
   var IV = [0, 1, 2, 4, 8, 16, 32];   // jours avant de revoir une fiche, selon son étape (1 à 6)
-  var QUIZ = 20;                       // questions au plus dans le quiz du jour
-  var AVANT_ORAL = 21;                 // tout doit avoir été vu trois semaines avant l'oral
-  var MINI = 3;                        // jamais moins de trois nouvelles fiches par jour
+  var QUIZ = 20;                       // questions au plus de « Réviser encore », après la séance du jour
 
   function neuve(cartes, f) { var c = cartes[f.id]; return !c || !c.b; }
   function tous(packs) { var r = []; packs.forEach(function (p) { r = r.concat(p.faits); }); return r; }
@@ -38,24 +36,13 @@
     return dus;
   }
 
-  /** Nouvelles fiches à lire au moins par jour pour avoir tout vu trois semaines avant l'oral.
-      reste : fiches jamais vues ; restants : jours avant l'oral (null sans date). */
-  function neufsMini(reste, restants) {
-    if (!(restants > 0)) return MINI;   // pas de date, date passée ou illisible
-    return Math.max(MINI, Math.ceil(reste / Math.max(1, restants - AVANT_ORAL)));
-  }
-
-  /** La séance du jour : d'abord les nouvelles fiches à lire, puis un quiz de QUIZ questions au plus qui réunit leurs questions
-      et les révisions les plus urgentes. Quand les révisions s'accumulent, on lit moins de nouvelles fiches, sans descendre sous neufsMini.
-      o : { packs, cartes, jours, rythme (nouveautés par jour), jour (aujourd'hui), restants (jours avant l'oral, ou null) }. */
+  /** La séance du jour : exactement le nombre de nouvelles fiches réglé (moins celles déjà lues aujourd'hui, dans la limite
+      des fiches jamais vues), puis un quiz qui réunit leurs questions et toutes les révisions du jour : rien n'attend le lendemain.
+      o : { packs, cartes, jours, rythme (nouveautés par jour), jour (aujourd'hui) }. */
   function planJour(o) {
     var faits = tous(o.packs), dus = dusDuJour(faits, o.cartes, o.jour), j = o.jours[o.jour] || {};
     var quota = Math.max(0, (+o.rythme || 10) - (j.neu || 0));
-    var reste = faits.filter(function (f) { return neuve(o.cartes, f); }).length;
-    var n = Math.min(quota, QUIZ, Math.max(neufsMini(reste, o.restants), QUIZ - dus.length));
-    var neufs = nouveaux(o.packs, o.cartes, n), place = Math.max(0, QUIZ - neufs.length);
-    return { dus: dus.slice(0, place), attente: Math.max(0, dus.length - place), total: dus.length, neufs: neufs,
-      prevu: Math.min(quota, reste), fait: !!j.fait };
+    return { dus: dus, total: dus.length, neufs: nouveaux(o.packs, o.cartes, quota), fait: !!j.fait };
   }
 
   /** Les étapes d'une séance : la lecture des nouvelles fiches, une pause, puis le quiz mélangé.
@@ -94,6 +81,6 @@
     return melange(vues.slice(0, 2 * n), hasard).slice(0, n);
   }
 
-  DATA.seance = { IV: IV, QUIZ: QUIZ, melange: melange, nouveaux: nouveaux, dusDuJour: dusDuJour, neufsMini: neufsMini,
+  DATA.seance = { IV: IV, QUIZ: QUIZ, melange: melange, nouveaux: nouveaux, dusDuJour: dusDuJour,
     planJour: planJour, composer: composer, indexPause: indexPause, noter: noter, revisionVues: revisionVues };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,11 +6,11 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.29.0', DATE_APP = '3 décembre 2026';
+  var VERSION_APP = '1.30.0', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
-  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ, VUES = 10;   // VUES : questions de la révision libre des fiches vues
+  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ;
   var JOURS_SEM = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var THEME = 'pdv.theme';
@@ -85,7 +85,7 @@
   /* ---------- progression ---------- */
   function vide() {
     return { v: 1, epoch: 0, cards: {}, days: {}, best: {}, oraux: [], flags: {}, diag: 0, seance: null,
-      set: { exam: null, neu: 10, prep: 30, expo: 10, quest: 10, blitz: 15, enchaine: 0, t: 0 } };
+      set: { exam: null, neu: 10, vues: 10, prep: 30, expo: 10, quest: 10, blitz: 15, enchaine: 0, t: 0 } };
   }
   /** La séance en cours voyage avec la progression : { jour, kind, items, i, ok, n, rates, t }, ou { jour, fini: true, t } une fois finie ou abandonnée. */
   function seanceValide(x) {
@@ -217,7 +217,7 @@
   function nouveaux(n) { return SEA.nouveaux(DATA.packs, P.cards, n); }
   function dusDuJour() { return SEA.dusDuJour(tous(), P.cards, auj()); }
   function planJour() {
-    return SEA.planJour({ packs: DATA.packs, cartes: P.cards, jours: P.days, rythme: P.set.neu, jour: auj(), restants: joursRestants() });
+    return SEA.planJour({ packs: DATA.packs, cartes: P.cards, jours: P.days, rythme: P.set.neu, jour: auj() });
   }
   function joursRestants() { return P.set.exam ? jourIso(P.set.exam) - auj() : null; }
   function serie() {
@@ -235,6 +235,8 @@
   });
   function item(f) { return QS.item(f, P.cards[f.id]); }
   /** Les fiches déjà vues en séance (ou reconnues au test de positionnement). */
+  /** Questions de la révision libre des fiches vues, réglées dans Réglages. */
+  function questionsVues() { return +P.set.vues || 10; }
   function nbVues() { var n = 0, id; for (id in P.cards) if (FACTS[id] && P.cards[id].b > 0) n++; return n; }
   function composer(dus, neufs) { return SEA.composer(dus, neufs, function (f) { return item(f); }); }
   function indexPause(items) { return SEA.indexPause(items); }
@@ -587,11 +589,10 @@
         h += '<p class="note espace"><button class="lien" data-a="seance-abandon">Abandonner cette séance</button> : tes réponses déjà données restent comptées.</p>';
       } else if (!plan.fait && nd + nn > 0) {
         var nq = nd + nn;
-        h += '<p class="chiffres">' + (nn ? pluriel(nn, 'nouvelle fiche', 'nouvelles fiches') + ' à lire, puis un quiz de ' + pluriel(nq, 'question', 'questions')
+        h += '<p class="chiffres">' + (nn ? pluriel(nn, 'nouvelle fiche', 'nouvelles fiches') + ' à lire, puis un quiz de ' + pluriel(nq, 'question', 'questions') +
+          (nd ? ' (' + nn + (nn > 1 ? ' nouvelles, ' : ' nouvelle, ') + pluriel(nd, 'révision', 'révisions') + ')' : '')
           : 'Un quiz de ' + pluriel(nq, 'question', 'questions') + ' de révision') + ', ' + Math.max(1, Math.ceil((nn * 45 + nq * 20) / 60)) + ' min environ.</p>';
         h += '<button class="btn primaire large" data-a="jour">' + (nn ? 'Commencer la lecture' : 'Passer le quiz') + '</button>';
-        if (nn < plan.prevu) h += '<p class="note espace">Les révisions passent d\'abord : ' + pluriel(nn, 'nouvelle fiche', 'nouvelles fiches') + ' aujourd\'hui au lieu de ' + plan.prevu + '.</p>';
-        if (plan.attente) h += '<p class="note espace">' + pluriel(plan.attente, 'autre révision attend', 'autres révisions attendent') + ' : tu pourras les faire après le quiz, sinon elles reviendront demain.</p>';
       } else {
         var reste = nouveaux(1).length;
         h += '<p class="chiffres">Séance du jour terminée.' + (reste ? '' : ' Tous les repères sont découverts.') + '</p>';
@@ -615,7 +616,7 @@
     h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
     var nv = nbVues();
     h += '<button class="strip" data-a="vues"' + (nv ? '' : ' disabled') + '><b>Réviser les fiches vues</b><span class="desc">' +
-      (nv ? pluriel(Math.min(VUES, nv), 'question', 'questions') + ', les fiches les plus fragiles d\'abord, sans toucher à ton planning' : 'Disponible après ta première séance') +
+      (nv ? pluriel(Math.min(questionsVues(), nv), 'question', 'questions') + ', les fiches les plus fragiles d\'abord, sans toucher à ton planning' : 'Disponible après ta première séance') +
       '</span><span class="meta">' + (nv ? pluriel(nv, 'fiche vue', 'fiches vues') : '') + '</span></button>';
     h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
     h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
@@ -1226,6 +1227,7 @@
     var st = Sync.etat(), h = '<section class="pile"><h1 class="page-t">Réglages</h1><div class="bloc">';
     h += '<div class="ligne"><label for="r-exam">Date de l\'oral</label><input id="r-exam" type="date" data-set="exam" value="' + esc(P.set.exam || '') + '"></div>';
     h += '<div class="ligne"><label for="r-neu">Nouveautés par jour</label><select id="r-neu" data-set="neu">' + options([5, 8, 10, 15, 20], P.set.neu) + '</select></div>';
+    h += '<div class="ligne"><label for="r-vues">Révision des fiches vues</label><select id="r-vues" data-set="vues">' + options([5, 10, 15, 20, 30], questionsVues(), 'questions') + '</select></div>';
     h += '<div class="ligne"><label for="r-prep">Préparation de l\'oral</label><select id="r-prep" data-set="prep">' + options([10, 15, 20, 30, 45, 60], P.set.prep, 'min') + '</select></div>';
     h += '<div class="ligne"><label for="r-expo">Exposé</label><select id="r-expo" data-set="expo">' + options([5, 10, 15, 20], P.set.expo, 'min') + '</select></div>';
     h += '<div class="ligne"><label for="r-quest">Questions du jury</label><select id="r-quest" data-set="quest">' + options([5, 10, 15, 20], P.set.quest, 'min') + '</select></div>';
@@ -1340,7 +1342,7 @@
       }));
     },
     vues: function () {
-      var l = SEA.revisionVues(DATA.packs, P.cards, VUES);
+      var l = SEA.revisionVues(DATA.packs, P.cards, questionsVues());
       fermer();
       if (!l.length) { S.haut = true; return rendre(); }
       lancer('vues', l.map(function (f) { return item(f); }));

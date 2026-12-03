@@ -32,29 +32,22 @@ test('révisions du jour : la plus en retard d\'abord, puis la plus fragile ; ni
   assert.deepEqual(ids(S.dusDuJour(packs(3).flatMap((p) => p.faits), cartes, JOUR)), ['a3', 'a2', 'a1']);
 });
 
-test('rythme minimal : trois fiches par jour, ou ce qu\'il faut pour avoir tout vu trois semaines avant l\'oral', () => {
-  assert.equal(S.neufsMini(300, null), 3, 'sans date d\'oral');
-  assert.equal(S.neufsMini(300, 0), 3, 'oral passé');
-  assert.equal(S.neufsMini(300, NaN), 3, 'date illisible');
-  assert.equal(S.neufsMini(300, 121), 3);
-  assert.equal(S.neufsMini(300, 71), 6);
-  assert.equal(S.neufsMini(40, 10), 40, 'dans les trois dernières semaines : tout ce qui reste');
-});
-
-test('séance du jour : le rythme choisi sans révision, le minimum quand les révisions s\'accumulent, vingt questions au plus', () => {
-  const base = { packs: packs(30), cartes: {}, jours: {}, rythme: 10, jour: JOUR, restants: null };
+test('séance du jour : exactement le rythme réglé en nouvelles fiches, et toutes les révisions du jour dans le quiz', () => {
+  const base = { packs: packs(30), cartes: {}, jours: {}, rythme: 10, jour: JOUR };
   let r = S.planJour(base);
-  assert.deepEqual([r.neufs.length, r.dus.length, r.prevu, r.fait], [10, 0, 10, false]);
+  assert.deepEqual([r.neufs.length, r.dus.length, r.fait], [10, 0, false]);
 
   const cartes = {};
   for (let i = 1; i <= 25; i++) cartes['a' + i] = { b: 2, due: JOUR };
   r = S.planJour({ ...base, cartes });
-  assert.deepEqual([r.neufs.length, r.dus.length, r.attente, r.total], [3, 17, 8, 25]);
-  assert.equal(r.neufs.length + r.dus.length, S.QUIZ);
+  assert.deepEqual([r.neufs.length, r.dus.length, r.total], [10, 25, 25], 'les révisions ne réduisent plus les nouvelles fiches, et aucune n\'attend');
   assert.ok(r.neufs.every((f) => !cartes[f.id]), 'les nouvelles fiches n\'ont jamais été vues');
+  assert.equal(S.planJour({ ...base, cartes, rythme: 20 }).neufs.length, 20);
+  assert.equal(S.planJour({ ...base, cartes, rythme: 5 }).neufs.length, 5);
 
   r = S.planJour({ ...base, cartes: { a1: { b: 1, due: JOUR } }, jours: { [JOUR]: { n: 12, neu: 6, fait: 1 } } });
   assert.deepEqual([r.neufs.length, r.dus.length, r.fait], [4, 1, true], 'six fiches déjà lues aujourd\'hui sur dix');
+  assert.equal(S.planJour({ ...base, packs: packs(2) }).neufs.length, 4, 'pas plus que les fiches jamais vues');
 });
 
 test('composer : la lecture des nouvelles fiches, une pause, puis chaque question une seule fois, dans le désordre', () => {

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.30.0, 3 décembre 2026
+
+- La séance du jour suit exactement le réglage « Nouveautés par jour » : les révisions dues ne réduisent plus le nombre de nouvelles fiches (auparavant jusqu'à trois seulement). Le quiz réunit ces fiches et toutes les révisions du jour : plus aucune révision en attente pour le lendemain. L'accueil détaille le quiz, par exemple « 10 nouvelles, 23 révisions ».
+- Nouveau réglage « Révision des fiches vues » : 5, 10, 15, 20 ou 30 questions (10 par défaut).
+
 ## 1.29.0, 3 décembre 2026
 
 - Nouvel entraînement sur l'accueil : « Réviser les fiches vues », 10 questions tirées parmi les fiches déjà vues les plus fragiles (étape la plus basse, puis le moins de bonnes réponses), sans rien changer au planning de révision ni au carnet. Les erreurs se revoient librement aussi.

@@ -71,7 +71,7 @@ async function finirQuiz(page) {
 test('séance du jour : d\'abord la lecture des nouvelles fiches, puis le quiz, qu\'on peut garder pour plus tard', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   await semer(page, { vus: 3, jours: 0 });
-  assert.match(await texte(page, '.bloc.seance .chiffres'), /^10 nouvelles fiches à lire, puis un quiz de 13 questions, \d+ min environ\.$/);
+  assert.match(await texte(page, '.bloc.seance .chiffres'), /^10 nouvelles fiches à lire, puis un quiz de 13 questions \(10 nouvelles, 3 révisions\), \d+ min environ\.$/);
   assert.equal(await texte(page, '[data-a="jour"]'), 'Commencer la lecture');
   await page.click('[data-a="jour"]');
   for (let k = 1; k <= 10; k++) {
@@ -102,30 +102,43 @@ test('séance du jour : d\'abord la lecture des nouvelles fiches, puis le quiz, 
   await contexte.close();
 });
 
-test('séance du jour : le quiz tient en 20 questions, les révisions passent avant les nouvelles fiches', async () => {
+test('séance du jour : exactement le nombre de nouvelles fiches réglé, puis un quiz avec toutes les révisions du jour', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
-  // une quarantaine de révisions dues, 13 nouvelles fiches encore prévues aujourd'hui ; sans date d'oral, le minimum
-  // est de trois nouvelles fiches par jour, quel que soit le nombre de fiches
+  // 20 nouvelles fiches par jour, dont 7 déjà lues aujourd'hui : 13 à lire ; une quarantaine de révisions dues, toutes dans le quiz
   await semer(page, { neu: 20, oral: null });
-  assert.match(await texte(page, '.bloc.seance .chiffres'), /^3 nouvelles fiches à lire, puis un quiz de 20 questions/);
-  const notes = await page.locator('.bloc.seance .note').allTextContents();
-  assert.ok(notes.includes('Les révisions passent d\'abord : 3 nouvelles fiches aujourd\'hui au lieu de 13.'), notes.join(' | '));
-  assert.ok(notes.some((n) => /^\d+ autres révisions attendent : tu pourras les faire après le quiz, sinon elles reviendront demain\.$/.test(n)), notes.join(' | '));
+  const dues = await page.evaluate(() => {
+    const d = new Date(), jour = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+    const F = window.PDV.test.faits(), P = JSON.parse(localStorage.getItem('pdv.progression.v1'));
+    return Object.keys(P.cards).filter((id) => F[id] && P.cards[id].b >= 1 && P.cards[id].due <= jour).length;
+  });
+  assert.ok(dues > 20, 'plus de révisions que l\'ancien plafond de vingt questions : ' + dues);
+  const total = 13 + dues;
+  assert.match(await texte(page, '.bloc.seance .chiffres'),
+    new RegExp('^13 nouvelles fiches à lire, puis un quiz de ' + total + ' questions \\(13 nouvelles, ' + dues + ' révisions\\), \\d+ min environ\\.$'));
+  assert.equal(await page.locator('.bloc.seance .note').count(), 0, 'ni nouvelles fiches retirées, ni révisions en attente');
   await page.click('[data-a="jour"]');
-  for (let k = 0; k < 3; k++) await page.click('.bas [data-a="suite"]');
+  for (let k = 0; k < 13; k++) await page.click('.bas [data-a="suite"]');
   await page.waitForSelector('.pause-quiz');
   await page.click('.bas [data-a="suite"]');
   await page.waitForSelector('.compte');
-  assert.equal(await texte(page, '.compte'), '1 / 20');
-  await finirQuiz(page);
-  await page.click('[data-a="accueil"]');
-  await page.waitForSelector('[data-a="revision"]');
-  assert.equal(await texte(page, '.bloc.seance .chiffres'), 'Séance du jour terminée.');
-  assert.equal(await texte(page, '[data-a="revision"]'), 'Réviser encore : 20 questions');
-  await page.click('[data-a="revision"]');
-  await page.waitForSelector('.compte');
-  assert.equal(await texte(page, '.compte'), '1 / 20');
-  assert.equal(await page.locator('.pause-quiz').count(), 0);
+  assert.equal(await texte(page, '.compte'), '1 / ' + total);
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
+test('révision libre : le nombre de questions se règle dans Réglages', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await semer(page);
+  await page.click('#vers-reglages');
+  assert.equal(await page.locator('#r-vues').inputValue(), '10');
+  assert.deepEqual(await page.locator('#r-vues option').allTextContents(), ['5 questions', '10 questions', '15 questions', '20 questions', '30 questions']);
+  await page.selectOption('#r-vues', '5');
+  await page.click('#nav a[href="#accueil"]');
+  assert.equal(await texte(page, '.strip[data-a="vues"] .desc'), '5 questions, les fiches les plus fragiles d\'abord, sans toucher à ton planning');
+  await page.click('.strip[data-a="vues"]');
+  await page.waitForSelector('.ecran-seance');
+  assert.equal(await page.evaluate(() => window.PDV.test.seance().items.length), 5);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('pdv.progression.v1')).set.vues), 5);
   assert.deepEqual(erreurs, []);
   await contexte.close();
 });
