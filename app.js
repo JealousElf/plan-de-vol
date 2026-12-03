@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.31.1', DATE_APP = '3 décembre 2026';
+  var VERSION_APP = '1.32.0', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -477,8 +477,9 @@
       if (!o.sansA) h += '<p class="fait-a">' + esc(f.a) + '</p>';
     }
     h += '<p class="fait-r">' + esc(f.r) + '</p>';
-    if (DATA.cartes && DATA.cartes.a(f.id)) h += '<figure class="situation" data-situation="' + esc(f.id) + '"></figure>';   // remplie par cartes.js une fois visible
-    if (DATA.schemas) h += DATA.schemas.html(f.id);
+    var aCarte = !!(DATA.cartes && DATA.cartes.a(f.id)), schema = DATA.schemas ? DATA.schemas.html(f.id) : '';
+    if (aCarte) h += '<figure class="situation" data-situation="' + esc(f.id) + '"></figure>';   // remplie par cartes.js une fois visible
+    h += schema || (!aCarte && DATA.schemas ? DATA.schemas.frise(f.id) : '');   // sans carte ni schéma, une fiche datée a sa mini-frise
     if (f.o) h += '<div class="oral-bloc"><small>À placer à l\'oral</small>' + esc(f.o) + '</div>';
     h += plusHtml(f);
     if (f.maj && p && p.maj) h += '<p class="note espace">Situation vérifiée le ' + dateFr(p.maj) + '.</p>';

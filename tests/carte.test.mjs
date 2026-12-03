@@ -272,6 +272,36 @@ test('schémas : chaque schéma va à des fiches existantes, une seule fois chac
   assert.match(sch.html('og-cema'), /Chef d&#39;état-major des armées<\/b><span>commande les opérations/);
 });
 
+test('mini-frise : chaque fiche datée de son pack, centrée sur elle, deux voisines de chaque côté, jamais pour une citation', () => {
+  const sch = ctx.PDV.schemas;
+  const items = (h) => [...h.matchAll(/<li( class="ici" aria-current="true")?><span class="fm-a">([^<]*)<\/span><span class="fm-t">([^<]*)<\/span><\/li>/g)].map((m) => ({ ici: !!m[1], a: m[2], t: m[3] }));
+  const l = items(sch.frise('fr-1789'));
+  assert.deepEqual(l.map((x) => x.a), ['1685', '1763', '1789', '1792', '1799']);
+  assert.deepEqual(l.map((x) => x.ici), [false, false, true, false, false]);
+  assert.match(l[2].t, /^Prise de la Bastille/);
+  assert.match(sch.frise('fr-1789'), /^<figure class="frise-mini court"><figcaption>Chronologie du pack « Histoire de France »<\/figcaption>/);
+  const a = items(sch.frise('fr-alesia'));
+  assert.equal(a.length, 5); assert.ok(a[0].ici); assert.equal(a[0].a, '52 av. J.-C.');
+  assert.match(sch.frise('fr-alesia'), /^<figure class="frise-mini">/, 'colonne large pour « av. J.-C. »');
+  assert.equal(sch.quand({ y: 2014.7, y2: null }), 'depuis 2014');
+  assert.equal(sch.quand({ y: 1894, y2: 1906 }), '1894-1906');
+  assert.equal(sch.quand({ y: 1944.4, y2: 1944.7 }), '1944');
+  for (const id of ['ci-danton', 'ci-hugo', 'og-cema', 'pas-une-fiche']) assert.equal(sch.frise(id), '', id);
+  let n = 0;
+  for (const p of ctx.PDV.packs) {
+    const dates = p.faits.filter((f) => typeof f.y === 'number');
+    for (const f of dates) {
+      const h = sch.frise(f.id);
+      if (p.id === 'cit' || dates.length < 3) { assert.equal(h, '', f.id); continue; }
+      const li = items(h);
+      assert.equal(li.length, Math.min(5, dates.length), f.id);
+      assert.equal(li.filter((x) => x.ici).length, 1, f.id);
+      if (!C.a(f.id) && !sch.de(f.id)) n++;
+    }
+  }
+  assert.ok(n >= 100, n + ' fiches datées sans carte ni schéma');
+});
+
 test('avec la France : alliances, accords, forces présentes, Rafale et faits, sans doublon avec « à retenir »', () => {
   const F = P.france;
   assert.deepEqual(nu(C.avecLaFrance('FR')), []);

@@ -133,6 +133,23 @@ test('fiches : le schéma de la chaîne de commandement accompagne la fiche du c
   await contexte.close();
 });
 
+test('fiches : une fiche datée sans carte ni schéma montre sa mini-frise, sans déborder sur téléphone', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.evaluate(() => { window.location.hash = '#fiches'; });
+  await page.click('.onglets.themes button:has-text("Histoire")');
+  await page.click('[data-a="fpack"][data-p="fr"]');
+  const fiche = page.locator('#liste details.fiche').filter({ has: page.locator(':scope > summary', { hasText: 'Prise de la Bastille' }) });
+  await fiche.locator(':scope > summary').click();
+  const frise = fiche.locator('.frise-mini');
+  await frise.waitFor();
+  assert.equal(await frise.locator('li').count(), 5);
+  assert.match(await frise.locator('li.ici').innerText(), /1789\s+Prise de la Bastille/);
+  assert.equal(await fiche.locator('.situation, .schema').count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'rien ne déborde sur téléphone');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('carte de l\'Atlas : la relation avec la France et le calque des forces françaises', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url, ORDI);
   await versAtlas(page);

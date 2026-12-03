@@ -208,5 +208,46 @@
     return h + '</figure>';
   }
 
-  DATA.schemas = { SCHEMAS: SCHEMAS, de: function (id) { return PAR_FICHE[id] || null; }, html: html };
+  /* La mini-frise d'une fiche datée qui n'a ni carte ni schéma : sa place parmi les événements datés de son pack,
+     deux avant et deux après. Une citation se date aussi, mais sa place dans une chronologie n'apprend rien ;
+     l'actualité de la semaine tient en quelques jours. */
+  var SANS_FRISE = { cit: 1, actu: 1 };
+  var CHRONO = null;
+  function chronologies() {
+    var packs = DATA.packs || [];
+    if (CHRONO && CHRONO.de.length === packs.length && CHRONO.de.every(function (p, i) { return p === packs[i]; })) return CHRONO.par;
+    var par = {};
+    packs.forEach(function (p) {
+      if (SANS_FRISE[p.id]) return;
+      var l = (p.faits || []).map(function (f, i) { return { f: f, i: i }; }).filter(function (x) { return typeof x.f.y === 'number'; });
+      if (l.length < 3) return;
+      l.sort(function (a, b) { return a.f.y - b.f.y || (a.f.y2 || a.f.y) - (b.f.y2 || b.f.y) || a.i - b.i; });
+      var liste = l.map(function (x) { return x.f; });
+      liste.forEach(function (f, i) { par[f.id] = { p: p, l: liste, i: i }; });
+    });
+    CHRONO = { par: par, de: packs.slice() };
+    return par;
+  }
+  function an(y) { var a = Math.floor(y); return a < 0 ? -a + ' av. J.-C.' : String(a); }
+  /** L'année d'un événement, telle que la frise l'affiche : 1789, 1894-1906, depuis 2014, 52 av. J.-C. */
+  function quand(f) {
+    if (f.y2 === null) return 'depuis ' + an(f.y);
+    if (typeof f.y2 === 'number' && Math.floor(f.y2) !== Math.floor(f.y)) return an(f.y) + '-' + an(f.y2);
+    return an(f.y);
+  }
+  /** La mini-frise d'une fiche, en HTML ; '' si la fiche n'est pas datée ou si son pack ne s'y prête pas. */
+  function frise(id) {
+    var e = chronologies()[id];
+    if (!e) return '';
+    var n = e.l.length, debut = Math.max(0, Math.min(e.i - 2, n - 5)), fin = Math.min(n, debut + 5), lignes = '', court = true;
+    for (var k = debut; k < fin; k++) {
+      var a = quand(e.l[k]);
+      if (a.length > 4) court = false;
+      lignes += '<li' + (k === e.i ? ' class="ici" aria-current="true"' : '') + '><span class="fm-a">' + esc(a) + '</span><span class="fm-t">' + esc(e.l[k].t) + '</span></li>';
+    }
+    // des années seules tiennent dans une colonne étroite ; une période ou « av. J.-C. » demande la colonne large
+    return '<figure class="frise-mini' + (court ? ' court' : '') + '"><figcaption>Chronologie du pack « ' + esc(e.p.titre) + ' »</figcaption><ol>' + lignes + '</ol></figure>';
+  }
+
+  DATA.schemas = { SCHEMAS: SCHEMAS, de: function (id) { return PAR_FICHE[id] || null; }, html: html, frise: frise, quand: quand };
 })(typeof window !== 'undefined' ? window : globalThis);

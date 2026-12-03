@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.32.0, 3 décembre 2026
+
+- Mini-frise sur les fiches datées qui n'avaient ni carte ni schéma (113 fiches : histoire de France, ordre mondial, armée de l'Air et de l'Espace, opérations, programmes, organisation) : l'événement au milieu des deux qui le précèdent et des deux qui le suivent dans son pack. Pas de frise pour les citations ni pour l'actualité de la semaine.
+
 ## 1.31.1, 3 décembre 2026
 
 - Vérification des fiches d'actualité rédigées avant décembre (conflits, opérations, programmes, organisation) : la coalition contre Daech a quitté l'Irak le 30 septembre 2026 (fiche Chammal), combats signalés en novembre entre l'Éthiopie et l'Érythrée, traité de paix entre l'Arménie et l'Azerbaïdjan toujours pas signé en octobre 2026, nombre de Rafale commandés daté de janvier 2024, intitulé complet du ministère des Armées et des Anciens combattants.
