@@ -183,11 +183,40 @@ test('bases aériennes : un clic sur la France les montre, le survol les décrit
   await contexte.close();
 });
 
+test('Atlas : toucher un onglet n\'ouvre pas la bulle des graphiques, et la case touchée de l\'organigramme ne bouge pas', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.click('#nav a[href="#atlas"]');
+  for (const v of ['orga', 'jeux', 'carte']) {
+    const onglet = '[data-a="atlas"][data-vue="' + v + '"]';
+    await page.dispatchEvent(onglet, 'pointerover');
+    await page.dispatchEvent(onglet, 'pointerdown');
+    await page.focus(onglet);
+    assert.equal(await page.locator('#bulle:not([hidden])').count(), 0, 'pas de bulle sur l\'onglet ' + v);
+    await page.click(onglet);
+    assert.equal(await page.locator('#bulle:not([hidden])').count(), 0);
+  }
+  assert.deepEqual(await page.locator('[data-a="atlas"][data-vue]').allTextContents(), ['Carte du monde', 'Organigramme', 'Quiz']);
+  const hauts = await page.locator('[data-a="atlas"][data-vue]').evaluateAll((l) => l.map((b) => Math.round(b.getBoundingClientRect().top)));
+  assert.equal(new Set(hauts).size, 1, 'les trois onglets tiennent sur une ligne de téléphone');
+  await page.click('[data-a="atlas"][data-vue="orga"]');
+  for (const id of ['pm', 'min', 'cema', 'aae']) await page.click('[data-orga="' + id + '"]');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const haut = async (id) => page.locator('[data-orga="' + id + '"]').evaluate((b) => Math.round(b.getBoundingClientRect().top));
+  for (const id of ['cdaoa', 'cdaoa', 'aae']) {   // ouvrir le détail, le refermer, puis passer à la case du dessus
+    await page.locator('[data-orga="' + id + '"]').scrollIntoViewIfNeeded();   // visible en entier : le clic ne fait pas défiler
+    const avant = await haut(id);
+    await page.click('[data-orga="' + id + '"]');
+    assert.ok(Math.abs((await haut(id)) - avant) <= 1, 'la case ' + id + ' reste sous le doigt');
+  }
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('organigramme : une pyramide qui se déplie, du président aux grands commandements, avec chaque titulaire', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   const cases = () => page.locator('#org-pyr [data-orga]').count();
   await page.click('#nav a[href="#atlas"]');
-  await page.click('[data-a="atlas"][data-v="orga"]');
+  await page.click('[data-a="atlas"][data-vue="orga"]');
   await page.waitForSelector('#org-pyr');
   assert.equal(await cases(), 3);
   assert.equal(await page.locator('#org-detail').count(), 0);
@@ -218,7 +247,7 @@ test('organigramme : une pyramide qui se déplie, du président aux grands comma
 test('quiz de l\'Atlas : une partie de dix questions, le score, le record gardé, la séance du jour intacte', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   await page.click('#nav a[href="#atlas"]');
-  await page.click('[data-a="atlas"][data-v="jeux"]');
+  await page.click('[data-a="atlas"][data-vue="jeux"]');
   await page.waitForSelector('#jeux .jeu-choix');
   const avant = await page.evaluate(() => localStorage.getItem('pdv.progression.v1'));
   await page.click('[data-jeu="carte"]');
@@ -241,8 +270,8 @@ test('quiz de l\'Atlas : une partie de dix questions, le score, le record gardé
   await page.click('[data-jeu="orga"]');
   await page.keyboard.press('2');   // au clavier, 1 à 4
   assert.equal(await page.locator('#jeux [data-jeu-suite]').count(), 1);
-  await page.click('[data-a="atlas"][data-v="carte"]');
-  await page.click('[data-a="atlas"][data-v="jeux"]');
+  await page.click('[data-a="atlas"][data-vue="carte"]');
+  await page.click('[data-a="atlas"][data-vue="jeux"]');
   assert.equal(await page.locator('#jeux [data-jeu-suite]').count(), 1, 'la partie en cours attend son joueur');
   assert.deepEqual(erreurs, []);
   await contexte.close();

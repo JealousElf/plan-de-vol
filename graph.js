@@ -158,6 +158,7 @@
     if (mieux >= 0) placer(plot, mieux);
   }
   function proche(e, sel) { return e.target && e.target.closest ? e.target.closest(sel) : null; }
+  var MARQUE = '[data-v]:not([data-a])';   // une marque de graphique ; un bouton d'action (data-a) n'en est jamais une
 
   /** À appeler une fois au lancement : survol, toucher et clavier pour tous les graphiques de la page. */
   function init() {
@@ -167,18 +168,18 @@
     function pointe(e) {
       var plot = proche(e, '.g-plot'), m;
       if (plot) return viser(plot, e.clientX);
-      m = proche(e, '[data-v]');
+      m = proche(e, MARQUE);
       if (m) surMarque(m); else if (cible) cacher();
     }
     doc.addEventListener('pointerover', pointe);
     doc.addEventListener('pointerdown', pointe);
     doc.addEventListener('pointermove', function (e) { var plot = proche(e, '.g-plot'); if (plot) viser(plot, e.clientX); });
     doc.addEventListener('focusin', function (e) {
-      var m = proche(e, '[data-v]'), plot = proche(e, '.g-plot');
+      var m = proche(e, MARQUE), plot = proche(e, '.g-plot');
       if (m) surMarque(m);
       else if (plot && plot.matches(':focus-visible')) placer(plot, plot._i === undefined ? lecture(plot).length - 1 : plot._i);
     });
-    doc.addEventListener('focusout', function (e) { if (proche(e, '[data-v]') || proche(e, '.g-plot')) cacher(); });
+    doc.addEventListener('focusout', function (e) { if (proche(e, MARQUE) || proche(e, '.g-plot')) cacher(); });
     // Au défilement : une bulle ouverte au clavier suit sa marque, une bulle ouverte au pointeur se ferme.
     racine.addEventListener('scroll', function () {
       if (!cible) return;

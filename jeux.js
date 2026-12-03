@@ -1,6 +1,6 @@
 /* Plan de vol : les quiz de l'Atlas, à part de la séance du jour. Des parties de dix questions sur la carte du monde
-   (capitales, drapeaux, formes, dirigeants, organisations, bases aériennes) et sur l'organigramme des armées
-   (titulaires, postes, sigles, rattachements, sièges), tirées des données de l'application. Rien n'entre dans le suivi des révisions :
+   (capitales, drapeaux, formes, dirigeants, organisations, bases aériennes) et sur l'organigramme, du président de la République
+   aux commandements de l'armée de l'Air et de l'Espace (titulaires, postes, sigles, rattachements, sièges), tirées des données de l'application. Rien n'entre dans le suivi des révisions :
    seul le meilleur score de chaque quiz est gardé, sur l'appareil. Tout sauf brancher() se teste sans navigateur. */
 (function (racine) {
   'use strict';
@@ -9,14 +9,15 @@
   var JEUX = {
     carte: { titre: 'Carte du monde', sous: 'Capitales, drapeaux, formes, dirigeants, organisations, bases aériennes',
       recette: ['capitale', 'pays', 'drapeau', 'drapeau', 'forme', 'dirigeant', 'dirigeant', 'organisation', 'base', 'base'] },
-    orga: { titre: 'Organigramme des armées', sous: 'Titulaires, postes, sigles, rattachements, sièges',
-      recette: ['titulaire', 'titulaire', 'titulaire', 'poste', 'poste', 'sigle', 'sigle', 'rattachement', 'rattachement', 'siege'] }
+    // rares : les types aux sujets les moins nombreux sont tirés d'abord (chacun trouve une case libre), puis les questions sont mélangées
+    orga: { titre: 'Organigramme de l\'armée de l\'Air et de l\'Espace', sous: 'Du président de la République aux commandements de l\'armée de l\'Air et de l\'Espace : titulaires, postes, sigles, rattachements, sièges',
+      recette: ['siege', 'rattachement', 'rattachement', 'sigle', 'sigle', 'poste', 'poste', 'titulaire', 'titulaire', 'titulaire'], rares: true }
   };
   /* Les organisations du quiz : leur code dans carte/pays.js et la fin de la question « Lequel de ces États est… ». */
   var ORGS = [['otan', 'membre de l\'OTAN'], ['ue', 'membre de l\'Union européenne'], ['brics', 'membre des BRICS'], ['ocs', 'membre de l\'Organisation de coopération de Shanghai'],
     ['g7', 'membre du G7'], ['g20', 'membre du G20'], ['aes', 'membre de l\'Alliance des États du Sahel'], ['ccg', 'membre du Conseil de coopération du Golfe'],
     ['p5', 'membre permanent du Conseil de sécurité de l\'ONU'], ['nuc', 'doté de l\'arme nucléaire, de façon déclarée']];
-  var BRANCHES = ['min', 'cema', 'terre', 'marine', 'aae'];   // les autorités des questions de rattachement
+  var ARMEES = ['terre', 'marine', 'aae'];   // avec la DGA et le SGA, les seules mauvaises réponses sûres des questions de rattachement
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -117,8 +118,10 @@
 
   /* ---------- l'organigramme des armées (organigramme.js) ---------- */
   function cases() { return (DATA.organigramme && DATA.organigramme.CASES) || {}; }
-  function ids(filtre) { var K = cases(), r = [], k; for (k in K) if (Object.prototype.hasOwnProperty.call(K, k) && filtre(K[k], k)) r.push(k); return r; }
-  function freres(k) { var O = DATA.organigramme, p = O.parent(k); return p ? (cases()[p].e || []).filter(function (x) { return x !== k; }) : []; }
+  /** Les cases du quiz : le chemin du président de la République jusqu'au CEMAAE, puis les huit cases placées sous lui. */
+  function parcours() { var O = DATA.organigramme, K = cases(); return O && K.aae ? O.chemin('aae').concat(K.aae.e || []) : []; }
+  function ids(filtre) { var K = cases(); return parcours().filter(function (k) { return K[k] && filtre(K[k], k); }); }
+  function freres(k) { var O = DATA.organigramme, p = O.parent(k), l = parcours(); return p ? (cases()[p].e || []).filter(function (x) { return x !== k && l.indexOf(x) >= 0; }) : []; }
   function sens(c) { return /^(CEM|AL)/.test(c.s) ? maj1(c.p) : c.t; }   // CEMAAE, ALFAN : un chef ; les autres sigles : un organisme
   function titulaire(c) { return c.g ? (/^[aeiouéè]/i.test(c.g) ? 'l\'' : 'le ') + min1(c.g) + ' ' + c.n : c.n; }
   function ville(c) { return c.ou.split(' (')[0].split(',')[0]; }
@@ -139,8 +142,10 @@
         l.map(function (x) { return sens(K[x]); }), alea, { expl: c.r[0] });
     },
     rattachement: function (alea) {
-      var K = cases(), O = DATA.organigramme, l = ids(function (c, x) { return x !== 'cema' && BRANCHES.indexOf(O.parent(x)) >= 0; }), k = tirer(l, alea), p = k && O.parent(k);
-      return k && qcm('rattachement', 'case:' + k, 'Sous quelle autorité se trouve : ' + K[k].t + ' ?', '', K[p].c, [], BRANCHES.filter(function (x) { return x !== k; }).map(function (x) { return K[x].c; }), alea, { expl: K[p].sous + '.' });
+      var K = cases(), O = DATA.organigramme, l = ids(function (c, x) { var p = O.parent(x); return x !== 'cema' && (p === 'cema' || ARMEES.indexOf(p) >= 0); }), k = tirer(l, alea), p = k && O.parent(k);
+      // Jamais une autorité de la même chaîne parmi les mauvaises réponses (le CEMA commande aussi les forces en opérations) : une autre armée, la DGA ou le SGA.
+      var autres = ARMEES.concat(['dga', 'sga']).filter(function (x) { return x !== p && x !== k && K[x]; }).map(function (x) { return ARMEES.indexOf(x) >= 0 ? K[x].c : K[x].t; });
+      return k && qcm('rattachement', 'case:' + k, 'Sous quelle autorité se trouve : ' + K[k].t + ' ?', '', K[p].c, [], autres, alea, { expl: K[p].sous + '.' });
     },
     siege: function (alea) {
       var K = cases(), l = ids(function (c) { return c.ou && !/Paris|Balard|Élysée|,.*,/.test(c.ou); }), k = tirer(l, alea), c = K[k];
@@ -159,8 +164,9 @@
     var J = JEUX[jeu], vus = {}, qs = [], n = 0, q;
     alea = alea || Math.random;
     if (!J) return null;
-    melanger(J.recette, alea).forEach(function (t) { q = generer(jeu, t, alea, vus); if (q) qs.push(q); });
+    (J.rares ? J.recette : melanger(J.recette, alea)).forEach(function (t) { q = generer(jeu, t, alea, vus); if (q) qs.push(q); });
     while (qs.length < N && n++ < 40) { q = generer(jeu, tirer(J.recette, alea), alea, vus); if (q) qs.push(q); }
+    if (J.rares) qs = melanger(qs, alea);
     return { jeu: jeu, qs: qs, i: 0, rep: null, score: 0, rates: [], vus: vus, record: null };
   }
   /** Une autre question à la place de la question en cours (un drapeau introuvable hors connexion). */

@@ -60,6 +60,7 @@ body {
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
 }
+html, body { overscroll-behavior-y: none; }   /* pas de rebond de page, qui décale le bandeau du bas sur iPhone */
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--bleu); }
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 4px; }
@@ -83,6 +84,7 @@ body.focus .vers-reglages { display: none; }
 
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  transform: translateZ(0);   /* un calque à lui : sur iPhone, le bandeau ne dérive plus pendant le défilement */
   display: flex; justify-content: center;
   background: var(--papier); border-top: 1px solid var(--trait);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -150,6 +152,8 @@ body.focus .tabs { display: none; }
   color: var(--encre); text-decoration: none;
 }
 .strip:hover { border-color: var(--bleu); }
+.strip[disabled] { cursor: default; opacity: .6; }
+.strip[disabled]:hover { border-color: var(--trait); border-left-color: var(--bleu); }
 .strip b { font-size: 15px; }
 .strip .desc { grid-column: 1; font-size: 13px; color: var(--encre-2); }
 .strip .meta { grid-column: 2; grid-row: 1 / span 2; font-size: 13px; color: var(--encre-2); font-variant-numeric: tabular-nums; text-align: right; }
@@ -683,6 +687,7 @@ button.mr-nom:hover { text-decoration: underline; }
 .pyr-sous::before { content: ""; position: absolute; top: 0; left: 50%; height: 12px; border-left: 2px solid var(--trait); }
 .org-n { position: relative; flex: 1 1 138px; max-width: 214px; padding: 8px 8px 9px; border: 1.5px solid var(--trait); border-radius: 8px; background: var(--papier); color: var(--encre); text-align: center; cursor: pointer; }
 .org-n:hover { border-color: var(--bleu); }
+.org-n { scroll-margin: 12px 0 calc(96px + env(safe-area-inset-bottom, 0px)); }   /* une case amenée à l'écran ne passe pas sous le bandeau */
 .org-n.air { background: var(--bleu-fond); border-color: var(--g-2); }
 .org-n.hors { border-style: dashed; }
 .org-n.sur { border-color: var(--bleu); box-shadow: 0 0 0 1px var(--bleu); }

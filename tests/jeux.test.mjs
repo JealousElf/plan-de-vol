@@ -70,6 +70,25 @@ test('quiz carte du monde : chaque bonne réponse est celle des données, et ell
   }
 });
 
+test('quiz organigramme : seulement le chemin du président aux cases placées sous le CEMAAE, sans mauvaise réponse ambiguë', () => {
+  const chemin = JSON.parse(JSON.stringify(O.chemin('aae').concat(K.aae.e)));   // tableau du contexte vm : comparé après copie
+  assert.deepEqual(chemin, ['pr', 'pm', 'min', 'cema', 'aae', 'emaae', 'cdaoa', 'cfas', 'cde', 'ctaae', 'drhaae', 'ceam', 'eae']);
+  const avecPoste = chemin.filter((k) => K[k].p);
+  const noms = new Set(avecPoste.map((k) => K[k].n)), postes = new Set(avecPoste.map((k) => maj1(K[k].p)));
+  const surs = new Set([K.terre.c, K.marine.c, K.aae.c, K.dga.t, K.sga.t]);   // jamais le CEMA, le ministre ou le président comme mauvaise réponse
+  const vus = new Set();
+  for (const p of parties('orga', 300)) for (const q of p.qs) {
+    const k = q.ref.split(':')[1];
+    assert.ok(chemin.includes(k), q.q);
+    vus.add(k);
+    if (q.type === 'titulaire') for (const o of q.opts) assert.ok(noms.has(o), q.q + ' : ' + o);
+    if (q.type === 'poste') for (const o of q.opts) assert.ok(postes.has(o), q.q + ' : ' + o);
+    if (q.type === 'rattachement') q.opts.forEach((o, i) => { if (i !== q.bon) assert.ok(surs.has(o), q.q + ' : ' + o); });
+  }
+  assert.equal(vus.size, chemin.length, 'chaque case du chemin finit par être demandée');
+  assert.equal(K.aae.sous, 'Au sein de l\'armée de l\'Air et de l\'Espace');
+});
+
 test('quiz organigramme : titulaires, postes, sigles, rattachements et sièges conformes à l\'organigramme', () => {
   for (const p of parties('orga', 150)) for (const q of p.qs) {
     const bon = q.opts[q.bon], k = q.ref.split(':')[1], c = K[k];

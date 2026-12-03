@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.29.0, 3 décembre 2026
+
+- Nouvel entraînement sur l'accueil : « Réviser les fiches vues », 10 questions tirées parmi les fiches déjà vues les plus fragiles (étape la plus basse, puis le moins de bonnes réponses), sans rien changer au planning de révision ni au carnet. Les erreurs se revoient librement aussi.
+- Le quiz de la séance garde le nombre de questions annoncé : une erreur ne rajoute plus de question. La fiche ratée passe dans « À relire » et revient dès la prochaine séance, comme avant.
+- Quiz de l'organigramme recentré sur le chemin du président de la République à l'armée de l'Air et de l'Espace : président, Premier ministre, ministre des Armées, CEMA, CEMAAE et les huit cases placées sous lui. Les mauvaises réponses des questions de rattachement ne sont plus jamais une autorité de la même chaîne.
+- Libellé exact sous le CEMAAE : « Au sein de l'armée de l'Air et de l'Espace » (l'état-major, la DRH, le CEAM et l'École ne sont pas des grands commandements).
+- Correction : toucher un onglet de l'Atlas n'ouvre plus une bulle « carte », « orga » ou « jeux » (la bulle des graphiques du carnet réagissait à ces boutons). Les trois onglets tiennent sur une ligne de téléphone.
+- Correction du bandeau du bas qui pouvait remonter au milieu de l'écran sur iPhone en faisant défiler l'organigramme : plus de défilement animé, la case touchée reste sous le doigt, le bandeau a son propre calque et la page ne rebondit plus.
+
 ## 1.28.0, 2 décembre 2026
 
 - Nouveau pack « Espace, cyber, IA et drones », 16 fiches vérifiées : Spoutnik, Astérix et la France troisième puissance spatiale, la guerre des étoiles et le Dôme d'or, les tirs antisatellites, Galileo, Starlink en Ukraine, les cyberattaques contre l'Estonie, Stuxnet, TV5 Monde et NotPetya, les SALA et SALIA, le règlement européen sur l'IA, le sommet de Paris sur l'IA, le Bayraktar TB2, le Shahed et l'opération Toile d'araignée.

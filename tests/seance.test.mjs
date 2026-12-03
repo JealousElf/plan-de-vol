@@ -92,3 +92,28 @@ test('répétition espacée : seconde chance, test de positionnement et blitz', 
   assert.deepEqual(etape(S.noter(sue, 'ko', 'libre', JOUR, 0)), [1, JOUR]);
   assert.deepEqual(etape(S.noter(null, 'ko', 'libre', JOUR, 0)), [0, 0], 'une fiche neuve ratée en blitz reste neuve');
 });
+
+test('révision libre des fiches vues : n fiches parmi les 2n plus fragiles, jamais une fiche neuve', () => {
+  // a1 à a10, b1 à b10 ; vues : étapes 1 à 6, des taux de réussite et des dates différents
+  const cartes = {
+    a1: { b: 1, n: 4, ok: 1, t: 5 }, a2: { b: 1, n: 2, ok: 1, t: 9 }, a3: { b: 2, n: 3, ok: 2, t: 1 }, a4: { b: 2, n: 3, ok: 2, t: 2 },
+    a5: { b: 3, n: 3, ok: 3, t: 1 }, a6: { b: 4, n: 4, ok: 4, t: 1 }, a7: { b: 5, n: 5, ok: 5, t: 1 }, a8: { b: 6, n: 6, ok: 6, t: 1 },
+    b1: { b: 0, n: 1, ok: 0, t: 1 }, b2: { b: 1, n: 1, ok: 0, t: 3 }, b3: { b: 4, n: 5, ok: 3, t: 1 }
+  };
+  const P = packs(10);
+  // ordre de fragilité : b2 (étape 1, 0 %), a1 (étape 1, 25 %), a2 (étape 1, 50 %), a3 puis a4 (étape 2, même taux, la plus ancienne d'abord)…
+  const tous = S.revisionVues(P, cartes, 100, graine(1));
+  assert.equal(tous.length, 10, 'les dix fiches vues, pas b1 (étape 0) ni les fiches jamais vues');
+  assert.ok(!ids(tous).includes('b1'));
+  for (let g = 1; g <= 50; g++) {
+    const l = ids(S.revisionVues(P, cartes, 2, graine(g)));
+    assert.equal(l.length, 2);
+    assert.equal(new Set(l).size, 2);
+    for (const id of l) assert.ok(['b2', 'a1', 'a2', 'a3'].includes(id), 'parmi les quatre plus fragiles : ' + id);
+  }
+  const tirages = new Set();
+  for (let g = 1; g <= 50; g++) tirages.add(ids(S.revisionVues(P, cartes, 2, graine(g))).sort().join());
+  assert.ok(tirages.size > 1, 'le tirage change d\'une série à l\'autre');
+  assert.deepEqual(S.revisionVues(P, {}, 10, graine(1)), [], 'rien à réviser avant la première séance');
+  assert.equal(S.revisionVues(P, cartes, 10, graine(1)).length, 10);
+});

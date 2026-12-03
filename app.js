@@ -6,11 +6,11 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.28.0', DATE_APP = '2 décembre 2026';
+  var VERSION_APP = '1.29.0', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
-  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ;
+  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ, VUES = 10;   // VUES : questions de la révision libre des fiches vues
   var JOURS_SEM = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var THEME = 'pdv.theme';
@@ -234,6 +234,8 @@
     part: function () { var v = window.PDV_LIBRES; return typeof v === 'number' ? v : 0.5; }
   });
   function item(f) { return QS.item(f, P.cards[f.id]); }
+  /** Les fiches déjà vues en séance (ou reconnues au test de positionnement). */
+  function nbVues() { var n = 0, id; for (id in P.cards) if (FACTS[id] && P.cards[id].b > 0) n++; return n; }
   function composer(dus, neufs) { return SEA.composer(dus, neufs, function (f) { return item(f); }); }
   function indexPause(items) { return SEA.indexPause(items); }
 
@@ -307,6 +309,7 @@
   /** Enregistre une réponse : la fiche avance ou redescend (seance.js), la journée compte une question de plus. */
   function noter(it, res) {
     var s = S.ses, d = auj(), avant = P.cards[it.id];
+    if (s.kind === 'vues') return;   // révision libre : ni la fiche ni la journée ne changent
     var mode = s.kind === 'blitz' ? 'libre' : s.kind === 'diag' ? 'diag' : it.retry ? 'retry' : 'normal';
     var jour = P.days[d] ? clone(P.days[d]) : { n: 0, ok: 0, neu: 0 };
     jour.n++; if (res === 'ok') jour.ok++;
@@ -316,13 +319,10 @@
     P.cards[it.id] = SEA.noter(avant, res, mode, d, top);
     commit();
   }
+  /** Une erreur : la fiche passe dans « À relire » au débriefing. Le quiz garde le nombre de questions annoncé : rien n'est reposé. */
   function rater(it) {
     var s = S.ses;
     if (s.rates.indexOf(it.id) < 0) s.rates.push(it.id);
-    if (s.kind === 'jour' || s.kind === 'avance' || s.kind === 'revision' || s.kind === 'erreurs') {
-      var deja = it.essais || 0;
-      if (deja < (s.kind === 'erreurs' ? 2 : 1)) s.items.push({ id: it.id, fmt: it.fmt === 'ouverte' ? 'ouverte' : QS.choisirFormat(FACTS[it.id]), dur: false, retry: true, essais: deja + 1 });
-    }
   }
   function repondre(i) {
     var s = S.ses; if (!s || s.fini || s.rep !== null || !s.q || !s.q.opts) return;
@@ -395,7 +395,7 @@
     var it = s.items[s.i];
     if (a.c) P.cards[it.id] = a.c; else delete P.cards[it.id];
     if (a.j) P.days[a.d] = a.j; else delete P.days[a.d];
-    s.ok = a.ok; s.serie = a.serie; s.rates = a.rates; s.items.length = a.n;   // retire aussi la question reposée plus loin
+    s.ok = a.ok; s.serie = a.serie; s.rates = a.rates; s.items.length = a.n;
     noter(it, 'ok'); s.ok++; s.serie++;
     s.res = { r: 'ok', donne: s.res.donne, corrige: true }; s.avant = null;
     sauverSeance(); rendre();
@@ -613,6 +613,10 @@
 
     var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
     h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
+    var nv = nbVues();
+    h += '<button class="strip" data-a="vues"' + (nv ? '' : ' disabled') + '><b>Réviser les fiches vues</b><span class="desc">' +
+      (nv ? pluriel(Math.min(VUES, nv), 'question', 'questions') + ', les fiches les plus fragiles d\'abord, sans toucher à ton planning' : 'Disponible après ta première séance') +
+      '</span><span class="meta">' + (nv ? pluriel(nv, 'fiche vue', 'fiches vues') : '') + '</span></button>';
     h += '<button class="strip" data-a="choix" data-m="blitz"><b>Blitz chrono</b><span class="desc">20 questions, ' + (+P.set.blitz || 15) + ' secondes chacune</span><span class="meta">' + (rb ? 'Record ' + rb : '') + '</span></button>';
     h += '<button class="strip" data-a="choix" data-m="frise"><b>Frise</b><span class="desc">Remets cinq événements dans l\'ordre</span><span class="meta">' + (rf ? 'Record ' + rf + ' / 15' : '') + '</span></button>';
     h += '<a class="strip" href="#oral"><b>Grand oral</b><span class="desc">Deux sujets au choix, ' + P.set.prep + ' min de préparation, exposé, questions</span><span class="meta">' + (dernier ? 'Dernier ' + dernier.total + ' / 20' : '') + '</span></a>';
@@ -636,8 +640,8 @@
   /* ---------- atlas : carte du monde et organigramme ---------- */
   function atlas() {
     var vue = S.atlas === 'orga' || S.atlas === 'jeux' ? S.atlas : 'carte', h = '<section class="pile vaste atlas"><h1 class="page-t">Atlas</h1>';
-    h += '<div class="onglets themes">' + [['carte', 'Carte du monde'], ['orga', 'Organigramme des armées'], ['jeux', 'Quiz']].map(function (o) {
-      return '<button data-a="atlas" data-v="' + o[0] + '" aria-pressed="' + (vue === o[0]) + '">' + o[1] + '</button>';
+    h += '<div class="onglets themes">' + [['carte', 'Carte du monde'], ['orga', 'Organigramme'], ['jeux', 'Quiz']].map(function (o) {
+      return '<button data-a="atlas" data-vue="' + o[0] + '" aria-pressed="' + (vue === o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div>';
     if (vue === 'carte') h += DATA.cartes ? DATA.cartes.bloc() : '';
     else if (vue === 'orga') h += DATA.organigramme ? DATA.organigramme.bloc() : '';
@@ -748,7 +752,7 @@
     var q = s.q, f = FACTS[q.id], p = pack(f.pack), e = etape(s);
     var h = '<section class="ecran-seance' + (s.frais ? ' entre' : '') + '">' + barre();
     s.frais = false;
-    h += '<p class="contexte">' + (e.nom ? e.nom + ' du jour, ' : '') + esc(p.titre) + (s.kind === 'blitz' ? ', ' + s.score + ' points' : '') + '</p>';
+    h += '<p class="contexte">' + (s.kind === 'vues' ? 'Révision libre, ' : e.nom ? e.nom + ' du jour, ' : '') + esc(p.titre) + (s.kind === 'blitz' ? ', ' + s.score + ' points' : '') + '</p>';
     if (q.fmt === 'decouverte') {
       return h + '<p class="petit">Nouveau repère</p><h1 class="enonce">' + esc(f.t) + '</h1>' + ficheHtml(f, p, { sansTitre: true }) +
         '<div class="bas"><div class="pas">' + boutonRecul() + '<button class="btn primaire large" data-a="suite">' + (s.items[s.i + 1] && s.items[s.i + 1].fmt === 'pause' ? 'Terminer la lecture' : e.nom ? 'Suivant' : 'Compris') + '</button></div></div></section>';
@@ -783,6 +787,7 @@
     } else {
       h += '<p class="score">' + s.ok + ' <small>/ ' + s.n + '</small></p>';
       if (s.kind === 'diag') h += '<p class="espace">Les repères réussis reviendront dans quatre jours ; les autres passent en tête de tes prochaines séances.</p>';
+      else if (s.kind === 'vues') h += '<p class="espace">Révision libre : ton planning de révision ne change pas.' + (s.rates.length ? ' Relis les fiches ratées ci-dessous.' : ' Sans faute.') + '</p>';
       else h += '<p class="espace">' + (s.rates.length ? pluriel(s.rates.length, 'repère à retravailler : il revient', 'repères à retravailler : ils reviennent') + ' dès la prochaine séance.' : 'Sans faute. Les intervalles de révision s\'allongent.') + '</p>';
     }
     h += '</div>';
@@ -793,6 +798,7 @@
     }
     h += '<div class="rangee"><button class="btn primaire" data-a="accueil">Revenir à l\'accueil</button>';
     if (s.kind === 'blitz') h += '<button class="btn" data-a="rejouer">Rejouer</button>';
+    else if (s.kind === 'vues') h += '<button class="btn" data-a="vues">Une autre série</button>' + (s.rates.length ? '<button class="btn" data-a="erreurs">Revoir les erreurs</button>' : '');
     else if (s.rates.length) h += '<button class="btn" data-a="erreurs">Revoir les erreurs</button>';
     return h + '</div></section>';
   }
@@ -1324,7 +1330,21 @@
     lien: function () { /* le lien s'ouvre tout seul */ },
     accueil: function () { fermer(); S.haut = true; if (page() !== 'accueil') window.location.hash = '#accueil'; else rendre(); },
     rejouer: function () { var pid = S.ses ? S.ses.opt.pack : ''; fermer(); lancerBlitz(pid); },
-    erreurs: function () { var ids = S.ses ? S.ses.rates.slice() : []; fermer(); lancer('erreurs', ids.filter(function (id) { return FACTS[id]; }).map(function (id) { return { id: id, fmt: QS.choisirFormat(FACTS[id]), dur: false, retry: true }; })); },
+    erreurs: function () {   // après une révision libre, les erreurs se revoient librement aussi
+      var libre = !!S.ses && S.ses.kind === 'vues', ids = S.ses ? S.ses.rates.slice() : [];
+      fermer();
+      lancer(libre ? 'vues' : 'erreurs', ids.filter(function (id) { return FACTS[id]; }).map(function (id) {
+        var it = { id: id, fmt: QS.choisirFormat(FACTS[id]), dur: false };
+        if (!libre) it.retry = true;
+        return it;
+      }));
+    },
+    vues: function () {
+      var l = SEA.revisionVues(DATA.packs, P.cards, VUES);
+      fermer();
+      if (!l.length) { S.haut = true; return rendre(); }
+      lancer('vues', l.map(function (f) { return item(f); }));
+    },
     precedent: function () {
       var s = S.ses; if (!peutReculer(s)) return;
       s.auto = false; if (chrono.auto) { clearTimeout(chrono.auto); chrono.auto = 0; }
@@ -1358,7 +1378,7 @@
       if (page() !== 'fiches') window.location.hash = '#fiches'; else rendre();
     },
     fst: function (b) { S.fiches.st = b.getAttribute('data-s') || ''; rendre(); },
-    atlas: function (b) { S.atlas = b.getAttribute('data-v'); rendre(); },
+    atlas: function (b) { S.atlas = b.getAttribute('data-vue'); rendre(); },
     'frise-tap': function (b) {
       var c = S.frise && S.frise.cur; if (!c || c.valide) return;
       var id = b.getAttribute('data-id'), i = c.ordre.indexOf(id);

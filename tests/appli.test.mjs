@@ -465,6 +465,69 @@ test('carnet : en retard sur le plan, le rythme conseillé s\'applique en un ges
   await contexte.close();
 });
 
+test('quiz de séance : une erreur ne rajoute pas de question, le nombre annoncé reste fixe', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await semer(page);
+  await page.evaluate(() => {
+    const F = window.PDV.test.faits(), P = JSON.parse(localStorage.getItem('pdv.progression.v1'));
+    const ids = Object.keys(P.cards).filter((id) => F[id] && P.cards[id].b > 0).slice(0, 3);
+    window.PDV.test.lancer('revision', ids.map((id) => ({ id, fmt: window.PDV.test.questions.qcm(F[id]), dur: false })));
+  });
+  for (let k = 0; k < 3; k++) {
+    await page.waitForSelector('.opt:not([disabled])');
+    await repondre(page, false);
+    await page.waitForSelector('.feuille.ko');
+    assert.equal(await page.evaluate(() => window.PDV.test.seance().items.length), 3);
+    await page.click('.feuille [data-a="suite"]');
+  }
+  await page.waitForSelector('.score');
+  assert.equal(await texte(page, '.score'), '0 / 3');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
+test('révision libre des fiches vues : dix fiches parmi les plus fragiles, sans toucher au planning', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  assert.equal(await page.locator('.strip[data-a="vues"][disabled]').count(), 1, 'rien à réviser avant la première séance');
+  assert.match(await texte(page, '.strip[data-a="vues"]'), /Disponible après ta première séance/);
+  await semer(page);
+  assert.equal(await texte(page, '.strip[data-a="vues"] .desc'), '10 questions, les fiches les plus fragiles d\'abord, sans toucher à ton planning');
+  assert.equal(await texte(page, '.strip[data-a="vues"] .meta'), '170 fiches vues');
+  const avant = await page.evaluate(() => { const P = JSON.parse(localStorage.getItem('pdv.progression.v1')); return JSON.stringify([P.cards, P.days]); });
+  await page.click('.strip[data-a="vues"]');
+  await page.waitForSelector('.ecran-seance');
+  const s = await page.evaluate(() => {
+    const s = window.PDV.test.seance(), P = JSON.parse(localStorage.getItem('pdv.progression.v1'));
+    const etapes = Object.values(P.cards).filter((c) => c.b > 0).map((c) => c.b).sort((a, b) => a - b);
+    return { kind: s.kind, ids: s.items.map((i) => i.id), b: s.items.map((i) => P.cards[i.id].b), seuil: etapes[19] };
+  });
+  assert.equal(s.kind, 'vues');
+  assert.equal(new Set(s.ids).size, 10);
+  assert.ok(s.b.every((b) => b > 0 && b <= s.seuil), 'parmi les vingt fiches vues les plus fragiles : ' + s.b.join(','));
+  assert.match(await texte(page, '.contexte'), /^Révision libre, /);
+  await page.evaluate((ids) => {   // la même série, en questions à choix, pour y répondre faux partout
+    const F = window.PDV.test.faits();
+    window.PDV.test.lancer('vues', ids.map((id) => ({ id, fmt: window.PDV.test.questions.qcm(F[id]), dur: false })));
+  }, s.ids);
+  for (let k = 0; k < 10; k++) {
+    await page.waitForSelector('.opt:not([disabled])');
+    await repondre(page, false);
+    await page.waitForSelector('.feuille.ko');
+    await page.click('.feuille [data-a="suite"]');
+  }
+  await page.waitForSelector('.score');
+  assert.equal(await texte(page, '.score'), '0 / 10');
+  assert.match(await texte(page, '.bloc .espace'), /^Révision libre : ton planning de révision ne change pas\. Relis les fiches ratées ci-dessous\.$/);
+  assert.equal(await page.locator('.rates li').count(), 10);
+  const apres = await page.evaluate(() => { const P = JSON.parse(localStorage.getItem('pdv.progression.v1')); return JSON.stringify([P.cards, P.days]); });
+  assert.equal(apres, avant, 'ni les fiches ni la journée n\'ont changé');
+  await page.click('[data-a="erreurs"]');   // les erreurs se revoient librement aussi
+  await page.waitForSelector('.ecran-seance');
+  assert.equal(await page.evaluate(() => window.PDV.test.seance().kind), 'vues');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('carnet : les repères qui résistent se retravaillent en une séance', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   await semer(page);

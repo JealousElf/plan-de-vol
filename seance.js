@@ -82,6 +82,18 @@
     return c;
   }
 
+  /** Révision libre des fiches vues : n fiches tirées au hasard parmi les 2n plus fragiles (étape la plus basse,
+      puis le moins de bonnes réponses, puis la révision la plus ancienne), dans le désordre. Rien n'y est noté. */
+  function revisionVues(packs, cartes, n, hasard) {
+    var vues = tous(packs).filter(function (f) { var c = cartes[f.id]; return c && c.b > 0; });
+    function taux(c) { return c.n ? (c.ok || 0) / c.n : 1; }
+    vues.sort(function (x, y) {
+      var a = cartes[x.id], b = cartes[y.id];
+      return a.b - b.b || taux(a) - taux(b) || (a.t || 0) - (b.t || 0) || (x.id < y.id ? -1 : 1);
+    });
+    return melange(vues.slice(0, 2 * n), hasard).slice(0, n);
+  }
+
   DATA.seance = { IV: IV, QUIZ: QUIZ, melange: melange, nouveaux: nouveaux, dusDuJour: dusDuJour, neufsMini: neufsMini,
-    planJour: planJour, composer: composer, indexPause: indexPause, noter: noter };
+    planJour: planJour, composer: composer, indexPause: indexPause, noter: noter, revisionVues: revisionVues };
 })(typeof window !== 'undefined' ? window : globalThis);

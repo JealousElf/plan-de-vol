@@ -109,7 +109,7 @@
     aae: { t: 'Armée de l\'Air et de l\'Espace', c: 'Armée de l\'Air et de l\'Espace', s: 'CEMAAE', air: true, g: 'Général d\'armée aérienne', n: 'Jérôme Bellanger',
       p: 'chef d\'état-major de l\'armée de l\'Air et de l\'Espace', q: 'Général d\'armée aérienne Jérôme Bellanger, chef d\'état-major depuis le 16 septembre 2024', ou: 'État-major à Balard, Paris',
       r: ['Un peu plus de 40 000 aviateurs et quelque 5 600 civils en 2025. Elle a pris son nom le 11 septembre 2020, l\'espace devenant un milieu d\'opérations.', 'Son chef prépare les forces ; il ne commande pas les opérations. Sa vision stratégique de 2025 : « Le ciel pour champ de bataille ».'],
-      f: ['ae-cemaae', 'ae-effectifs', 'ae-2020', 'ar-meteor'], e: ['emaae', 'cdaoa', 'cfas', 'cde', 'ctaae', 'drhaae', 'ceam', 'eae'], sous: 'Grands commandements de l\'armée de l\'Air et de l\'Espace' },
+      f: ['ae-cemaae', 'ae-effectifs', 'ae-2020', 'ar-meteor'], e: ['emaae', 'cdaoa', 'cfas', 'cde', 'ctaae', 'drhaae', 'ceam', 'eae'], sous: 'Au sein de l\'armée de l\'Air et de l\'Espace' },
     emaae: { t: 'État-major de l\'armée de l\'Air et de l\'Espace', c: 'État-major', s: 'EMAAE', air: true, g: 'Général de corps aérien', n: 'Dominique Tardif',
       p: 'major général de l\'armée de l\'Air et de l\'Espace', q: 'Général de corps aérien Dominique Tardif, nommé major général en mars 2025', ou: 'Balard, Paris',
       r: ['Dirigé par le major général, numéro deux de l\'armée de l\'Air et de l\'Espace.', 'Depuis la réforme de 2023, les brigades aériennes lui sont rattachées : aviation de chasse, assaut et projection, forces spéciales air.'], f: ['cm-brigades'] },
@@ -199,12 +199,18 @@
   function aller(id, ouvrir) { E.chemin = chemin(id); E.detail = !!ouvrir; }
   function brancher() {
     var doc = racine.document;
-    function redessiner(id) {
+    /* Sans défilement animé, qui fait dériver le bandeau du bas sur iPhone : la case touchée reste sous le doigt,
+       une case atteinte par un raccourci vient à l'écran d'un coup. */
+    function redessiner(id, touchee) {
       var p = doc.getElementById('org-pyr');
       if (!p) return;
+      var avant = touchee && touchee.getBoundingClientRect ? touchee.getBoundingClientRect().top : null;
       p.outerHTML = pyramide(E);
       var b = id && doc.querySelector('#org-pyr [data-orga="' + id + '"]');
-      if (b) { b.focus({ preventScroll: true }); if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      if (!b) return;
+      b.focus({ preventScroll: true });
+      if (avant !== null) { var d = b.getBoundingClientRect().top - avant; if (Math.abs(d) > 1 && racine.scrollBy) racine.scrollBy(0, d); }
+      else if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
     }
     doc.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target : null, b = t && t.closest('[data-orga]'), v = t && t.closest('[data-orga-va]'), id;
@@ -213,7 +219,7 @@
       id = b.getAttribute('data-orga');
       if (E.chemin[E.chemin.length - 1] === id) E.detail = !E.detail;
       else aller(id, true);
-      redessiner(id);
+      redessiner(id, b);
     });
   }
 
