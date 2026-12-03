@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.33.0, 3 décembre 2026
+
+- 42 nouveaux schémas pour 113 fiches qui n'avaient aucun repère visuel : ONU et emploi de la force, deux cours de La Haye, institutions et outils de défense de l'Union, clauses de solidarité, flanc est de l'OTAN, résolutions sur Israël et la Palestine, pouvoirs palestiniens, pouvoir iranien, Chine, Russie, Afrique, renouvellement de la dissuasion, flottes et missions de l'armée de l'Air et de l'Espace, espace militaire, Rafale, Marine, armée de Terre, Europe spatiale, DGA et industrie, fonctions stratégiques, outre-mer, statut des militaires, cyberdéfense et forces spéciales, principes de la dissuasion, traités nucléaires, dissuasions britannique et de l'OTAN, penseurs, sécurité nationale, droit des conflits armés, stratégie, munitions, soutien interarmées, guerre dans l'espace, Galileo et Starlink, cyberattaques russes, IA militaire, Naval Group, MBDA et KNDS. Chaque schéma ne reprend que des faits de ses fiches. Restent sans repère visuel les citations, les portraits et les chiffres clés.
+- La fiche sur l'économie de guerre russe passe aux chiffres 2025 du SIPRI (environ 190 milliards de dollars, 7,5 % du PIB).
+
 ## 1.32.0, 3 décembre 2026
 
 - Mini-frise sur les fiches datées qui n'avaient ni carte ni schéma (113 fiches : histoire de France, ordre mondial, armée de l'Air et de l'Espace, opérations, programmes, organisation) : l'événement au milieu des deux qui le précèdent et des deux qui le suivent dans son pack. Pas de frise pour les citations ni pour l'actualité de la semaine.

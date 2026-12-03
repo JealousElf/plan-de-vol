@@ -259,6 +259,7 @@ test('cartes de situation : cadre aux proportions fixes, lieux dans le cadre, pa
 
 test('schémas : chaque schéma va à des fiches existantes, une seule fois chacune, dans la typographie de l\'application', () => {
   const sch = ctx.PDV.schemas, vues = new Set();
+  assert.ok(Object.keys(sch.SCHEMAS).length >= 50, 'une cinquantaine de schémas');
   for (const [k, sc] of Object.entries(sch.SCHEMAS)) {
     assert.ok(sc.titre && sc.colonnes.length >= 2 && sc.fiches.length, k);
     for (const id of sc.fiches) { assert.ok(FICHES[id], k + ' : ' + id); assert.ok(!vues.has(id), id + ' a deux schémas'); vues.add(id); assert.equal(sch.de(id), k); }

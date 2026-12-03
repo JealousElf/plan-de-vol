@@ -97,11 +97,11 @@ window.PDV.packs.push({
       c: "Le 19 juin 2024, Vladimir Poutine et Kim Jong-un signent à Pyongyang un traité de partenariat stratégique global, avec une clause d'assistance militaire mutuelle. La Corée du Nord fournit déjà à la Russie des millions d'obus et des missiles balistiques. À l'automne 2024, elle envoie environ 11 000 soldats dans la région russe de Koursk, où l'armée ukrainienne a lancé une offensive en août. C'est la première intervention d'un pays tiers aux côtés de Moscou. Les pertes nord-coréennes sont lourdes, mais Pyongyang y gagne une expérience du combat moderne et, selon les services occidentaux, des transferts de technologie militaire.",
       w: "https://fr.wikipedia.org/wiki/Relations_entre_la_Corée_du_Nord_et_la_Russie" },
     { id: "gp-russie-pib", g: "Russie", t: "L'économie de guerre russe",
-      q: "Quelle part de son PIB la Russie consacre-t-elle à ses dépenses militaires en 2024, selon le SIPRI ?",
-      a: "Environ 7 %", x: ["Environ 2 %", "Environ 15 %", "Environ 30 %"],
-      r: "Environ 150 milliards de dollars, soit près d'un cinquième des dépenses de l'État. La production d'armements tourne à plein, au prix de l'inflation, de taux d'intérêt élevés et d'un manque de main-d'œuvre.",
+      q: "Quelle part de son PIB la Russie consacre-t-elle à ses dépenses militaires en 2025, selon le SIPRI ?",
+      a: "Environ 7,5 %", x: ["Environ 2 %", "Environ 15 %", "Environ 30 %"],
+      r: "Environ 190 milliards de dollars, en hausse de 5,9 % sur un an. La production d'armements tourne à plein, au prix de l'inflation, de taux d'intérêt élevés et d'un manque de main-d'œuvre.",
       o: "La Russie a basculé dans une économie de guerre ; l'Europe s'en approche à peine.",
-      c: "Depuis 2022, la Russie a réorienté son économie vers la guerre : le SIPRI estime ses dépenses militaires à environ 149 milliards de dollars en 2024, soit 7,1 % du PIB, en hausse de 38 % sur un an. Les usines d'armement tournent en continu pour produire obus, missiles, drones et chars, souvent remis en état à partir des stocks soviétiques. Les sanctions occidentales sont en partie contournées par la Chine, l'Inde et d'autres pays qui achètent le pétrole russe et fournissent des composants. Le coût apparaît dans l'inflation, des taux d'intérêt très élevés et une pénurie de travailleurs, aggravée par les pertes et l'émigration.",
+      c: "Depuis 2022, la Russie a réorienté son économie vers la guerre : le SIPRI estime ses dépenses militaires à environ 190 milliards de dollars en 2025, soit 7,5 % du PIB, en hausse de 5,9 % sur un an. Les usines d'armement tournent en continu pour produire obus, missiles, drones et chars, souvent remis en état à partir des stocks soviétiques. Les sanctions occidentales sont en partie contournées par la Chine, l'Inde et d'autres pays qui achètent le pétrole russe et fournissent des composants. Le coût apparaît dans l'inflation, des taux d'intérêt très élevés et une pénurie de travailleurs, aggravée par les pertes et l'émigration.",
       w: "https://fr.wikipedia.org/wiki/Économie_de_la_Russie" },
 
     /* ---------- Puissances émergentes ---------- */
