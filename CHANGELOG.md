@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.34.0, 3 décembre 2026
+
+Rangement du code, sans changement visible.
+
+- Trois blocs sortent de `app.js` (1 559 lignes avant la mise à jour, 1 475 après) : l'affichage d'une fiche (`fiche.js` : contenu, repère visuel, liens), les règles du grand oral (`oral.js` : tirage des sujets, questions du jury, consignes du minuteur, corrigé type, note) et celles du blitz et de la frise (`entrainements.js` : points, choix des événements, correction).
+- La liste des fichiers gardés hors connexion (`sw.js`) reprend désormais d'elle-même les modules chargés par `index.html` : un nouveau module ne peut plus être oublié.
+- Tests sans navigateur pour ces trois modules : ordre des blocs d'une fiche, un seul type de repère visuel, liens Wikipédia et de signalement, tirage des sujets sans répétition et sur deux domaines, questions du jury à tour de rôle, barème du blitz, années toutes différentes dans une frise.
+
 ## 1.33.0, 3 décembre 2026
 
 - 42 nouveaux schémas pour 113 fiches qui n'avaient aucun repère visuel : ONU et emploi de la force, deux cours de La Haye, institutions et outils de défense de l'Union, clauses de solidarité, flanc est de l'OTAN, résolutions sur Israël et la Palestine, pouvoirs palestiniens, pouvoir iranien, Chine, Russie, Afrique, renouvellement de la dissuasion, flottes et missions de l'armée de l'Air et de l'Espace, espace militaire, Rafale, Marine, armée de Terre, Europe spatiale, DGA et industrie, fonctions stratégiques, outre-mer, statut des militaires, cyberdéfense et forces spéciales, principes de la dissuasion, traités nucléaires, dissuasions britannique et de l'OTAN, penseurs, sécurité nationale, droit des conflits armés, stratégie, munitions, soutien interarmées, guerre dans l'espace, Galileo et Starlink, cyberattaques russes, IA militaire, Naval Group, MBDA et KNDS. Chaque schéma ne reprend que des faits de ses fiches. Restent sans repère visuel les citations, les portraits et les chiffres clés.

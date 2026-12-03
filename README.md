@@ -84,6 +84,9 @@ Pour ne vérifier que les fiches, sans navigateur : `node --test tests/donnees.t
 | `index.html`, `styles.css`, `app.js` | L'application : écrans, navigation, déroulé des séances. Sans framework ni étape de compilation |
 | `seance.js` | Le calcul des séances : fiches du jour, révisions, quiz, étapes de la répétition espacée, tirage de la révision libre (testé sans navigateur) |
 | `questions.js` | La fabrication des questions : formes possibles pour une fiche, choix du format, propositions des choix multiples (testé sans navigateur) |
+| `fiche.js` | Une fiche telle qu'elle s'affiche : contenu, repère visuel (carte, schéma ou mini-frise), liens Wikipédia et de signalement (testé sans navigateur) |
+| `oral.js` | Les règles du grand oral : tirage des sujets, questions du jury, consignes du minuteur, corrigé type, note sur 20 (testé sans navigateur) |
+| `entrainements.js` | Les règles du blitz et de la frise : points, choix des événements, correction (testé sans navigateur) |
 | `formats.js` | Les questions à écrire (citation à trous, nom, année) et la remise en ordre, avec leur correction (testé sans navigateur) |
 | `suivi.js`, `graph.js` | Les calculs du carnet de vol et ses graphiques (testés sans navigateur) |
 | `synchro.js` | La synchronisation par code, côté technique : code, clés, chiffrement, échanges avec le service (testé sans navigateur) |

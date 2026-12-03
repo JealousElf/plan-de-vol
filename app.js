@@ -6,11 +6,11 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.33.0', DATE_APP = '3 décembre 2026';
+  var VERSION_APP = '1.34.0', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
-  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ;
+  var SUIVI = DATA.suivi, G = DATA.graph, FMT = DATA.formats, SEA = DATA.seance, QUIZ = SEA.QUIZ, ORAL = DATA.oral, ENT = DATA.entrainements, FICHE = DATA.fiche;
   var JOURS_SEM = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
   var MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var THEME = 'pdv.theme';
@@ -24,11 +24,7 @@
   function auj() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / JOUR); }
   function melange(a) { return SEA.melange(a); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function dateFr(iso) {
-    var p = String(iso || '').split('-'); if (p.length < 3) return '';
-    var j = parseInt(p[2], 10);
-    return (j === 1 ? '1er' : j) + ' ' + MOIS[parseInt(p[1], 10) - 1] + ' ' + p[0];
-  }
+  function dateFr(iso) { return FICHE.dateFr(iso); }
   function jourIso(iso) {
     var p = String(iso).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
     return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / JOUR);
@@ -334,10 +330,10 @@
     noter(it, bon ? 'ok' : 'ko');
     if (bon) {
       s.ok++; s.serie++;
-      if (s.kind === 'blitz') s.score += 100 + Math.round(50 * s.reste) + Math.min(50, 10 * (s.serie - 1));
+      if (s.kind === 'blitz') s.score += ENT.pointsBlitz(s.reste, s.serie);
     } else {
       s.serie = 0;
-      if (s.kind === 'blitz' && i >= 0) s.score = Math.max(0, s.score - 30);
+      if (s.kind === 'blitz' && i >= 0) s.score = ENT.apresErreur(s.score);
       rater(it);
     }
     var delai = s.kind === 'blitz' ? 0.7 : (+P.set.enchaine || 0);
@@ -444,47 +440,13 @@
   function fermer() { arreterChrono(); S.ses = null; S.frise = null; S.choix = null; }
 
   /* ---------- fragments ---------- */
-  function libStatut(f) { return f.sl || (f.st === 'cours' ? 'En cours' : f.st === 'fragile' ? 'Trêve fragile' : 'Terminé'); }
-  function pilule(f) {
-    if (!f.st || (f.st === 'fin' && !(pack(f.pack) || {}).statuts)) return '';
-    return ' <span class="pill ' + esc(f.st) + '">' + esc(libStatut(f)) + '</span>';
-  }
+  function pilule(f) { return FICHE.pilule(f, pack(f.pack)); }   // la fiche affichée : fiche.js
   function signale(id) { return !!(P.flags[id] && P.flags[id].on); }
-  function lienSignalement(f) {
-    var p = pack(f.pack);
-    return 'https://github.com/' + DEPOT + '/issues/new?template=erreur-fiche.yml&title=' + encodeURIComponent('Erreur : ' + f.t) +
-      '&fiche=' + encodeURIComponent(f.id + ' : ' + f.t + (p ? ' (' + p.titre + ')' : ''));
-  }
+  function lienSignalement(f) { return FICHE.signalement(f, pack(f.pack), DEPOT); }
   function boutonFlag(f) {
     return '<a class="lien" data-a="flag" data-lien data-id="' + esc(f.id) + '" href="' + esc(lienSignalement(f)) + '" target="_blank" rel="noopener">Signaler une erreur</a>';
   }
-  /** Le lien Wikipédia : l'article vérifié quand la fiche donne son adresse, sinon une recherche sur le nom donné ou le titre. */
-  function wikipedia(f) {
-    if (/^https:\/\/fr\.wikipedia\.org\/wiki\/[^\s"<>]+$/.test(f.w || '')) return f.w;
-    return 'https://fr.wikipedia.org/w/index.php?search=' + encodeURIComponent(f.w || f.t);
-  }
-  function plusHtml(f) {
-    return '<details class="plus"><summary data-a="plus" data-lien><span class="plus-signe" aria-hidden="true"></span>En savoir plus</summary><div class="plus-corps">' +
-      (f.c ? '<p>' + esc(f.c) + '</p>' : '') + '<p class="plus-wiki"><a data-a="lien" data-lien href="' + esc(wikipedia(f)) + '" target="_blank" rel="noopener">' +
-      (f.c ? 'Pour aller plus loin : Wikipédia' : 'Lire l\'article Wikipédia') + '</a></p></div></details>';
-  }
-  function ficheHtml(f, p, o) {
-    o = o || {};
-    var h = o.sansTitre ? '' : '<p class="fait-t">' + esc(f.t) + '</p>';
-    if (f.d && !o.sansDate) h += '<p class="fait-d">' + esc(f.d.charAt(0).toUpperCase() + f.d.slice(1)) + pilule(f) + '</p>';
-    if (aQcm(f)) {
-      if (!o.sansQ) h += '<p class="fait-q">' + esc(f.q) + '</p>';
-      if (!o.sansA) h += '<p class="fait-a">' + esc(f.a) + '</p>';
-    }
-    h += '<p class="fait-r">' + esc(f.r) + '</p>';
-    var aCarte = !!(DATA.cartes && DATA.cartes.a(f.id)), schema = DATA.schemas ? DATA.schemas.html(f.id) : '';
-    if (aCarte) h += '<figure class="situation" data-situation="' + esc(f.id) + '"></figure>';   // remplie par cartes.js une fois visible
-    h += schema || (!aCarte && DATA.schemas ? DATA.schemas.frise(f.id) : '');   // sans carte ni schéma, une fiche datée a sa mini-frise
-    if (f.o) h += '<div class="oral-bloc"><small>À placer à l\'oral</small>' + esc(f.o) + '</div>';
-    h += plusHtml(f);
-    if (f.maj && p && p.maj) h += '<p class="note espace">Situation vérifiée le ' + dateFr(p.maj) + '.</p>';
-    return h;
-  }
+  function ficheHtml(f, p, o) { return FICHE.html(f, p, o); }
   function record(prefixe, pid) { return P.best[prefixe + ':' + (pid || 'tout')] || 0; }
   function meilleur(prefixe) { var m = 0, k; for (k in P.best) if (k.indexOf(prefixe + ':') === 0 && P.best[k] > m) m = P.best[k]; return m; }
 
@@ -829,7 +791,7 @@
     return faits.filter(function (f) { return blitz ? QS.formats(f).length > 0 : aDate(f) && pack(f.pack).ny >= 5; });
   }
   function lancerBlitz(pid) {
-    var items = melange(jouables(faitsDe(pid), true)).slice(0, 20).map(function (f) {
+    var items = melange(jouables(faitsDe(pid), true)).slice(0, ENT.BLITZ.questions).map(function (f) {
       var c = P.cards[f.id];
       return { id: f.id, fmt: (QS.peutEnCours(f) && Math.random() < 0.2) ? 'encours' : QS.qcm(f), dur: !!(c && c.b >= 2) };
     });
@@ -837,9 +799,8 @@
   }
   function friseNouvelle(pid) { S.choix = null; S.frise = { pack: pid || '', manche: 0, bons: 0, total: 0, cur: null, fini: false, record: false }; friseManche(); }
   function friseManche() {
-    var g = S.frise, src = melange(jouables(faitsDe(g.pack), false)), vus = {}, sel = [];
-    for (var i = 0; i < src.length && sel.length < 5; i++) { var y = Math.floor(src[i].y); if (!vus[y]) { vus[y] = 1; sel.push(src[i]); } }
-    g.cur = { items: sel, ordre: [], valide: false, score: 0 };
+    var g = S.frise;
+    g.cur = { items: ENT.choisirFrise(melange(jouables(faitsDe(g.pack), false))), ordre: [], valide: false, score: 0 };
     S.haut = true; rendre();
   }
   function vueFrise() {
@@ -857,12 +818,12 @@
       });
       h += '</div><button class="btn primaire large espace" data-a="frise-ok"' + (c.ordre.length < c.items.length ? ' disabled' : '') + '>Valider l\'ordre</button>';
     } else {
-      var bon = c.items.slice().sort(function (a, b) { return a.y - b.y; });
+      var bon = ENT.ordreExact(c.items);
       h += '<p class="petit">' + c.score + ' sur ' + bon.length + ' au bon rang. L\'ordre exact :</p><div class="frise espace">';
       bon.forEach(function (f, i) {
         h += '<div class="frise-item ' + (c.ordre[i] === f.id ? 'juste' : 'faux') + '"><span class="rang">' + (i + 1) + '</span><span>' + esc(f.t) + '</span><span class="quand">' + esc(f.d) + '</span></div>';
       });
-      h += '</div><button class="btn primaire large espace" data-a="frise-suite">' + (g.manche >= 2 ? 'Voir le résultat' : 'Frise suivante') + '</button>';
+      h += '</div><button class="btn primaire large espace" data-a="frise-suite">' + (g.manche >= ENT.FRISE.manches - 1 ? 'Voir le résultat' : 'Frise suivante') + '</button>';
     }
     return h + '</section>';
   }
@@ -916,34 +877,13 @@
 
   /* ---------- grand oral ---------- */
   var oralT = 0, audio = null;
-  var ETAPES = ['prep', 'expo', 'quest'];
-  var NOMS = { prep: 'Préparation', expo: 'Exposé', quest: 'Questions du jury' };
+  var ETAPES = ORAL.ETAPES, NOMS = ORAL.NOMS;   // règles du grand oral : oral.js
   var EXPOSE = DATA.expose && DATA.expose.length ? DATA.expose : [{ part: 100, nom: 'Exposé', aide: '' }];
-  function tirer() {
-    var l = melange((DATA.sujets || []).slice()), faits = {}, avant = {}, i;
-    if (!l.length) return [];
-    P.oraux.forEach(function (o) { if (o.s) faits[o.s] = 1; });
-    (S.tirage || []).forEach(function (s) { avant[s.id] = 1; });
-    function rang(s) { return (avant[s.id] ? 2 : 0) + (faits[s.id] ? 1 : 0); }
-    l.sort(function (a, b) { return rang(a) - rang(b); });
-    var un = l[0], deux = null;
-    for (i = 1; i < l.length; i++) if (l[i].dom !== un.dom && rang(l[i]) <= rang(un) + 1) { deux = l[i]; break; }
-    if (!deux && l.length > 1) deux = l[1];
-    return deux ? [un, deux] : [un];
-  }
-  function questionsJury(sujet) {
-    var jury = DATA.jury || [], out = [], i, files = jury.map(function (j) { return melange(j.q.slice()); });
-    if (sujet && sujet.relances) sujet.relances.forEach(function (q, k) { out.push({ role: jury.length ? jury[k % jury.length].role : 'Jury', q: q }); });
-    for (i = 0; i < 12 && jury.length; i++) {
-      var k2 = i % jury.length;
-      if (files[k2].length) out.push({ role: jury[k2].role, q: files[k2].shift() });
-    }
-    return out;
-  }
+  function tirer() { return ORAL.tirer(DATA.sujets, P.oraux, S.tirage); }
   function dureeEtape(e) { return (+P.set[e] || 10) * 60000; }
   function oralDemarrer(sujet, titre) {
     S.oral = { sujet: sujet, titre: titre, etape: 'prep', total: dureeEtape('prep'), fin: Date.now() + dureeEtape('prep'), pause: null, sonne: false,
-      notes: [-1, -1, -1, -1], qi: 0, questions: questionsJury(sujet) };
+      notes: [-1, -1, -1, -1], qi: 0, questions: ORAL.questionsJury(DATA.jury, sujet) };
     try { var AC = window.AudioContext || window.webkitAudioContext; if (AC && !audio) audio = new AC(); if (audio && audio.resume) audio.resume(); } catch (e) { audio = null; }
     if (oralT) clearInterval(oralT);
     oralT = setInterval(oralBattre, 250);
@@ -970,21 +910,10 @@
     var el = document.getElementById('minuteur'); if (!el) return;
     el.textContent = r >= 0 ? mmss(r) : '+' + mmss(-r);
     el.className = 'minuteur' + (r < 0 ? ' fini' : '');
-    var ph = document.getElementById('phase'), frac = 1 - r / o.total, txt = '';
-    if (r < 0) txt = 'Temps dépassé';
-    else if (o.pause !== null) txt = 'En pause';
-    else if (o.etape === 'prep') txt = r < 300000 ? 'Dernières minutes : rédige ton amorce et ta conclusion' : '';
-    else if (o.etape === 'expo') txt = tempsExpose(frac).aide;
-    else txt = 'Réponds en une minute, puis passe à la suivante';
-    if (ph) ph.textContent = txt;
+    var ph = document.getElementById('phase'), frac = 1 - r / o.total;
+    if (ph) ph.textContent = ORAL.consigne(o.etape, r, o.pause !== null, frac, EXPOSE);
     var seg = document.querySelectorAll('#phases i'), debut = 0;
     for (var k = 0; k < seg.length && k < EXPOSE.length; k++) { seg[k].className = frac * 100 >= debut ? 'fait' : ''; debut += EXPOSE[k].part; }
-  }
-  /* Les temps de l'exposé (data/sujets.js) : amorce, introduction, développement, conclusion. frac : part de l'exposé écoulée. */
-  function tempsExpose(frac) {
-    var fin = 0;
-    for (var k = 0; k < EXPOSE.length; k++) { fin += EXPOSE[k].part; if (frac * 100 < fin) return EXPOSE[k]; }
-    return EXPOSE[EXPOSE.length - 1];
   }
   function oralTirage() {
     if (!S.tirage || !S.tirage.length) S.tirage = tirer();
@@ -1025,25 +954,11 @@
     }
     return h + '<button class="lien" data-a="oral-stop">Abandonner cet oral</button></section>';
   }
-  /** L'exposé type d'un sujet, dans l'ordre du cours : amorce, introduction (problématique, annonce du plan), développement, conclusion. */
-  function corrigeExpose(s) {
-    var romains = ['I', 'II', 'III', 'IV'], lettres = ['A', 'B', 'C', 'D'];
-    var h = '<h3>Amorce</h3><p class="lecture">' + esc(s.amorce) + '</p>' +
-      '<h3>Introduction</h3><p class="lecture">' + esc(s.intro) + '</p>' +
-      '<p class="lecture"><b>Problématique.</b> ' + esc(s.pb) + '</p>' +
-      '<p class="lecture"><b>Annonce du plan.</b> ' + s.plan.map(function (p, i) { return romains[i] + '. ' + esc(p.t); }).join(' ; ') + '.</p>' +
-      '<h3>Développement</h3><ol class="plan-type">';
-    s.plan.forEach(function (p, i) {
-      h += '<li><b>' + romains[i] + '. ' + esc(p.t) + '</b><ul>' + p.sp.map(function (x, j) { return '<li>' + lettres[j] + '. ' + esc(x) + '</li>'; }).join('') + '</ul></li>';
-    });
-    return h + '</ol><h3>Conclusion</h3><p class="lecture">' + esc(s.conclusion) + '</p>';
-  }
   function oralBilan() {
-    var o = S.oral, s = o.sujet, crit = DATA.criteres || [], total = 0, complet = true;
-    o.notes.forEach(function (n) { if (n < 0) complet = false; else total += n; });
+    var o = S.oral, s = o.sujet, crit = DATA.criteres || [], nt = ORAL.note(o.notes), total = nt.total, complet = nt.complet;
     var h = '<section class="pile"><div><p class="note">Débriefing</p><h1 class="sujet">' + esc(o.titre) + '</h1></div>';
     if (s) {
-      h += '<div class="bloc corrige"><h2>Corrigé type</h2>' + corrigeExpose(s) +
+      h += '<div class="bloc corrige"><h2>Corrigé type</h2>' + ORAL.corrige(s) +
         '<h3>À mobiliser</h3><ul>' + s.refs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<h3>Pièges</h3><ul>' + s.pieges.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     } else {
@@ -1390,17 +1305,17 @@
     },
     'frise-ok': function () {
       var g = S.frise, c = g && g.cur; if (!c || c.valide || c.ordre.length < c.items.length) return;
-      var bon = c.items.slice().sort(function (a, b) { return a.y - b.y; }), d = auj();
-      c.score = 0; bon.forEach(function (f, i) { if (c.ordre[i] === f.id) c.score++; });
-      c.valide = true; g.bons += c.score; g.total += bon.length;
+      var d = auj(), n = c.items.length;
+      c.score = ENT.scoreFrise(c.items, c.ordre);
+      c.valide = true; g.bons += c.score; g.total += n;
       var jour = P.days[d] ? clone(P.days[d]) : { n: 0, ok: 0, neu: 0 };
-      jour.n += bon.length; jour.ok += c.score; P.days[d] = jour; commit();
+      jour.n += n; jour.ok += c.score; P.days[d] = jour; commit();
       rendre();
     },
     'frise-suite': function () {
       var g = S.frise; if (!g) return;
       g.manche++;
-      if (g.manche >= 3) {
+      if (g.manche >= ENT.FRISE.manches) {
         g.fini = true; var k = 'frise:' + (g.pack || 'tout');
         if (g.bons > (P.best[k] || 0)) { P.best[k] = g.bons; g.record = true; commit(); }
         S.haut = true; rendre();
@@ -1429,8 +1344,8 @@
     'oral-stop': function () { S.oral = null; if (oralT) { clearInterval(oralT); oralT = 0; } S.haut = true; rendre(); },
     note: function (b) { var o = S.oral; if (!o) return; o.notes[+b.getAttribute('data-c')] = +b.getAttribute('data-n'); rendre(); },
     'oral-save': function () {
-      var o = S.oral; if (!o || o.notes.some(function (n) { return n < 0; })) return;
-      var total = o.notes.reduce(function (a, n) { return a + n; }, 0);
+      var o = S.oral, nt = o ? ORAL.note(o.notes) : null; if (!nt || !nt.complet) return;
+      var total = nt.total;
       P.oraux.push({ t: Date.now(), s: o.sujet ? o.sujet.id : null, titre: o.titre, notes: o.notes.slice(), total: total });
       commit();
       S.msg = 'Débriefing enregistré : ' + total + ' / 20.'; S.oral = null; S.tirage = null; S.haut = true; rendre();
