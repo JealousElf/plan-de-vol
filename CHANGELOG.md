@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.31.0, 3 décembre 2026
+
+- Sept nouvelles fiches sur les budgets militaires, dans le pack « Commandement et budgets » : le coût de la dissuasion, les priorités chiffrées de la loi de programmation militaire, l'entretien des matériels, la masse salariale, puis un nouveau groupe « Les budgets militaires dans le monde » (dépenses mondiales selon le SIPRI, budget chinois, réarmement européen).
+- La fiche sur le budget militaire américain passe aux chiffres 2025 du SIPRI, publiés en avril 2026.
+
 ## 1.30.0, 3 décembre 2026
 
 - La séance du jour suit exactement le réglage « Nouveautés par jour » : les révisions dues ne réduisent plus le nombre de nouvelles fiches (auparavant jusqu'à trois seulement). Le quiz réunit ces fiches et toutes les révisions du jour : plus aucune révision en attente pour le lendemain. L'accueil détaille le quiz, par exemple « 10 nouvelles, 23 révisions ».
