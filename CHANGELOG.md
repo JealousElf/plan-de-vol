@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.31.1, 3 décembre 2026
+
+- Vérification des fiches d'actualité rédigées avant décembre (conflits, opérations, programmes, organisation) : la coalition contre Daech a quitté l'Irak le 30 septembre 2026 (fiche Chammal), combats signalés en novembre entre l'Éthiopie et l'Érythrée, traité de paix entre l'Arménie et l'Azerbaïdjan toujours pas signé en octobre 2026, nombre de Rafale commandés daté de janvier 2024, intitulé complet du ministère des Armées et des Anciens combattants.
+- Packs « Conflits », « Opérations », « Programmes » et « Organisation » : situation vérifiée le 3 décembre 2026.
+
 ## 1.31.0, 3 décembre 2026
 
 - Sept nouvelles fiches sur les budgets militaires, dans le pack « Commandement et budgets » : le coût de la dissuasion, les priorités chiffrées de la loi de programmation militaire, l'entretien des matériels, la masse salariale, puis un nouveau groupe « Les budgets militaires dans le monde » (dépenses mondiales selon le SIPRI, budget chinois, réarmement européen).

@@ -5,7 +5,7 @@ window.PDV.packs.push({
   titre: "Organisation et doctrine",
   court: "Organisation",
   sous: "39 repères : Constitution, commandement, doctrine, dissuasion, statut, alliances",
-  maj: "2026-11-11",
+  maj: "2026-12-03",
   faits: [
     /* ---------- Constitution et décision ---------- */
     { id: "og-art15", g: "Constitution et décision", t: "Le chef des armées",
@@ -53,8 +53,8 @@ window.PDV.packs.push({
     { id: "og-ministre", g: "Chaîne de commandement", maj: 1, t: "Ministre des Armées",
       q: "Qui est la ministre des Armées et des Anciens combattants ?",
       a: "Catherine Vautrin", x: ["Florence Parly", "Alice Rufo", "Élisabeth Borne"],
-      r: "En fonction depuis octobre 2025, à la suite de Sébastien Lecornu, devenu Premier ministre. Alice Rufo est ministre déléguée. La ministre est responsable de la préparation et de l'emploi des forces ; le commandement des opérations revient au chef d'état-major des armées.",
-      c: "Le ministre des Armées est chargé, sous l'autorité du Premier ministre, de la préparation et de la mise en œuvre de la politique de défense : budget, équipements, personnel, infrastructures, renseignement. Il ne commande pas les opérations, qui relèvent du chef d'état-major des armées sous l'autorité du président. L'intitulé a changé avec les époques : ministère de la Guerre, puis de la Défense nationale ou de la Défense, enfin des Armées depuis 2017. Catherine Vautrin occupe le poste depuis octobre 2025, après Sébastien Lecornu, devenu Premier ministre. Le ministère est le premier investisseur de l'État et l'un des premiers recruteurs du pays." },
+      r: "En fonction depuis octobre 2025 ; Sébastien Lecornu, ministre de 2022 à 2025, est devenu Premier ministre. Alice Rufo est ministre déléguée. La ministre est responsable de la préparation et de l'emploi des forces ; le commandement des opérations revient au chef d'état-major des armées.",
+      c: "Le ministre des Armées est chargé, sous l'autorité du Premier ministre, de la préparation et de la mise en œuvre de la politique de défense : budget, équipements, personnel, infrastructures, renseignement. Il ne commande pas les opérations, qui relèvent du chef d'état-major des armées sous l'autorité du président. L'intitulé a changé avec les époques : ministère de la Guerre, puis de la Défense nationale ou de la Défense, des Armées depuis 2017, aujourd'hui des Armées et des Anciens combattants. Catherine Vautrin occupe le poste depuis octobre 2025 ; Sébastien Lecornu, ministre de 2022 à 2025, est devenu Premier ministre. Le ministère est le premier investisseur de l'État et l'un des premiers recruteurs du pays." },
     { id: "og-chefs", g: "Chaîne de commandement", maj: 1, t: "Chefs d'état-major d'armée",
       q: "Qui est le chef d'état-major de l'armée de Terre depuis juillet 2026 ?",
       a: "Le général Jacques Langlade de Montgros", x: ["Le général Pierre Schill", "Le général Jérôme Bellanger", "L'amiral Christophe Cluzel"],
