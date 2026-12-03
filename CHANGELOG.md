@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.35.0, 3 décembre 2026
+
+L'accueil sans check-list, et du ménage dans le code.
+
+- Accueil : la check-list de maîtrise disparaît. La maîtrise de chaque pack reste dans le carnet, sous « Maîtrise par thème », avec les fiches vues, acquises, en cours et à découvrir.
+- Ménage : disparaissent la reprise des séances gardées avant la version 1.16.0 (ancienne place `pdv.seance.v1`), les styles de la check-list, treize exports que plus rien n'utilisait et le drapeau du Sahara occidental, que l'appli n'affiche jamais (`outils/carte.mjs` ne le copie plus).
+- Captures du README refaites : l'accueil sans check-list, sans les titres d'actualité, qui vieillissent vite ; le grand oral n'est plus pris pendant son apparition en fondu.
+
 ## 1.34.0, 3 décembre 2026
 
 Rangement du code, sans changement visible.

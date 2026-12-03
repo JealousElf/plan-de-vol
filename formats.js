@@ -156,7 +156,7 @@
   /** L'ordre attendu : identifiants triés du plus ancien au plus récent. */
   function ordreJuste(faits) { return faits.slice().sort(function (a, b) { return a.y - b.y; }).map(function (x) { return x.id; }); }
 
-  DATA.formats = { plat: plat, distance: distance, estNom: estNom, formesNom: formesNom, corrigerNom: corrigerNom,
+  DATA.formats = { plat: plat, distance: distance, estNom: estNom, corrigerNom: corrigerNom,
     lireTrou: lireTrou, corrigerMot: corrigerMot, lireAnnee: lireAnnee, corrigerAnnee: corrigerAnnee,
     voisinsOrdre: voisinsOrdre, ordreJuste: ordreJuste };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.34.0', DATE_APP = '3 décembre 2026';
+  var VERSION_APP = '1.35.0', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -145,9 +145,9 @@
     m.diag = Math.max(a.diag || 0, b.diag || 0);
     if ((a.diag || 0) > (b.diag || 0)) A = true;
     if ((b.diag || 0) > (a.diag || 0)) B = true;
-    var ta = a.seance ? a.seance.t : -1, tb = b.seance ? b.seance.t : -1;
-    m.seance = ta >= tb ? a.seance || null : b.seance;
-    if (ta > tb) A = true; else if (tb > ta) B = true;
+    var sa = a.seance ? a.seance.t : -1, sb = b.seance ? b.seance.t : -1;
+    m.seance = sa >= sb ? a.seance || null : b.seance;
+    if (sa > sb) A = true; else if (sb > sa) B = true;
     return { m: m, aPlus: A, bPlus: B };
   }
 
@@ -243,7 +243,6 @@
 
   /* La séance du jour (et la séance d'avance) est gardée jusqu'au soir dans la progression, donc synchronisée :
      on la reprend là où on l'a quittée, sur cet appareil ou sur un autre. */
-  var SEANCE = 'pdv.seance.v1';   // ancienne place, sur l'appareil seulement (avant 1.16.0)
   function sauverSeance() {
     var s = S.ses;
     if (!s || (s.kind !== 'jour' && s.kind !== 'avance' && s.kind !== 'revision')) return;
@@ -258,14 +257,6 @@
     return r.items.slice(r.i).some(function (it) { return it && FACTS[it.id]; }) ? r : null;
   }
   function oublierSeance() { P.seance = { jour: auj(), fini: true, t: Date.now() }; commit(); }
-  /* Une séance gardée par une version précédente passe dans la progression. */
-  (function () {
-    try {
-      var r = JSON.parse(window.localStorage.getItem(SEANCE) || 'null');
-      window.localStorage.removeItem(SEANCE);
-      if (r && !P.seance && r.jour === auj() && Array.isArray(r.items) && typeof r.i === 'number') { r.t = Date.now(); P.seance = r; ecrireLocal(); }
-    } catch (e) { /* stockage absent */ }
-  })();
   function lancer(kind, items, opt) {
     if (!items.length) return;
     S.choix = null;
@@ -564,16 +555,7 @@
       }
       h += '</div>';
     }
-    h += NEWS.bloc();
-
-    h += '<div class="bloc"><h2>Check-list de maîtrise</h2>';
-    parTheme().forEach(function (t) {
-      h += '<p class="groupe">' + esc(t.nom) + '</p>';
-      t.packs.forEach(function (p) {
-        h += '<button class="check" data-a="fiches" data-p="' + esc(p.id) + '"><span class="nom">' + esc(p.titre) + '</span><span class="pts"></span><span class="val">' + bilan(p.faits).pct + ' %</span></button>';
-      });
-    });
-    h += '</div></div>';
+    h += NEWS.bloc() + '</div>';
 
     var rb = meilleur('blitz'), rf = meilleur('frise'), dernier = P.oraux.length ? P.oraux[P.oraux.length - 1] : null;
     h += '<div class="pile"><div class="pile serre"><h2 class="titre2">Entraînements</h2>';
@@ -1066,9 +1048,9 @@
       G.barres(items, { max: SUIVI.plafond(max), aria: 'Révisions programmées sur les quatorze prochains jours', h: 88 }) +
       G.tableau('Voir les chiffres', ['Jour', 'Révisions'], items.map(function (it) { return [it.lib, String(it.v)]; })) + '</div>';
   }
-  /* Même mesure que la check-list de l'accueil (bilan) : vues, puis maîtrise ; le détail dit combien de fiches sont acquises, en cours, à découvrir. */
+  /* La maîtrise de chaque pack (bilan) : vues, puis maîtrise ; le détail dit combien de fiches sont acquises, en cours, à découvrir. */
   function blocMaitrise() {
-    var par = {}, h = '<div class="bloc"><h2>Maîtrise par thème</h2><p class="note">La maîtrise est la même que sur l\'accueil. Une fiche est acquise après quatre bonnes réponses espacées, soit une semaine au moins : au début, les fiches vues sont « en cours », c\'est normal.</p>';
+    var par = {}, h = '<div class="bloc"><h2>Maîtrise par thème</h2><p class="note">Une fiche est acquise après quatre bonnes réponses espacées, soit une semaine au moins : au début, les fiches vues sont « en cours », c\'est normal.</p>';
     SUIVI.parPack(DATA.packs, P.cards).forEach(function (e) { par[e.id] = e; });
     parTheme().forEach(function (t, i) {
       h += i ? '<p class="groupe">' + esc(t.nom) + '</p>' : '<div class="mr tete"><span class="groupe">' + esc(t.nom) + '</span><span class="mr-sec">Vues</span><span class="mr-val">Maîtrise</span></div>';

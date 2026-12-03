@@ -561,9 +561,9 @@
     }, true);
   }
 
-  DATA.cartes = { REGIONS: REGIONS, CALQUES: CALQUES, info: info, chefs: chefs, organisations: organisations, membres: membres, liste: liste, chercher: chercher,
+  DATA.cartes = { REGIONS: REGIONS, info: info, chefs: chefs, organisations: organisations, membres: membres, liste: liste, chercher: chercher,
     cite: cite, actusDe: actusDe, fichesDe: fichesDe, avecLaFrance: avecLaFrance, projeter: projeter, cadre: cadre, regionDe: regionDe, svg: svg, legende: legende,
     panneau: panneau, bloc: function (e) { return bloc(e || etat()); }, etat: function () { return E; }, brancher: brancher,
     situation: situation, cadreSituation: cadreSituation, remplir: remplir, a: function (id) { return !!(DATA.situations && DATA.situations[id] && DATA.monde); },
-    bases: bases, base: base, appareils: appareils, etiquette: etiquette, calqueBases: calqueBases, carteBase: carteBase, chercherBase: chercherBase, LEGENDE_BASES: LEGENDE_BASES };
+    bases: bases, base: base, appareils: appareils, etiquette: etiquette, calqueBases: calqueBases, carteBase: carteBase, chercherBase: chercherBase };
 })(typeof window !== 'undefined' ? window : globalThis);

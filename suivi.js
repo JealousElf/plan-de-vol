@@ -175,7 +175,7 @@
     return (q <= 1 ? 1 : q <= 1.5 ? 1.5 : q <= 2 ? 2 : q <= 3 ? 3 : q <= 4 ? 4 : q <= 5 ? 5 : q <= 8 ? 8 : 10) * p;
   }
 
-  DATA.suivi = { PALIER: PALIER, DELAI_ACQUIS: DELAI_ACQUIS, RYTHMES: RYTHMES, dateDe: dateDe, rythme: rythme, reglagePour: reglagePour,
+  DATA.suivi = { PALIER: PALIER, RYTHMES: RYTHMES, dateDe: dateDe, rythme: rythme,
     prevision: prevision, historique: historique, projection: projection, regularite: regularite, semaines: semaines,
     aVenir: aVenir, parPack: parPack, fragiles: fragiles, oraux: oraux, plafond: plafond };
 })(typeof window !== 'undefined' ? window : globalThis);

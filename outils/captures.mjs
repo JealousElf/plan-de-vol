@@ -20,6 +20,8 @@ await page.goto(serveur.url);
 await page.waitForSelector('h1.page-t');
 await semer(page);
 await page.waitForTimeout(1300);
+// Les titres du jour vieillissent vite : la capture de l'accueil s'en passe.
+await page.evaluate(() => document.getElementById('news')?.remove());
 await page.screenshot({ path: join(sortie, 'accueil.png') });
 
 await page.click('[data-a="jour"]');
@@ -36,6 +38,7 @@ await page.click('[data-a="quitter"]');
 
 await page.click('#nav a[href="#oral"]');
 await page.waitForSelector('.tirage');
+await page.waitForTimeout(800);
 await page.screenshot({ path: join(sortie, 'grand-oral.png') });
 
 await page.click('#nav a[href="#carnet"]');

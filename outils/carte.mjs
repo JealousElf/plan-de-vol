@@ -93,6 +93,7 @@ rmSync(dossier, { recursive: true, force: true }); mkdirSync(dossier, { recursiv
 const source = join(dirname(req.resolve('flag-icons/package.json')), 'flags', '4x3');
 let octets = 0, manquants = [];
 for (const c of new Set([...Object.keys(d), ...Object.keys(pts)])) {
+  if (c === 'EH') continue;   // Sahara occidental : territoire non autonome, l'appli ne montre pas de drapeau
   const f = join(source, c.toLowerCase() + '.svg');
   if (existsSync(f)) { copyFileSync(f, join(dossier, c.toLowerCase() + '.svg')); octets += readFileSync(f).length; } else manquants.push(c);
 }

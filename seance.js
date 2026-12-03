@@ -81,6 +81,6 @@
     return melange(vues.slice(0, 2 * n), hasard).slice(0, n);
   }
 
-  DATA.seance = { IV: IV, QUIZ: QUIZ, melange: melange, nouveaux: nouveaux, dusDuJour: dusDuJour,
+  DATA.seance = { QUIZ: QUIZ, melange: melange, nouveaux: nouveaux, dusDuJour: dusDuJour,
     planJour: planJour, composer: composer, indexPause: indexPause, noter: noter, revisionVues: revisionVues };
 })(typeof window !== 'undefined' ? window : globalThis);

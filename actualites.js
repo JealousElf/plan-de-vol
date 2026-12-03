@@ -82,5 +82,5 @@
     return { charger: charger, bloc: html };
   }
 
-  DATA.actualites = { THEMES: THEMES, valide: valide, lire: lire, depuis: depuis, carte: carte, bloc: bloc, suivre: suivre };
+  DATA.actualites = { valide: valide, lire: lire, depuis: depuis, carte: carte, bloc: bloc, suivre: suivre };
 })(typeof window !== 'undefined' ? window : globalThis);

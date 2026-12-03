@@ -167,5 +167,5 @@
       anneeEnReponse: anneeEnReponse, attenduTexte: attenduTexte, corriger: corriger };
   }
 
-  DATA.questions = { aQcm: aQcm, aDate: aDate, anneeEnReponse: anneeEnReponse, annee: annee, attenduTexte: attenduTexte, corriger: corriger, creer: creer };
+  DATA.questions = { aQcm: aQcm, aDate: aDate, anneeEnReponse: anneeEnReponse, attenduTexte: attenduTexte, corriger: corriger, creer: creer };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -271,6 +271,6 @@
     }, true);
   }
 
-  DATA.jeux = { JEUX: JEUX, N: N, CLE: CLE, CARTE: CARTE, ORGA: ORGA, etats: etats, partie: partie, remplacer: remplacer, repondre: repondre, suivante: suivante,
+  DATA.jeux = { JEUX: JEUX, etats: etats, partie: partie, remplacer: remplacer, repondre: repondre, suivante: suivante,
     records: records, bloc: function (e) { return bloc(e || E); }, etat: function () { return E; }, brancher: brancher };
 })(typeof window !== 'undefined' ? window : globalThis);

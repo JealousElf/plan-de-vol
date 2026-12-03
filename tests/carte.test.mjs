@@ -211,6 +211,8 @@ test('drapeaux : un par forme de la carte, en SVG, sauf le Sahara occidental, qu
   const fichiers = new Set(readdirSync(dossier));
   assert.ok(fichiers.has('LICENCE'));
   for (const c of codesCarte.filter((c) => c !== 'EH')) assert.ok(fichiers.has(c.toLowerCase() + '.svg'), c);
+  assert.ok(!fichiers.has('eh.svg'), 'aucun fichier inutile');
+  assert.equal(fichiers.size, codesCarte.length, 'un fichier par forme (sans EH) plus la licence');
 });
 
 /* ---------- cartes de situation des fiches ---------- */

@@ -7,10 +7,9 @@ let env;
 before(async () => { env = await demarrer(); });
 after(async () => { await env.arreter(); });
 
-test('l\'accueil présente la séance du jour, les actualités et les packs par thème', async () => {
+test('l\'accueil présente la séance du jour et les actualités, sans liste de maîtrise (elle est dans le carnet)', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
-  assert.equal(await page.locator('.check').count(), await page.evaluate(() => window.PDV.packs.filter((p) => p.faits.length).length));
-  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Géopolitique', 'Armées françaises', 'Culture générale']);
+  assert.equal(await page.locator('.check, .bloc .groupe').count(), 0);
   assert.ok(await page.locator('[data-a="jour"]').isVisible());
   assert.equal(await page.locator('#news h2').textContent(), 'Actualités');
   assert.deepEqual(erreurs, []);
@@ -398,8 +397,10 @@ test('pack d\'actualité : un fichier valide ajoute le thème Actualité', async
   await contexte.route('**/data/actu.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: 'actu', theme: 'Actualité', titre: 'Actualité de la semaine', court: 'Actualité', sous: 'Test', maj: '2026-11-16', faits: [1, 2, 3].map(fait) }) }));
   const page = await contexte.newPage();
   await page.goto(env.url);
-  await page.waitForFunction(() => window.PDV.packs.some((p) => p.id === 'actu') && document.querySelectorAll('.check').length === window.PDV.packs.length);
-  assert.deepEqual(await page.locator('.bloc .groupe').allTextContents(), ['Histoire', 'Géopolitique', 'Armées françaises', 'Culture générale', 'Actualité']);
+  await page.waitForFunction(() => window.PDV.packs.some((p) => p.id === 'actu'));
+  await page.evaluate(() => { window.location.hash = '#fiches'; });
+  await page.waitForSelector('.onglets.themes button');
+  assert.deepEqual(await page.locator('.onglets.themes button').allTextContents(), ['Histoire', 'Géopolitique', 'Armées françaises', 'Culture générale', 'Actualité']);
   await contexte.close();
 });
 

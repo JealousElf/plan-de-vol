@@ -224,5 +224,5 @@
   }
 
   DATA.organigramme = { MAJ: MAJ, CASES: CASES, RACINE: RACINE, parent: parent, chemin: chemin, detail: detail, pyramide: pyramide,
-    bloc: function () { return bloc(E); }, etat: function () { return E; }, aller: aller, brancher: brancher };
+    bloc: function () { return bloc(E); }, etat: function () { return E; }, brancher: brancher };
 })(typeof window !== 'undefined' ? window : globalThis);

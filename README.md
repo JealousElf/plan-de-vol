@@ -5,7 +5,7 @@ Application de révision pour préparer un grand oral de culture générale, d'h
 **[Ouvrir l'application](https://jealouself.github.io/plan-de-vol/)** · [Guide d'utilisation en PDF](docs/guide-utilisation.pdf)
 
 <p>
-  <img src="docs/captures/accueil.png" width="190" alt="Accueil : compte à rebours avant l'oral, séance du jour, maîtrise par thème">
+  <img src="docs/captures/accueil.png" width="190" alt="Accueil : compte à rebours avant l'oral, séance du jour, entraînements">
   <img src="docs/captures/question.png" width="190" alt="Question à choix, réponses en bas de l'écran">
   <img src="docs/captures/fiche.png" width="190" alt="Fiche affichée après une erreur, avec la bonne réponse">
   <img src="docs/captures/grand-oral.png" width="190" alt="Grand oral : deux sujets au choix">
