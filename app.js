@@ -6,7 +6,7 @@
   var LS = 'pdv.progression.v1';
   /* Dépôt qui reçoit les signalements d'erreur. À changer seulement si tu maintiens ta propre version des fiches. */
   var DEPOT = DATA.depot || 'JealousElf/plan-de-vol';
-  var VERSION_APP = '1.35.0', DATE_APP = '3 décembre 2026';
+  var VERSION_APP = '1.35.1', DATE_APP = '3 décembre 2026';
   var JOUR = 86400000;
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var FACTS = {};
@@ -523,7 +523,7 @@
 
     var nd = plan.dus.length, nn = plan.neufs.length;
     if (premiere) {
-      h += '<div class="bloc seance"><h2>Avant le décollage</h2><p class="chiffres">Dix minutes par jour : chaque repère revient juste avant que tu l\'oublies, de plus en plus rarement.</p>' +
+      h += '<div class="bloc seance"><h2>Avant le décollage</h2><p class="chiffres">Chaque jour, de nouvelles fiches à lire, puis un quiz : chaque repère revient juste avant que tu l\'oublies, de plus en plus rarement.</p>' +
         '<div class="ligne"><label for="a-exam">Date de l\'oral</label><input id="a-exam" type="date" data-set="exam" value="' + esc(P.set.exam || '') + '"></div>' +
         '<div class="ligne"><label for="a-neu">Nouveautés par jour</label><select id="a-neu" data-set="neu">' + options([5, 8, 10, 15, 20], P.set.neu) + '</select></div>' +
         '<button class="btn primaire large espace" data-a="jour">Lancer la première séance</button>' +
@@ -772,6 +772,9 @@
   function jouables(faits, blitz) {
     return faits.filter(function (f) { return blitz ? QS.formats(f).length > 0 : aDate(f) && pack(f.pack).ny >= 5; });
   }
+  /* Test de positionnement : deux questions à choix par pack. */
+  var PAR_DIAG = 2;
+  function tailleDiag() { return DATA.packs.reduce(function (n, p) { return n + Math.min(PAR_DIAG, jouables(p.faits, true).length); }, 0); }
   function lancerBlitz(pid) {
     var items = melange(jouables(faitsDe(pid), true)).slice(0, ENT.BLITZ.questions).map(function (f) {
       var c = P.cards[f.id];
@@ -1163,13 +1166,14 @@
     h += '<div class="bloc"><h2>Fiches signalées</h2>' + (sig.length ? '<ul class="rates">' + sig.map(function (id) {
       return '<li><span class="d">' + esc(FACTS[id].d || FACTS[id].g || '') + '</span><span>' + esc(FACTS[id].t) + '</span></li>';
     }).join('') + '</ul><button class="lien" data-a="flags-vider">Vider cette liste</button>' : '<p class="note">Aucune. Le lien « Signaler une erreur », sous chaque fiche, ouvre un signalement sur GitHub : la correction profite à tout le monde.</p>') + '</div>';
-    h += '<div class="bloc"><h2>Test de positionnement</h2><p class="note">Une trentaine de questions sur toute la base. Les repères réussis sautent les premières étapes.</p><button class="btn espace" data-a="diag">Passer le test</button></div>';
+    h += '<div class="bloc"><h2>Test de positionnement</h2><p class="note">' + pluriel(tailleDiag(), 'question', 'questions') + ' à choix sur toute la base, deux par pack. Les repères réussis sautent les premières étapes.</p><button class="btn espace" data-a="diag">Passer le test</button></div>';
     h += '<div class="bloc"><h2>Remise à zéro</h2>';
     if (S.raz) h += '<p class="alerte">Toute la progression sera effacée, sur tous tes appareils.</p><div class="rangee espace"><button class="btn danger" data-a="raz-oui">Effacer ma progression</button><button class="btn" data-a="raz-non">Annuler</button></div>';
     else h += '<button class="btn danger" data-a="raz">Effacer ma progression</button>';
     h += '</div><div class="bloc"><h2>À propos</h2><p class="note">Plan de vol est un projet libre et indépendant, sans lien avec le ministère des Armées ni avec une école. Les fiches ont été rédigées avec l\'aide d\'une IA ; les faits d\'actualité ont été recoupés en ligne à la date indiquée. Une erreur reste possible : signale-la.</p>' +
       '<p class="note espace">Code sous licence MIT, fiches sous licence CC BY-SA 4.0. Version ' + VERSION_APP + ' du ' + DATE_APP + '.</p>' +
-      '<a class="lien" href="https://github.com/' + esc(DEPOT) + '" target="_blank" rel="noopener">Code source, signalements et contributions</a>';
+      '<p><a class="lien" href="docs/guide-utilisation.pdf" target="_blank" rel="noopener">Guide d\'utilisation (PDF)</a></p>' +
+      '<p><a class="lien" href="https://github.com/' + esc(DEPOT) + '" target="_blank" rel="noopener">Code source, signalements et contributions</a></p>';
     return h + '</div></section>';
   }
 
@@ -1207,8 +1211,8 @@
     'plus-tard': function () { ACT.quitter(); },
     avance: function () { lancer('avance', composer([], nouveaux(+P.set.neu || 10))); },
     diag: function () {
-      var items = [], par = Math.max(2, Math.ceil(28 / DATA.packs.length));
-      DATA.packs.forEach(function (p) { melange(jouables(p.faits, true)).slice(0, par).forEach(function (f) { items.push({ id: f.id, fmt: QS.qcm(f), dur: false }); }); });
+      var items = [];
+      DATA.packs.forEach(function (p) { melange(jouables(p.faits, true)).slice(0, PAR_DIAG).forEach(function (f) { items.push({ id: f.id, fmt: QS.qcm(f), dur: false }); }); });
       lancer('diag', melange(items));
     },
     choix: function (b) { S.choix = { m: b.getAttribute('data-m') }; S.haut = true; rendre(); },

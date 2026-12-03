@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.35.1, 3 décembre 2026
+
+Le guide d'utilisation refait pour cette version, et deux textes de l'application précisés.
+
+- Guide d'utilisation (`docs/guide-utilisation.pdf`) : 20 pages avec les captures de cette version, sommaire et signets cliquables. Il couvre désormais les questions à écrire et à remettre dans l'ordre, les repères visuels, la révision libre, l'Atlas, ce qui compte ou non dans le suivi, et les données gardées par l'application. Il s'ouvre aussi depuis l'application : Réglages, À propos.
+- Premier écran : « Dix minutes par jour » disparaît. Avec 10 nouveautés par jour, la première séance dure environ 11 minutes, mais les révisions s'ajoutent ensuite (vers 25 minutes à partir de la troisième semaine) ; l'accueil annonce toujours la durée de chaque séance.
+- Test de positionnement : le réglage annonce le nombre exact de questions, deux par pack (36, ou 38 avec le pack Actualité), au lieu d'« une trentaine ».
+
 ## 1.35.0, 3 décembre 2026
 
 L'accueil sans check-list, et du ménage dans le code.

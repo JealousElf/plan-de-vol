@@ -142,6 +142,24 @@ test('révision libre : le nombre de questions se règle dans Réglages', async 
   await contexte.close();
 });
 
+test('test de positionnement : deux questions à choix par pack, et le nombre annoncé est celui du test', async () => {
+  const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
+  await page.click('#vers-reglages');
+  const annonce = Number((await texte(page, '.bloc:has(h2:text-is("Test de positionnement")) .note')).match(/^(\d+) questions à choix sur toute la base, deux par pack\./)[1]);
+  await page.click('[data-a="diag"]');
+  await page.waitForSelector('.ecran-seance');
+  const items = await page.evaluate(() => window.PDV.test.seance().items.map((it) => ({ ...it, pack: window.PDV.test.faits()[it.id].pack })));
+  assert.equal(annonce, 36, 'les 18 packs, deux questions chacun');
+  assert.equal(items.length, annonce);
+  const parPack = {};
+  for (const it of items) parPack[it.pack] = (parPack[it.pack] || 0) + 1;
+  assert.equal(Object.keys(parPack).length, 18);
+  assert.ok(Object.values(parPack).every((n) => n <= 2), JSON.stringify(parPack));
+  assert.ok(items.every((it) => it.fmt !== 'ouverte'), 'que des questions à choix');
+  assert.deepEqual(erreurs, []);
+  await contexte.close();
+});
+
 test('flèche retour : la fiche précédente pendant la lecture, la question précédente corrigée pendant le quiz', async () => {
   const { contexte, page, erreurs } = await ouvrir(env.navigateur, env.url);
   await semer(page, { vus: 3, jours: 0 });
