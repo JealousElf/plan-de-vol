@@ -4,42 +4,232 @@
   "titre": "Actualité de la semaine",
   "court": "Actualité",
   "sous": "Les faits de la semaine à connaître pour l'oral",
-  "maj": "2026-11-30",
+  "maj": "2026-12-07",
   "sources": [
     {
-      "t": "Defense News, l'Ukraine confirme avoir coulé une corvette russe en Libye, 23 novembre 2026",
-      "u": "https://www.defensenews.com/global/mideast-africa/2026/11/23/ukraine-confirms-it-sank-russian-corvette-in-libyan-port/"
+      "t": "Times of Israel, Gadi Eisenkot annonce avoir formé un gouvernement, 6 décembre 2026",
+      "u": "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/"
     },
     {
-      "t": "Zone Militaire, volet lutte antidrone du pacte drones aériens de défense, 27 novembre 2026",
-      "u": "https://www.opex360.com/2026/11/27/le-ministere-des-armees-integre-un-volet-lutte-antidrone-au-pacte-drones-aeriens-de-defense-de-la-dga/"
+      "t": "AFP (La Libre), frappes russes sur Kiev et convocation des ambassadeurs français et britannique, 3 décembre 2026",
+      "u": "https://www.lalibre.be/dernieres-depeches/2026/12/03/ukraine-de-nouvelles-frappes-russes-en-journee-font-cinq-morts-a-kiev-D2BLOIYAKBHEDF34JWBJ52OLCQ/"
     },
     {
-      "t": "Euromaidan Press, sommet européen sans accord sur le prêt à l'Ukraine, 27 novembre 2026",
-      "u": "https://euromaidanpress.com/2026/11/27/eu-leaders-push-ukraines-e45-billion-loan-to-december-as-three-of-27-states-hold-out-germanys-merz-ties-the-blocs-budget-to-it/"
+      "t": "OTAN, réunion des ministres des Affaires étrangères à Bruxelles, 2 décembre 2026",
+      "u": "https://www.nato.int/en/news-and-events/articles/news/2026/12/02/nato-foreign-ministers-address-security-challenges-and-strong-support-for-ukraine"
     },
     {
-      "t": "Catalan News, résultats des élections générales espagnoles, 29 novembre 2026",
-      "u": "https://www.catalannews.com/politics/item/spanish-election-results-november-29-2026"
+      "t": "Brussels Times, premier versement du prêt SAFE à la France, 4 décembre 2026",
+      "u": "https://www.brusselstimes.com/2436653/eu-injects-e2-3b-into-frances-defence-as-first-step-in-e15b-plan"
     },
     {
-      "t": "AFP (Arab News), Israel Katz accuse l'Iran de développer des armes chimiques, 24 novembre 2026",
-      "u": "https://www.arabnews.pk/middle-east/israeli-defense-minister-says-iran-developing-chemical-weapons-local-media-3007964"
+      "t": "20 Minutes (Yahoo Actualités), Dassault vise quatre Rafale par mois, 3 décembre 2026",
+      "u": "https://fr.news.yahoo.com/sport/dassault-cadence-quatre-rafale-mois-162951635.html"
     },
     {
-      "t": "Euronews, pertes russes révélées par la fuite de Rosstat, 24 novembre 2026",
-      "u": "https://www.euronews.com/2026/11/24/at-least-490000-russian-soldiers-killed-in-ukraine-rosstat-data-leak-reveals"
+      "t": "Reuters (Korea Times), essai chinois d'une arme spatiale contre un missile, 4 décembre 2026",
+      "u": "https://koreatimes.co.kr/world/20261205/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say"
     },
     {
-      "t": "Al Jazeera, négociations entre Gadi Eisenkot et Benyamin Nétanyahou, 29 novembre 2026",
-      "u": "https://www.aljazeera.com/news/2026/11/29/eisenkot-netanyahu-hold-talks-can-they-agree-on-a-unity-government"
+      "t": "AFP (Bourse Direct), manifestations des partisans du Hezbollah au Liban, 6 décembre 2026",
+      "u": "https://www.boursedirect.fr/fr/actualites/categorie/a-la-une/le-president-libanais-avertit-des-consequences-d-une-escalade-apres-les-manifestations-du-hezbollah-afp-58c3c5de62086e25ad9a654462af043985afccfb"
     },
     {
-      "t": "Reuters (KELO), huit pays appellent à des élections palestiniennes, 28 novembre 2026",
-      "u": "https://kelo.com/2026/11/28/eight-countries-urge-palestinian-authority-to-hold-elections-by-early-2027/"
+      "t": "CBS News, le F-16 tombé près d'Ormuz victime d'un tir ami, 6 décembre 2026",
+      "u": "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/"
     }
   ],
   "faits": [
+    {
+      "id": "ac-20261206-1",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "6 décembre 2026",
+      "t": "Israël : Eisenkot forme un gouvernement pour remplacer Nétanyahou",
+      "q": "De quels députés le gouvernement minoritaire de Gadi Eisenkot dépend-il pour obtenir la confiance de la Knesset ?",
+      "a": "Des députés des partis arabes",
+      "x": [
+        "Des députés du Likoud",
+        "Des députés ultraorthodoxes",
+        "Des députés d'extrême droite"
+      ],
+      "r": "Le 6 décembre, moins de trois heures avant l'expiration de son mandat, l'ancien chef d'état-major Gadi Eisenkot a annoncé au président Isaac Herzog qu'il avait formé un gouvernement. Celui-ci ne compte que 47 députés sur 120 : il devra obtenir sous sept jours la confiance de la Knesset grâce aux voix du parti arabe Raam et, si nécessaire, de la Liste unifiée, qui réunissent ensemble 19 élus. Le Likoud l'accuse de s'allier à des soutiens du terrorisme, et Benyamin Nétanyahou promet de se battre.",
+      "o": "La fin probable de l'ère Nétanyahou, au pouvoir presque sans interruption depuis 2009, ouvre une alternance, mais Eisenkot partage l'essentiel de sa fermeté en matière de sécurité, et un gouvernement minoritaire aura une marge étroite pour les choix de guerre et de paix.",
+      "c": "En Israël, les 120 députés de la Knesset sont élus à la proportionnelle intégrale, si bien que tout gouvernement repose sur une coalition. Après les législatives du 27 octobre, le président avait confié la formation du gouvernement à Eisenkot, chef du parti Yashar, dont le bloc compte 48 sièges contre 53 pour le camp de Nétanyahou. Début décembre, Naftali Bennett a tenté de lui imposer ses conditions, mais les six députés élus avec lui ont rallié Eisenkot. Celui-ci présente son équipe comme un « gouvernement d'urgence » qu'il veut élargir ensuite, notamment aux ultraorthodoxes de Judaïsme unifié de la Torah ; à défaut, il évoque de nouvelles élections. Le précédent existe : en 2021, Raam, mené par Mansour Abbas, était devenu le premier parti arabe indépendant à entrer dans une coalition, celle de Naftali Bennett et Yaïr Lapid, qui avait écarté Nétanyahou du pouvoir pendant un an et demi.",
+      "w": "Knesset",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261203-1",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "3 décembre 2026",
+      "t": "Prétendu appel Macron-Burnham : Moscou convoque deux ambassadeurs",
+      "q": "Que prétend la transcription d'un appel entre Emmanuel Macron et Andy Burnham, que Paris et Londres dénoncent comme un faux ?",
+      "a": "Qu'ils veulent faire durer la guerre jusqu'en 2029",
+      "x": [
+        "Qu'ils veulent livrer l'arme nucléaire à Kiev",
+        "Qu'ils négocient en secret avec le Kremlin",
+        "Qu'ils veulent envoyer des troupes en Crimée"
+      ],
+      "r": "Le 3 décembre au soir, la Russie a convoqué les ambassadeurs de France et du Royaume-Uni, reçus le lendemain, au sujet de la transcription d'une prétendue conversation du 16 octobre entre Emmanuel Macron et le Premier ministre britannique Andy Burnham. Apparu sur un blog inconnu, en japonais et en anglais, puis repris par les médias d'État russes, ce texte leur prête la volonté de faire durer la guerre en Ukraine jusqu'en 2029 et d'envisager un blocus de Kaliningrad et de la Crimée. Les deux dirigeants nient l'existence de cet appel, tandis que le Kremlin juge désormais « très problématique » un rôle de l'Europe dans les négociations.",
+      "o": "L'affaire illustre la guerre informationnelle : un document que Paris et Londres disent fabriqué sert à Moscou pour discréditer les deux piliers de la coalition des volontaires et tenter de les écarter des négociations sur l'Ukraine.",
+      "c": "Depuis l'invasion de l'Ukraine en 2022, la France est l'une des principales cibles des manipulations de l'information attribuées à la Russie. Viginum, le service de vigilance contre les ingérences numériques étrangères créé en 2021 auprès du secrétariat général de la défense et de la sécurité nationale, a notamment décrit la campagne RRN, ou Doppelgänger, qui imitait des sites de grands médias, et le mode opératoire Storm-1516, spécialisé dans les fausses vidéos et les faux témoignages. Le procédé est connu : un texte publié sur un site sans audience est repris par des médias d'État, puis commenté par des responsables officiels pour lui donner du crédit. Il vise ici les deux pays qui dirigent la coalition des volontaires, prête à déployer une force multinationale en Ukraine après un cessez-le-feu. L'Institute for the Study of War, centre d'analyse américain, parle d'une campagne coordonnée ; pour plusieurs analystes, Moscou cherche à exclure les Européens des négociations menées avec les émissaires de Donald Trump.",
+      "w": "Relations entre la France et la Russie",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261202-1",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "2 décembre 2026",
+      "t": "Kiev frappée en plein jour trois jours de suite par la Russie",
+      "q": "Quel pays a convoqué l'ambassadeur de Russie après que son ambassade à Kiev a été endommagée par une frappe ?",
+      "a": "L'Allemagne",
+      "x": [
+        "La France",
+        "La Pologne",
+        "L'Italie"
+      ],
+      "r": "Du 1er au 3 décembre, la Russie a frappé Kiev en plein jour trois jours de suite, surtout avec des drones, faisant au moins vingt morts dans la capitale. Le 2 décembre, l'Opéra national a été endommagé en pleine répétition, tout comme l'ambassade d'Allemagne : Berlin a convoqué l'ambassadeur russe et annoncé l'envoi rapide de nouveaux missiles antiaériens. Selon la mission de surveillance des droits de l'homme de l'ONU, ce sont les attaques les plus intenses contre Kiev depuis 2022.",
+      "o": "Ces frappes de jour sur la capitale, alors que Washington tente de relancer les négociations, rappellent que la Russie refuse tout cessez-le-feu avant un accord sur le fond et mettent à l'épreuve une défense antiaérienne ukrainienne dépendante des livraisons alliées.",
+      "c": "Depuis l'automne 2022, la Russie mène une campagne de frappes à longue distance contre les villes et le réseau électrique ukrainiens, plus intense en hiver. Elle combine missiles de croisière et balistiques et, de plus en plus, des drones d'attaque bon marché de conception iranienne, les Shahed, produits en masse en Russie sous le nom de Geran-2, au point d'en lancer plusieurs centaines en une nuit. L'Ukraine leur oppose une défense en couches : groupes mobiles armés de mitrailleuses, drones intercepteurs, brouillage, et systèmes fournis par ses alliés, comme les Patriot américains, les IRIS-T allemands ou le SAMP/T franco-italien. Ces intercepteurs coûtent cher et manquent, d'où les achats financés par les Européens. Les attaques de jour, plus rares, frappent la population en pleine activité et sollicitent des défenses déjà mobilisées la nuit. Le 2 décembre, un contrebassiste de l'Opéra, Oleksandr Melnyk, a été tué, et l'institution a suspendu ses représentations.",
+      "w": "HESA Shahed 136",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261202-2",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "2 décembre 2026",
+      "t": "OTAN : les ministres divisés sur la défense du ciel ukrainien",
+      "q": "Quelle idée, soutenue par la Pologne et l'Estonie, n'a pas fait consensus à la réunion des ministres de l'OTAN à Bruxelles ?",
+      "a": "Abattre des missiles russes au-dessus de l'Ukraine",
+      "x": [
+        "Inviter l'Ukraine à rejoindre l'OTAN dès 2027",
+        "Suspendre la Hongrie des décisions de l'Alliance",
+        "Créer un état-major européen hors de l'OTAN"
+      ],
+      "r": "Le 2 décembre, les ministres des Affaires étrangères de l'OTAN se sont réunis à Bruxelles, pour la première fois depuis le sommet d'Ankara de juillet, avec l'Américain Marco Rubio et, au Conseil OTAN-Ukraine, l'Ukrainien Andrii Sybiha. Mark Rutte a affirmé que tous les Alliés voient dans la Russie une menace durable, mais il a reconnu l'absence de consensus pour abattre des missiles ou des drones russes au-dessus de l'Ukraine, une idée de Kiev soutenue par la Pologne et l'Estonie. La réunion n'a débouché sur aucune décision majeure, alors qu'il manque encore quelques milliards d'euros pour atteindre les 70 milliards d'aide militaire promis à l'Ukraine pour 2026.",
+      "o": "Unis pour désigner la Russie comme une menace durable, les Alliés restent prudents face à tout engagement direct contre ses missiles au-dessus de l'Ukraine, par crainte d'une escalade avec une puissance nucléaire.",
+      "c": "Le Conseil de l'Atlantique nord, principal organe de décision de l'OTAN, réunit les 32 Alliés et décide par consensus ; il siège chaque semaine au niveau des ambassadeurs, et plusieurs fois par an au niveau des ministres des Affaires étrangères ou de la Défense, pour préparer les sommets annuels. À La Haye, en 2025, les Alliés ont fixé l'objectif de consacrer 5 % de leur PIB à la défense et à la sécurité d'ici 2035 ; à Ankara, en juillet 2026, ils ont promis 70 milliards d'euros d'aide militaire à l'Ukraine pour l'année. Kiev, qui n'est pas membre, siège au Conseil OTAN-Ukraine créé en 2023. Le mécanisme PURL, qui permet aux Alliés de payer des armes américaines pour l'Ukraine, a déjà réuni environ 10 milliards de dollars, apportés par 28 Alliés et trois partenaires. Les Européens suivent aussi la revue de la posture militaire américaine, qui pourrait réduire le nombre de soldats des États-Unis stationnés en Europe, même si Washington assure ne pas quitter le continent.",
+      "w": "Conseil de l'Atlantique nord",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261204-1",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "4 décembre 2026",
+      "t": "Prêts SAFE : la France reçoit un premier versement de 2,3 milliards",
+      "q": "À quel titre la France a-t-elle reçu 2,3 milliards d'euros de l'Union européenne pour sa défense ?",
+      "a": "Le premier versement de son prêt SAFE",
+      "x": [
+        "Une subvention du Fonds européen de la défense",
+        "Un remboursement de la Facilité pour la paix",
+        "Une avance du programme industriel EDIP"
+      ],
+      "r": "Le 4 décembre, la Commission européenne a versé à la France 2,3 milliards d'euros, soit 15 % du prêt d'environ 15 milliards qui lui est accordé au titre de SAFE, l'instrument européen de 150 milliards d'euros de prêts pour la défense. Empruntée par l'Union sur les marchés et remboursée ensuite par la France, cette somme doit surtout financer des achats en commun de munitions, de missiles, de défense aérienne et de systèmes de combat terrestre produits en Europe. Les versements suivants dépendront d'étapes convenues avec Bruxelles.",
+      "o": "Avec SAFE, l'Union emprunte en commun pour réarmer ses membres et favorise les achats groupés auprès d'industriels européens : c'est la préférence européenne défendue par Paris, et un pas concret vers l'Europe de la défense.",
+      "c": "Présenté en mars 2025 dans le plan ReArm Europe, après la suspension par Washington de son aide à l'Ukraine, l'instrument SAFE, pour Security Action for Europe, a été adopté en mai 2025. La Commission emprunte sur les marchés financiers grâce à la signature de l'Union, puis prête aux États à long terme et à des taux avantageux. Les achats doivent en principe associer au moins deux pays, et au moins 65 % de la valeur des composants doit venir de l'Union, de l'Espace économique européen ou de l'Ukraine. La Pologne en est la première bénéficiaire. Le plan de la France a été approuvé au printemps 2026, et d'autres pays, comme la Lituanie, la Grèce ou l'Estonie, avaient déjà reçu leur premier versement de 15 %. SAFE s'ajoute au Fonds européen de la défense, qui finance la recherche et le développement, et à l'assouplissement des règles budgétaires européennes pour les dépenses militaires.",
+      "w": "ReArm Europe",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261203-2",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "3 décembre 2026",
+      "t": "Rafale : cap sur quatre avions par mois à l'usine de Mérignac",
+      "q": "Quelle cadence de production Dassault Aviation vise-t-il pour le Rafale d'ici deux ans ?",
+      "a": "Quatre avions par mois",
+      "x": [
+        "Deux avions par mois",
+        "Six avions par mois",
+        "Dix avions par mois"
+      ],
+      "r": "Le 3 décembre, la ministre des Armées Catherine Vautrin a visité l'usine Dassault Aviation de Mérignac, en Gironde, où le Rafale est assemblé. Le PDG Éric Trappier y a annoncé une cadence de quatre avions par mois d'ici deux ans, contre moins d'un en 2018 : Dassault a livré 26 Rafale en 2025 et en prévoit 28 en 2026, dont une grande part pour l'export. Une cinquantaine d'appareils restent à livrer aux armées françaises, qui visent une flotte de 225 Rafale en 2035.",
+      "o": "La montée en cadence du Rafale incarne l'économie de guerre et la souveraineté industrielle : les commandes à l'export font vivre la chaîne qui équipe l'armée de l'Air et de l'Espace, la Marine et la composante aéroportée de la dissuasion.",
+      "c": "Le Rafale est assemblé à Mérignac, site ouvert par Dassault en 1949, à partir d'éléments fabriqués dans d'autres usines du groupe comme Biarritz, Argonay ou Martignas, avec Thales pour l'électronique et Safran pour les moteurs. Longtemps freinée faute de clients étrangers, la production a décollé avec les contrats signés depuis 2015, notamment avec l'Égypte, le Qatar, l'Inde, la Grèce, les Émirats arabes unis et l'Indonésie. Pour suivre, Dassault et ses sous-traitants ont dû recruter et former. L'enjeu est aussi l'avenir : le standard F5, attendu au début des années 2030, emportera le missile nucléaire hypersonique ASN4G et sera accompagné d'un drone de combat. Depuis l'abandon, en juin 2026, de l'avion de combat commun du SCAF avec l'Allemagne et l'Espagne, le Rafale et ses évolutions restent le pilier de l'aviation de combat française. Lors du même déplacement, la ministre s'est rendue au centre d'essais de missiles de la DGA à Biscarrosse.",
+      "w": "Dassault Rafale",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261204-2",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "4 décembre 2026",
+      "t": "Espace : la Chine aurait tiré sur un missile depuis un satellite",
+      "q": "Selon Reuters, quelle capacité la Chine a-t-elle testée avec son satellite Shiyan-33 ?",
+      "a": "Intercepter un missile depuis l'orbite",
+      "x": [
+        "Détruire un satellite par laser",
+        "Ravitailler un satellite en orbite",
+        "Brouiller les signaux du GPS"
+      ],
+      "r": "Le 4 décembre, l'agence Reuters a révélé, selon trois sources, qu'en octobre la Chine avait tenté d'abattre un missile lancé depuis le sol avec un projectile tiré par son satellite Shiyan-33, placé en orbite basse en mars. Ce serait la première démonstration connue d'une telle arme, même si l'on ignore si la cible a été touchée. Pékin présente le satellite comme un engin d'expériences scientifiques, et Donald Trump a répondu que les États-Unis testaient eux aussi des armes dans l'espace.",
+      "o": "Un intercepteur en orbite efface la frontière entre défense antimissile et arme spatiale : l'espace devient un champ d'affrontement, ce que la France a reconnu en créant en 2019 son Commandement de l'espace, rattaché à l'armée de l'Air et de l'Espace.",
+      "c": "Le traité de l'espace de 1967 interdit de placer en orbite des armes nucléaires ou de destruction massive, mais pas les armes conventionnelles. La Chine a déjà montré ses capacités en détruisant l'un de ses satellites météorologiques avec un missile en 2007, ce qui avait créé des milliers de débris, et la Russie a fait de même en 2021. L'essai révélé fait écho au Dôme d'or de Donald Trump, bouclier antimissile qui prévoit des centaines, voire des milliers d'intercepteurs en orbite : le Pentagone l'estime à environ 185 milliards de dollars sur dix ans, le bureau budgétaire du Congrès à 1 200 milliards sur vingt ans, et la Space Force a déjà engagé 3,2 milliards auprès de douze entreprises en vue d'un premier essai en 2028. Pékin et Moscou dénoncent ce projet comme une menace pour leur dissuasion, tout en développant leurs propres moyens.",
+      "w": "Militarisation de l'espace",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261201-1",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "1er décembre 2026",
+      "t": "Liban : le Hezbollah dans la rue après un renvoi devant la justice",
+      "q": "Devant quelle juridiction le gouvernement libanais a-t-il renvoyé l'affaire des explosifs destinés au Hezbollah ?",
+      "a": "Le Conseil de justice",
+      "x": [
+        "Le tribunal militaire",
+        "Le Conseil constitutionnel",
+        "Le Tribunal spécial pour le Liban"
+      ],
+      "r": "Le 1er décembre, le gouvernement libanais a renvoyé devant le Conseil de justice, juridiction des atteintes à la sûreté de l'État dont les décisions sont sans appel, l'affaire de treize personnes accusées d'avoir transporté pour le Hezbollah des explosifs saisis le 5 octobre à Dahr el-Baïdar. Les deux ministres du Hezbollah ont quitté la séance, et ses partisans ont bloqué pendant six jours des routes de Beyrouth, dont l'autoroute de l'aéroport ; selon le gouvernement, les heurts ont blessé plus de 80 membres des forces de sécurité. Le président Joseph Aoun a averti que défier l'État ne ferait que nuire au pays.",
+      "o": "L'affaire met à l'épreuve le monopole de l'État sur la force armée, cœur du désarmement du Hezbollah prévu par l'accord-cadre négocié sous l'égide des États-Unis après la guerre de 2026.",
+      "c": "Le Conseil de justice est une juridiction d'exception réservée aux affaires les plus graves pour la sûreté de l'État : le gouvernement l'avait par exemple saisi de l'explosion du port de Beyrouth en 2020. Le Hezbollah, seule milice à avoir gardé ses armes après la guerre civile au nom de la résistance à Israël, sort affaibli de deux guerres : celle de 2024, où son chef Hassan Nasrallah a été tué, puis celle de 2026, dans laquelle il est entré le 2 mars en attaquant Israël en soutien à l'Iran. Après le cessez-le-feu de juin, un accord-cadre conclu sous médiation américaine prévoit son désarmement et le retrait israélien de la bande frontalière occupée au sud. Élu en janvier 2025, le président Joseph Aoun, ancien commandant de l'armée, et le Premier ministre Nawaf Salam veulent rendre à l'État le monopole des armes. Le mouvement, dirigé par Naïm Qassem, refuse de les rendre et accuse le gouvernement de servir Israël sur ordre de Washington.",
+      "w": "Hezbollah",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261204-3",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "4 décembre 2026",
+      "t": "Ormuz : un F-16 américain abattu par un tir ami",
+      "q": "Qu'a établi l'enquête préliminaire du commandement central américain sur la perte d'un F-16 près d'Ormuz ?",
+      "a": "Un tir ami d'un autre avion américain",
+      "x": [
+        "Un missile sol-air iranien",
+        "Une panne du moteur",
+        "Une collision avec un drone"
+      ],
+      "r": "Le 4 décembre, un F-16 de l'armée de l'air américaine s'est abîmé en mer près du détroit d'Ormuz ; son pilote, éjecté, a été secouru au large d'Oman grâce à un drone de surface sans équipage. Le 6 décembre, le commandement central américain a reconnu que l'avion avait été visé par erreur par un autre appareil américain, après des menaces de drones et de missiles des Gardiens de la révolution contre les navires et les forces américaines. L'Iran avait nié toute responsabilité.",
+      "o": "Ce tir fratricide rappelle la difficulté d'identifier amis et ennemis dans un ciel saturé de drones et de missiles, tandis que le sauvetage par un bateau sans équipage montre l'arrivée des robots dans toutes les missions.",
+      "c": "La guerre entre les États-Unis et l'Iran a commencé le 28 février 2026 par des frappes américaines et israéliennes. Un cessez-le-feu partiel tient depuis avril, mais Washington maintient un blocus des ports iraniens et frappe les défenses antiaériennes iraniennes quand ses avions sont visés. Les F-16 patrouillent au-dessus du golfe Persique et d'Ormuz. Selon le magazine Air & Space Forces, au moins 80 appareils américains ont été endommagés depuis le début du conflit et plus de 50 drones MQ-9 Reaper perdus ; en avril, l'Iran avait abattu un F-15E. Ce n'est pas le premier tir fratricide : au début de la guerre, trois F-15E avaient été abattus par erreur par un F/A-18 koweïtien. Pour l'éviter, les avions emploient un système d'identification ami-ennemi, l'IFF, qui interroge les appareils détectés, mais la confusion reste possible. En juin, un bateau-drone avait déjà récupéré l'équipage d'un hélicoptère Apache perdu.",
+      "w": "Tir ami",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261206-2",
+      "g": "Semaine du 30 novembre 2026",
+      "y": 2026,
+      "d": "6 décembre 2026",
+      "t": "Riyad : un drone houthi frappe la tour Al-Faisaliah",
+      "q": "Quel gratte-ciel emblématique de Riyad un drone lancé par les Houthis a-t-il touché ?",
+      "a": "La tour Al-Faisaliah",
+      "x": [
+        "Le Kingdom Centre",
+        "La tour Burj Rafal",
+        "La tour Al-Majdoul"
+      ],
+      "r": "Le 6 décembre, un drone houthi a percuté la façade de la tour Al-Faisaliah, l'un des gratte-ciel les plus célèbres de Riyad, sans faire de blessés selon la coalition menée par l'Arabie saoudite. Les Houthis, qui avaient menacé de viser un gratte-ciel emblématique et le siège d'Aramco, présentent l'attaque comme une riposte aux frappes de la coalition sur Sanaa, où un site pétrolier a été visé la veille selon leurs médias. Trois jours plus tôt, une autre frappe avait endommagé un immeuble voisin et blessé quatre personnes.",
+      "o": "Ces frappes sur la capitale saoudienne montrent que la guerre du Yémen, relancée en 2026, déborde sur le Golfe, où la France a des intérêts et des forces, aux Émirats arabes unis comme à Djibouti.",
+      "c": "Inaugurée en 2000 et dessinée par l'architecte britannique Norman Foster, la tour Al-Faisaliah, haute de 267 mètres et coiffée d'une sphère de verre, a été le premier gratte-ciel d'Arabie saoudite ; son complexe réunit bureaux, hôtel et centre commercial. Les Houthis visent le royaume depuis l'intervention au Yémen de la coalition qu'il dirige, en 2015 : en 2019, une attaque qu'ils ont revendiquée contre les installations d'Aramco à Abqaïq avait un temps réduit de moitié la production pétrolière saoudienne. Après la trêve de 2022, les combats ont repris à l'été 2026 et les Houthis ont gagné du terrain jusqu'au détroit de Bab el-Mandeb. En novembre, ils avaient déjà visé à Riyad les sièges du fonds souverain saoudien et d'Aramco. Le secrétaire général du Conseil de coopération du Golfe a dénoncé un acte terroriste qui doit, selon lui, entraîner une réaction internationale immédiate.",
+      "w": "Houthis",
+      "maj": 1
+    },
     {
       "id": "ac-20261123-1",
       "g": "Semaine du 23 novembre 2026",
@@ -167,7 +357,7 @@
         "Celui de président de la Knesset",
         "Celui de vice-Premier ministre"
       ],
-      "r": "Après les législatives du 27 octobre, le bloc de Benyamin Nétanyahou n'a que 53 sièges sur 120, et le président Isaac Herzog a chargé son rival Gadi Eisenkot, ancien chef d'état-major, de former le gouvernement. Le 28 novembre au soir, Nétanyahou lui a proposé un gouvernement d'union avec rotation, dans lequel Eisenkot serait Premier ministre en premier. Les deux hommes se sont rencontrés le lendemain à Tel-Aviv sans conclure : la place du dirigeant d'extrême droite Itamar Ben Gvir et le service militaire des ultraorthodoxes restent les principaux points de désaccord.",
+      "r": "Après les législatives du 27 octobre, le bloc de Benyamin Nétanyahou n'a que 53 sièges sur 120, et le président Isaac Herzog a chargé son rival Gadi Eisenkot, ancien chef d'état-major, de former le gouvernement. Le 28 novembre au soir, Nétanyahou lui a proposé un gouvernement d'union avec rotation, dans lequel Eisenkot serait Premier ministre en premier. Les deux hommes se sont rencontrés le lendemain à Tel-Aviv sans conclure, faute d'accord sur la place du dirigeant d'extrême droite Itamar Ben Gvir et sur le service militaire des ultraorthodoxes ; le 6 décembre, Eisenkot a finalement annoncé un gouvernement sans le Likoud.",
       "o": "Avec la proportionnelle intégrale, aucun parti israélien n'a jamais obtenu seul la majorité : ces tractations diront si Nétanyahou, au pouvoir presque sans interruption depuis 2009, cède la place.",
       "c": "Gadi Eisenkot, chef d'état-major de Tsahal de 2015 à 2019, a siégé comme observateur au cabinet de guerre formé après l'attaque du Hamas du 7 octobre 2023, avant de le quitter en juin 2024 ; l'un de ses fils a été tué à Gaza. Sa liste, Yashar, a obtenu 21 sièges, et son bloc en réunit 48 avec le parti de Naftali Bennett et Yaïr Lapid, les Démocrates de Yaïr Golan et Israël Beytenou d'Avigdor Lieberman. Pour atteindre 61 sièges, il lui faut soit une partie du bloc adverse, Likoud ou partis ultraorthodoxes, soit l'appui des 19 députés arabes, dont Bennett et Lieberman ne veulent pas. Eisenkot et ses alliés réclament une commission d'enquête d'État sur le 7 octobre et la fin des exemptions de service pour les étudiants des écoles talmudiques. Son mandat expire le 6 décembre et il a exclu de demander les 14 jours de prolongation possibles ; il accuse Nétanyahou de faire traîner les discussions pour provoquer de nouvelles élections.",
       "w": "Gadi Eisenkot",
