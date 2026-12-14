@@ -4,42 +4,232 @@
   "titre": "Actualité de la semaine",
   "court": "Actualité",
   "sous": "Les faits de la semaine à connaître pour l'oral",
-  "maj": "2026-12-07",
+  "maj": "2026-12-14",
   "sources": [
     {
-      "t": "Times of Israel, Gadi Eisenkot annonce avoir formé un gouvernement, 6 décembre 2026",
-      "u": "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/"
+      "t": "Élysée, discours pour les 150 ans de l'École de guerre, 10 décembre 2026",
+      "u": "https://www.elysee.fr/front/pdf/elysee-module-27861-fr.pdf"
     },
     {
-      "t": "AFP (La Libre), frappes russes sur Kiev et convocation des ambassadeurs français et britannique, 3 décembre 2026",
-      "u": "https://www.lalibre.be/dernieres-depeches/2026/12/03/ukraine-de-nouvelles-frappes-russes-en-journee-font-cinq-morts-a-kiev-D2BLOIYAKBHEDF34JWBJ52OLCQ/"
+      "t": "IntelliNews, trêves des fêtes en Ukraine et échange de prisonniers, 11 décembre 2026",
+      "u": "https://www.intellinews.com/putin-zelenskiy-back-trumps-holiday-ceasefire-in-ukraine-but-split-over-dates/"
     },
     {
-      "t": "OTAN, réunion des ministres des Affaires étrangères à Bruxelles, 2 décembre 2026",
-      "u": "https://www.nato.int/en/news-and-events/articles/news/2026/12/02/nato-foreign-ministers-address-security-challenges-and-strong-support-for-ukraine"
+      "t": "Al Jazeera, la Knesset investit le gouvernement de Gadi Eisenkot, 10 décembre 2026",
+      "u": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
     },
     {
-      "t": "Brussels Times, premier versement du prêt SAFE à la France, 4 décembre 2026",
-      "u": "https://www.brusselstimes.com/2436653/eu-injects-e2-3b-into-frances-defence-as-first-step-in-e15b-plan"
+      "t": "Euronews, conférence de presse de fin d'année de Vladimir Poutine, 10 décembre 2026",
+      "u": "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference"
     },
     {
-      "t": "20 Minutes (Yahoo Actualités), Dassault vise quatre Rafale par mois, 3 décembre 2026",
-      "u": "https://fr.news.yahoo.com/sport/dassault-cadence-quatre-rafale-mois-162951635.html"
+      "t": "ArianeGroup, étude d'un missile balistique conventionnel commandée par la DGA, 9 décembre 2026",
+      "u": "https://press.ariane.group/frappe-dans-la-profondeur-la-dga-commande-a-arianegroup-letude-de-levee-de-risques-pour-le-developpement-de-missiles-balistiques-conventionnels/?lang=fra"
     },
     {
-      "t": "Reuters (Korea Times), essai chinois d'une arme spatiale contre un missile, 4 décembre 2026",
-      "u": "https://koreatimes.co.kr/world/20261205/china-fired-satellite-weapon-at-missile-in-unprecedented-space-test-sources-say"
+      "t": "The National, le Qatar accuse l'Iran d'avoir frappé un méthanier, 8 décembre 2026",
+      "u": "https://www.thenationalnews.com/news/gulf/2026/12/08/qatar-accuses-iran-of-hitting-lng-tanker-in-gulf/"
     },
     {
-      "t": "AFP (Bourse Direct), manifestations des partisans du Hezbollah au Liban, 6 décembre 2026",
-      "u": "https://www.boursedirect.fr/fr/actualites/categorie/a-la-une/le-president-libanais-avertit-des-consequences-d-une-escalade-apres-les-manifestations-du-hezbollah-afp-58c3c5de62086e25ad9a654462af043985afccfb"
+      "t": "Reuters (Honolulu Star-Advertiser), projet d'ordre du Pentagone en cas de shutdown, 8 décembre 2026",
+      "u": "https://www.staradvertiser.com/2026/12/08/breaking-news/pentagon-eyes-ukraine-aid-halt-troop-cut-if-shutdown-hits/"
     },
     {
-      "t": "CBS News, le F-16 tombé près d'Ormuz victime d'un tir ami, 6 décembre 2026",
-      "u": "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/"
+      "t": "SIPRI, classement des 100 premiers groupes d'armement pour 2025, 7 décembre 2026",
+      "u": "https://www.sipri.org/media/press-release/2026/global-arms-industry-revenues-reach-record-high-85-top-100-arms-companies-report-growth"
     }
   ],
   "faits": [
+    {
+      "id": "ac-20261210-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "10 décembre 2026",
+      "t": "IA et robots : Macron annonce le « cinquième âge de la guerre »",
+      "q": "Selon Emmanuel Macron, qu'est-ce qui ouvre le « cinquième âge de la guerre », après ceux du fer, du feu, du moteur et de l'atome ?",
+      "a": "L'intelligence artificielle et la robotisation",
+      "x": [
+        "La militarisation de l'espace et du cyber",
+        "La prolifération des missiles hypersoniques",
+        "Le retour de la guerre de haute intensité"
+      ],
+      "r": "Le 10 décembre, pour les 150 ans de l'École de guerre, à Paris, Emmanuel Macron a affirmé que l'intelligence artificielle et la robotisation ouvrent un « cinquième âge de la guerre », après ceux du fer, du feu, du moteur et de l'atome. Il a rappelé que le budget des armées a doublé en dix ans, de 32,7 milliards d'euros en 2017 à plus de 63 milliards prévus en 2027, tout en prévenant que « cet effort historique ne sera pas suffisant ». Il demande de généraliser vite l'IA, les drones et les robots en gardant un « contrôle humain approprié », et voit dans Mistral AI « notre meilleur espoir » face aux géants américains et chinois.",
+      "o": "Pour la France, la supériorité militaire se jouera désormais dans la vitesse de décision, la maîtrise des données et la souveraineté technologique européenne, sans renoncer au contrôle humain ni à la dissuasion nucléaire, qui reste selon le président « la clé de voûte » de la défense.",
+      "c": "Fondée en 1876 pour tirer les leçons de la défaite de 1870, l'École supérieure de guerre a formé les officiers promis aux plus hautes responsabilités ; Foch y fut professeur puis commandant, et c'est à son initiative que naquit en 1911 le Centre des hautes études militaires. Son héritière, l'École de guerre, porte ce nom depuis 2011 et accueille chaque année environ 350 officiers français et étrangers ; Emmanuel Macron y avait déjà prononcé, en février 2020, son grand discours sur la dissuasion. Sur l'autonomie des armes, la France suit l'avis rendu en 2021 par son comité d'éthique de la défense : elle refuse les systèmes d'armes létaux pleinement autonomes, mais admet des systèmes intégrant de l'autonomie, qui restent sous commandement humain. Le ministère s'est doté en 2024 d'une agence ministérielle pour l'IA de défense, et le programme Pendragon doit fournir à l'armée de Terre une première unité de robots de combat dès 2027. L'actualisation de la loi de programmation militaire, promulguée en août 2026, a ajouté 36 milliards d'euros aux 413 milliards prévus pour 2024-2030.",
+      "w": "École de guerre",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261211-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "11 décembre 2026",
+      "t": "Ukraine : Trump annonce des trêves au Nouvel An et au Noël orthodoxe",
+      "q": "Pour quelles fêtes Vladimir Poutine a-t-il accepté des trêves en Ukraine, selon Donald Trump ?",
+      "a": "Le Nouvel An et le Noël orthodoxe",
+      "x": [
+        "Le Noël catholique et le Nouvel An",
+        "La Saint-Nicolas et le Noël catholique",
+        "Le Nouvel An et la Pâque orthodoxe"
+      ],
+      "r": "Le 11 décembre, après un appel de 45 minutes avec Vladimir Poutine, Donald Trump a annoncé deux trêves dans la guerre en Ukraine, du 31 décembre au 2 janvier puis du 6 au 8 janvier, pour le Noël orthodoxe ; selon le Kremlin, Vladimir Poutine les a lui-même proposées et elles couvriront toute la ligne de front. Une troisième trêve, du 24 au 26 décembre, demandée par Washington et soutenue par Kiev, reste à l'étude. Les deux camps ont aussi finalisé l'accord sur un échange de 1 702 prisonniers chacun, convenu en novembre à Abou Dhabi et prévu vers les 15 et 16 décembre, que Volodymyr Zelensky présente comme le plus important de la guerre.",
+      "o": "Ces trêves ponctuelles, obtenues dans un tête-à-tête entre Washington et Moscou, montrent que les États-Unis restent le pivot des négociations, mais elles ne règlent rien sur le fond : sort du Donbass, garanties de sécurité pour l'Ukraine et place des Européens.",
+      "c": "Ce ne sont pas les premières trêves de cette guerre : en janvier 2023, Vladimir Poutine avait décrété un cessez-le-feu de 36 heures pour le Noël orthodoxe, rejeté par Kiev, et en 2025 il avait proclamé de courtes trêves pour Pâques puis pour l'anniversaire de la victoire de 1945, chacune suivie d'accusations mutuelles de violations. En mars 2025, après un appel avec Donald Trump, il avait aussi accepté de suspendre pendant 30 jours les frappes contre les infrastructures énergétiques. Depuis 2023, l'Ukraine fête Noël le 25 décembre, et non plus le 7 janvier comme l'Église orthodoxe russe, pour marquer sa rupture avec Moscou : la trêve du 24 au 26 décembre a donc pour elle une portée symbolique. Les échanges de prisonniers sont l'un des rares sujets sur lesquels les deux camps s'entendent régulièrement ; en mai 2025, après des pourparlers à Istanbul, ils avaient échangé 1 000 prisonniers chacun. Selon le directeur de la CIA, John Ratcliffe, le front est aujourd'hui dans une quasi-impasse stratégique.",
+      "w": "Invasion de l'Ukraine par la Russie",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261210-2",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "10 décembre 2026",
+      "t": "Israël : Gadi Eisenkot investi Premier ministre, Nétanyahou écarté",
+      "q": "Qui est nommé ministre de la Défense dans le gouvernement de Gadi Eisenkot ?",
+      "a": "Avigdor Lieberman",
+      "x": [
+        "Yaïr Lapid",
+        "Benny Gantz",
+        "Yaïr Golan"
+      ],
+      "r": "Le 10 décembre, la Knesset a accordé sa confiance au gouvernement de Gadi Eisenkot par 58 voix contre 50, grâce au vote du parti arabe Raam et à l'abstention de la Liste unifiée. L'ancien chef d'état-major devient Premier ministre à la tête d'une coalition minoritaire de 54 députés sur 120, avec Avigdor Lieberman à la Défense et Yaïr Lapid aux Affaires étrangères, et promet une commission d'enquête d'État sur les défaillances du 7 octobre 2023. Benyamin Nétanyahou, qui a gouverné Israël 19 des 30 dernières années, passe dans l'opposition et promet de revenir au pouvoir.",
+      "o": "L'alternance clôt l'ère Nétanyahou sans bouleverser la ligne sécuritaire : Eisenkot refuse un État palestinien et veut empêcher l'Iran d'accéder à l'arme nucléaire, mais il entend restaurer l'image d'Israël auprès des démocraties, notamment européennes, avec une majorité très fragile.",
+      "c": "Né en 1960, Gadi Eisenkot a fait carrière dans la brigade d'infanterie Golani avant de diriger l'armée israélienne de 2015 à 2019. En 2008, alors commandant du front nord, il avait formulé la « doctrine Dahiya », du nom d'un quartier de Beyrouth tenu par le Hezbollah, qui prône une riposte massive contre les zones d'où partent les tirs. Entré en politique en 2022 aux côtés de Benny Gantz, il a siégé comme observateur au cabinet de guerre formé après l'attaque du 7 octobre 2023, puis l'a quitté en juin 2024 ; son fils a été tué à Gaza en décembre 2023. Il a ensuite fondé son propre parti, Yashar. Avigdor Lieberman, chef du parti nationaliste Israël Beytenou, a déjà été ministre de la Défense de 2016 à 2018. Benyamin Nétanyahou reste poursuivi pour corruption, fraude et abus de confiance dans trois affaires, jugées depuis 2020. Pour être investi, un gouvernement israélien n'a besoin que de plus de voix pour que contre, et non de la majorité absolue de 61 députés.",
+      "w": "Gadi Eisenkot",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261210-3",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "10 décembre 2026",
+      "t": "Poutine veut renforcer Kaliningrad et vante son arsenal nucléaire",
+      "q": "Quel objectif immédiat Vladimir Poutine a-t-il fixé en Ukraine lors de sa conférence de presse de fin d'année ?",
+      "a": "Prendre le reste de la région de Donetsk",
+      "x": [
+        "Prendre le reste de la région de Kharkiv",
+        "Prendre le reste de la région de Soumy",
+        "Prendre le reste de la région de Mykolaïv"
+      ],
+      "r": "Le 10 décembre, lors de sa conférence de presse de fin d'année, Vladimir Poutine n'a fixé aucune échéance à la guerre, mais a jugé « inévitable » la prise du reste de la région de Donetsk, qu'il présente comme son objectif immédiat. Il a promis de renforcer la défense de l'enclave de Kaliningrad, où Moscou voudrait porter ses forces d'environ 3 000 à plus de 40 000 hommes selon Volodymyr Zelensky, et a affirmé que l'arsenal nucléaire tactique russe est plusieurs fois supérieur à celui de tous les pays de l'OTAN réunis. Il a aussi mis en doute la capacité de la France à étendre un « parapluie » nucléaire sur l'Europe.",
+      "o": "Entre menace nucléaire et renforcement de Kaliningrad, Moscou cherche à intimider les Européens et à discréditer la « dissuasion avancée » proposée par Paris à ses partenaires, au moment où l'Europe doit penser sa défense face à une Amérique moins prévisible.",
+      "c": "Depuis 2023, Vladimir Poutine réunit chaque décembre sa conférence de presse annuelle et sa « ligne directe » avec les Russes, un exercice de plusieurs heures qui lui sert à fixer ses messages. Ancienne Königsberg, capitale de la Prusse-Orientale, attribuée à l'URSS en 1945 avec le nord de cette province, Kaliningrad est aujourd'hui le centre d'une enclave russe d'environ un million d'habitants, coincée entre la Pologne et la Lituanie, membres de l'OTAN et de l'Union européenne. Elle abrite la flotte russe de la Baltique et des missiles Iskander capables d'emporter une charge nucléaire. Entre l'enclave et la Biélorussie, alliée de Moscou, s'étend la trouée de Suwałki, large d'environ 65 kilomètres, considérée comme l'un des points les plus vulnérables de l'Alliance. Depuis l'adhésion de la Finlande en 2023 et de la Suède en 2024, la Baltique est presque entièrement bordée de pays de l'OTAN. Moscou invoque aussi un prétendu appel entre Emmanuel Macron et Andy Burnham, que Paris et Londres disent fabriqué, pour accuser les Européens de vouloir bloquer l'enclave.",
+      "w": "Oblast de Kaliningrad",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261209-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "9 décembre 2026",
+      "t": "Missile sol-sol conventionnel de 2 500 km : la DGA lance l'étude",
+      "q": "Quelle portée vise le missile balistique conventionnel dont la DGA a confié l'étude à ArianeGroup ?",
+      "a": "Environ 2 500 kilomètres",
+      "x": [
+        "Environ 500 kilomètres",
+        "Environ 1 000 kilomètres",
+        "Environ 6 000 kilomètres"
+      ],
+      "r": "Le 9 décembre, ArianeGroup a annoncé que la Direction générale de l'armement (DGA) lui avait commandé une étude de levée de risques de deux ans pour un missile balistique sol-sol à charge conventionnelle, d'une portée de l'ordre de 2 500 km, destiné à la frappe dans la profondeur. L'étude doit faire mûrir les technologies, fixer l'architecture du missile et préparer une production en série, avant un contrat de réalisation prévu en 2028 et une mise en service visée au milieu des années 2030. Le projet concrétise les « nouvelles options pour gérer conventionnellement l'escalade » annoncées par Emmanuel Macron dans son discours sur la dissuasion du 2 mars 2026.",
+      "o": "Une frappe conventionnelle à très longue portée comblerait le vide entre les missiles de croisière et l'arme nucléaire : elle offrirait une riposte crédible sans franchir le seuil nucléaire face aux missiles russes de portée intermédiaire, et pourrait nourrir un projet de l'Europe de la défense.",
+      "c": "Depuis l'abandon, décidé en 1996, des missiles du plateau d'Albion et des missiles Hadès, tous nucléaires, la France ne dispose plus de missiles sol-sol à longue portée. Sa frappe conventionnelle dans la profondeur repose sur des missiles de croisière : le SCALP, tiré par les Rafale, et le missile de croisière naval, d'une portée de l'ordre de 1 000 km, lancé par les frégates multimissions et les sous-marins de la classe Suffren. Le traité FNI de 1987 interdisait aux États-Unis et à l'URSS les missiles terrestres de 500 à 5 500 km ; Washington l'a quitté en 2019 en accusant Moscou de le violer, et la Russie a tiré en novembre 2024 sur Dnipro son missile balistique de portée intermédiaire Orechnik. En juillet 2024, la France, l'Allemagne, l'Italie et la Pologne ont lancé l'initiative européenne ELSA pour développer des capacités de frappe à longue portée. Maître d'œuvre du missile stratégique M51 des sous-marins nucléaires, ArianeGroup propose pour ce besoin sa famille de missiles B-Strike. Le Sénat préconise plutôt un missile d'environ 1 000 km.",
+      "w": "Traité sur les forces nucléaires à portée intermédiaire",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261208-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "8 décembre 2026",
+      "t": "Golfe : le Qatar accuse l'Iran d'avoir frappé l'un de ses méthaniers",
+      "q": "Quel type de navire qatari Doha accuse-t-il l'Iran d'avoir frappé dans le Golfe le 7 décembre ?",
+      "a": "Un méthanier",
+      "x": [
+        "Un pétrolier",
+        "Une frégate",
+        "Un porte-conteneurs"
+      ],
+      "r": "Le 7 décembre, le méthanier Umm Slal, de la compagnie qatarie Nakilat, a été touché dans le Golfe par un objet non identifié : l'équipage est indemne, mais un incendie s'est déclaré à bord. Le lendemain, le ministère qatari des Affaires étrangères a accusé l'Iran, dénoncé une « grave escalade » qui menace la sécurité maritime et l'approvisionnement mondial en énergie, et affirmé que Doha se réservait le droit de prendre les mesures nécessaires. Le Qatar, souvent médiateur dans la région, met ainsi directement en cause Téhéran, alors que les attaques contre les navires se poursuivent autour du détroit d'Ormuz.",
+      "o": "Viser un méthanier qatari, c'est menacer l'un des premiers exportateurs mondiaux de gaz et la liberté de navigation dans le détroit d'Ormuz, enjeu vital pour l'économie mondiale comme pour la France, présente militairement aux Émirats arabes unis et liée au Qatar par un accord de défense.",
+      "c": "Le Qatar partage avec l'Iran le plus grand gisement de gaz du monde, appelé North Dome côté qatari et South Pars côté iranien. Il en tire sa richesse : en 2025, il était le deuxième exportateur mondial de gaz naturel liquéfié, derrière les États-Unis, avec des méthaniers chargés au complexe de Ras Laffan. Des frappes iraniennes ont endommagé ce site en mars 2026, au début de la guerre déclenchée le 28 février par les États-Unis et Israël contre l'Iran, et deux unités de liquéfaction, soit environ 17 % des capacités d'exportation, ne devraient pas redémarrer avant mi-2029. L'émirat abrite aussi Al-Udeid, la plus grande base américaine du Moyen-Orient, déjà visée par des missiles iraniens en juin 2025. Client de la France, qui lui a vendu 36 Rafale, il voit ses méthaniers emprunter le détroit d'Ormuz, où passe environ un cinquième du pétrole consommé dans le monde. En 2020, la France avait pris la tête d'une mission européenne de surveillance maritime dans ce détroit, EMASoH, dont le volet militaire, l'opération Agénor, était commandé depuis sa base navale d'Abou Dhabi.",
+      "w": "Crise du détroit d'Ormuz (2026)",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261212-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "12 décembre 2026",
+      "t": "Shutdown évité après la menace d'un retrait américain d'Europe",
+      "q": "Que prévoyait, selon Reuters, un projet d'ordre du Pentagone en cas de shutdown ?",
+      "a": "Suspendre le soutien à l'Ukraine et retirer des forces d'Europe",
+      "x": [
+        "Quitter l'OTAN et fermer les bases américaines en Europe",
+        "Lever les sanctions contre la Russie et contre l'Iran",
+        "Déployer la Garde nationale dans toutes les grandes villes"
+      ],
+      "r": "Le 7 décembre, Donald Trump a averti qu'un shutdown, l'arrêt faute de budget d'une partie de l'administration fédérale, obligerait à retirer des troupes d'Europe, d'Asie et d'Afrique ; selon Reuters, un projet d'ordre du secrétaire à la Défense Pete Hegseth prévoyait alors de suspendre tout soutien à l'Ukraine et d'engager un retrait des forces américaines d'Europe. Le Congrès a finalement voté une loi de finances temporaire, adoptée au Sénat par 82 voix contre 14 le 11 décembre et signée par Donald Trump le 12, qui finance l'essentiel de l'administration fédérale jusqu'au 19 mars 2027. Le différend sur la guerre contre l'Iran, que les démocrates voulaient encadrer, n'est que reporté.",
+      "o": "L'épisode montre que la présence militaire américaine en Europe et l'aide à l'Ukraine sont devenues des monnaies d'échange de la vie politique américaine, ce qui nourrit le plaidoyer français pour l'autonomie stratégique européenne.",
+      "c": "Aux États-Unis, l'administration fédérale ne peut dépenser qu'en vertu de lois de crédits votées par le Congrès pour chaque exercice budgétaire, qui commence le 1er octobre. Faute de loi, même temporaire, les services jugés non essentiels s'arrêtent et des centaines de milliers d'agents fédéraux sont mis au chômage technique : c'est le shutdown. En 2025, un shutdown de toute l'administration a duré 43 jours, du 1er octobre au 12 novembre ; en 2026, l'arrêt du seul ministère de la Sécurité intérieure, commencé le 14 février, a battu ce record de durée. Environ 80 000 militaires américains sont stationnés en Europe ; la loi annuelle sur la défense pour 2026 interdit de descendre durablement sous 76 000 sans évaluations transmises au Congrès. En mai 2026, Washington avait déjà annoncé le retrait d'environ 5 000 soldats d'Allemagne. Donald Trump n'autorise plus de nouvelle aide militaire financée par les États-Unis : les Européens paient les armes américaines livrées à Kiev, notamment grâce au mécanisme PURL de l'OTAN.",
+      "w": "Arrêt des activités gouvernementales aux États-Unis",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261207-1",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "7 décembre 2026",
+      "t": "SIPRI : ventes record de 766 milliards de dollars pour l'armement",
+      "q": "Quel groupe français est le mieux classé parmi les 100 premiers producteurs d'armes recensés par le SIPRI pour 2025 ?",
+      "a": "Thales",
+      "x": [
+        "Safran",
+        "Dassault Aviation",
+        "Naval Group"
+      ],
+      "r": "Le 7 décembre, l'Institut international de recherche sur la paix de Stockholm (SIPRI) a publié son classement des 100 premiers groupes d'armement : leurs ventes d'armes et de services militaires ont atteint le record de 766 milliards de dollars en 2025, en hausse de 7,7 %, et 85 d'entre eux ont progressé. Les 27 groupes européens, hors Russie, ont tous augmenté leurs ventes, de 13 % au total, contre 3,6 % pour les 38 groupes américains, dont la part tombe à 46 %, un plus bas historique. Quatre groupes français y figurent, Thales au 14e rang, puis Safran, Dassault Aviation et Naval Group, avec 30,7 milliards de dollars au total, en hausse de 11 %.",
+      "o": "Ces chiffres traduisent l'entrée de l'Europe dans l'« économie de guerre » réclamée par Emmanuel Macron dès 2022 : la guerre en Ukraine et le réarmement font croître les industriels européens, mais leur production reste dispersée face aux géants américains.",
+      "c": "Créé en 1966 par le Parlement suédois, le SIPRI est un institut indépendant qui publie chaque année les dépenses militaires des États, les transferts d'armes et ce classement des industriels. En tête figurent les américains Lockheed Martin et RTX, devant le russe Rostec, dont les ventes progressent de 24 % ; les huit groupes chinois n'augmentent que de 3,2 %. Deux nouveaux venus américains, Anduril et Palantir, spécialistes des drones, des logiciels et de l'intelligence artificielle, entrent au classement. Airbus, MBDA et KNDS, dont le capital est partagé entre plusieurs pays, sont classés comme transeuropéens. Côté français, Thales a doublé entre 2023 et 2025 sa production de munitions de 120 mm et de missiles légers multirôles, et Safran a augmenté de 30 % celle de ses bombes guidées en 2025, sous l'effet de la demande ukrainienne. En juin 2022, Emmanuel Macron avait appelé l'industrie de défense à entrer en « économie de guerre ». La France est le deuxième exportateur d'armes au monde, derrière les États-Unis.",
+      "w": "Institut international de recherche sur la paix de Stockholm",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261207-2",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "7 décembre 2026",
+      "t": "Droit de la guerre : 133 États adoptent une déclaration en Jordanie",
+      "q": "À quoi s'engagent notamment les 133 États signataires de la déclaration adoptée en Jordanie le 7 décembre ?",
+      "a": "Revoir leur soutien aux belligérants selon leur respect du droit",
+      "x": [
+        "Interdire toutes les armes autonomes avant la fin de 2030",
+        "Créer un tribunal pénal international spécial pour Gaza",
+        "Supprimer le droit de veto au Conseil de sécurité de l'ONU"
+      ],
+      "r": "Le 7 décembre, au bord de la mer Morte, en Jordanie, 133 États représentant plus de 80 % de la population mondiale ont adopté la Déclaration sur la préservation de l'humanité dans la guerre. Ils s'engagent à mieux appliquer le droit international humanitaire, à combattre l'impunité, à revoir leur soutien aux belligérants selon leur respect de ce droit et à garder l'emploi militaire de l'intelligence artificielle sous contrôle humain. Israël et la Birmanie ne l'ont pas signée, et le secrétaire général de l'ONU, António Guterres, a mis en garde contre une offensive généralisée contre le droit humanitaire.",
+      "o": "Face aux violations massives du droit des conflits armés, de Gaza à l'Ukraine, la France, cofondatrice de l'initiative, défend un multilatéralisme fondé sur le droit, cohérent avec sa doctrine d'un contrôle humain sur les armes dotées d'intelligence artificielle.",
+      "c": "Le droit international humanitaire, ou droit des conflits armés, est né de l'action du Suisse Henry Dunant, témoin du carnage de Solferino en 1859 : elle a conduit à la création du Comité international de la Croix-Rouge et à la première convention de Genève, en 1864. Ses règles principales figurent aujourd'hui dans les quatre conventions de Genève de 1949, ratifiées par tous les États, et dans leurs protocoles additionnels de 1977 : distinguer combattants et civils, ne pas causer de pertes civiles excessives, protéger les blessés, les prisonniers et les secouristes. En septembre 2024, pour les 75 ans de ces conventions, le Brésil, la Chine, la France, la Jordanie, le Kazakhstan et l'Afrique du Sud ont lancé avec le CICR une initiative mondiale pour raviver l'engagement politique en faveur de ce droit, qui a débouché sur la conférence de Jordanie. Une déclaration politique n'est pas un traité : elle ne crée pas d'obligation juridique nouvelle, mais engage ses signataires devant leurs pairs.",
+      "w": "Droit international humanitaire",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261208-2",
+      "g": "Semaine du 7 décembre 2026",
+      "y": 2026,
+      "d": "8 décembre 2026",
+      "t": "Allemagne : l'AfD prend pour la première fois la tête d'un Land",
+      "q": "Dans quel Land allemand l'AfD dirige-t-elle désormais le gouvernement, une première pour l'extrême droite depuis 1945 ?",
+      "a": "La Saxe-Anhalt",
+      "x": [
+        "La Thuringe",
+        "La Saxe",
+        "Le Brandebourg"
+      ],
+      "r": "Le 8 décembre, le Parlement de Saxe-Anhalt a élu ministre-président Ulrich Siegmund, 36 ans, au second tour, par 44 voix sur 83, alors que son parti, l'Alternative pour l'Allemagne (AfD), n'y compte que 39 députés : au moins cinq élus d'autres partis ont donc voté pour lui, à bulletin secret. C'est la première fois depuis l'époque nazie qu'un parti d'extrême droite dirige un Land allemand. Le chancelier Friedrich Merz y voit un « tournant profond » pour le pays, tout en assurant que les institutions sont vigilantes et capables de se défendre.",
+      "o": "La victoire de l'AfD dans un Land de l'ex-RDA fragilise le « pare-feu » dressé par les partis allemands contre l'extrême droite et inquiète les partenaires de Berlin, acteur central de la défense européenne et du soutien à l'Ukraine.",
+      "c": "Fondée en 2013 contre l'euro, l'AfD s'est ensuite concentrée sur le rejet de l'immigration, surtout après la crise migratoire de 2015. Elle est arrivée deuxième aux élections fédérales de février 2025, avec 20,8 % des voix, et avait déjà remporté en 2024 l'élection régionale de Thuringe, sans pouvoir gouverner faute d'alliés. Les autres partis maintiennent en effet un « pare-feu » qui exclut toute coopération avec elle. Le renseignement intérieur allemand la soupçonne d'extrémisme, et sa branche de Saxe-Anhalt est classée comme extrémiste de droite par l'office régional de protection de la Constitution. Dans ce Land de l'ex-RDA d'environ deux millions d'habitants, dont la capitale est Magdebourg, l'AfD a obtenu 43,8 % des voix le 6 septembre 2026, sans majorité absolue. Les Länder sont compétents pour l'école, la police ou la culture, et participent à la législation fédérale par le Bundesrat, où la Saxe-Anhalt dispose de quatre voix.",
+      "w": "Alternative pour l'Allemagne",
+      "maj": 1
+    },
     {
       "id": "ac-20261206-1",
       "g": "Semaine du 30 novembre 2026",
@@ -53,7 +243,7 @@
         "Des députés ultraorthodoxes",
         "Des députés d'extrême droite"
       ],
-      "r": "Le 6 décembre, moins de trois heures avant l'expiration de son mandat, l'ancien chef d'état-major Gadi Eisenkot a annoncé au président Isaac Herzog qu'il avait formé un gouvernement. Celui-ci ne compte que 47 députés sur 120 : il devra obtenir sous sept jours la confiance de la Knesset grâce aux voix du parti arabe Raam et, si nécessaire, de la Liste unifiée, qui réunissent ensemble 19 élus. Le Likoud l'accuse de s'allier à des soutiens du terrorisme, et Benyamin Nétanyahou promet de se battre.",
+      "r": "Le 6 décembre, moins de trois heures avant l'expiration de son mandat, l'ancien chef d'état-major Gadi Eisenkot a annoncé au président Isaac Herzog qu'il avait formé un gouvernement. Celui-ci ne comptait alors que 47 députés sur 120 et devait obtenir sous sept jours la confiance de la Knesset grâce aux voix du parti arabe Raam et, si nécessaire, de la Liste unifiée, qui réunissent ensemble 19 élus. Le Likoud l'accusait de s'allier à des soutiens du terrorisme, mais la Knesset lui a accordé sa confiance le 10 décembre, par 58 voix contre 50.",
       "o": "La fin probable de l'ère Nétanyahou, au pouvoir presque sans interruption depuis 2009, ouvre une alternance, mais Eisenkot partage l'essentiel de sa fermeté en matière de sécurité, et un gouvernement minoritaire aura une marge étroite pour les choix de guerre et de paix.",
       "c": "En Israël, les 120 députés de la Knesset sont élus à la proportionnelle intégrale, si bien que tout gouvernement repose sur une coalition. Après les législatives du 27 octobre, le président avait confié la formation du gouvernement à Eisenkot, chef du parti Yashar, dont le bloc compte 48 sièges contre 53 pour le camp de Nétanyahou. Début décembre, Naftali Bennett a tenté de lui imposer ses conditions, mais les six députés élus avec lui ont rallié Eisenkot. Celui-ci présente son équipe comme un « gouvernement d'urgence » qu'il veut élargir ensuite, notamment aux ultraorthodoxes de Judaïsme unifié de la Torah ; à défaut, il évoque de nouvelles élections. Le précédent existe : en 2021, Raam, mené par Mansour Abbas, était devenu le premier parti arabe indépendant à entrer dans une coalition, celle de Naftali Bennett et Yaïr Lapid, qui avait écarté Nétanyahou du pouvoir pendant un an et demi.",
       "w": "Knesset",
@@ -186,7 +376,7 @@
         "Le Conseil constitutionnel",
         "Le Tribunal spécial pour le Liban"
       ],
-      "r": "Le 1er décembre, le gouvernement libanais a renvoyé devant le Conseil de justice, juridiction des atteintes à la sûreté de l'État dont les décisions sont sans appel, l'affaire de treize personnes accusées d'avoir transporté pour le Hezbollah des explosifs saisis le 5 octobre à Dahr el-Baïdar. Les deux ministres du Hezbollah ont quitté la séance, et ses partisans ont bloqué pendant six jours des routes de Beyrouth, dont l'autoroute de l'aéroport ; selon le gouvernement, les heurts ont blessé plus de 80 membres des forces de sécurité. Le président Joseph Aoun a averti que défier l'État ne ferait que nuire au pays.",
+      "r": "Le 1er décembre, le gouvernement libanais a renvoyé devant le Conseil de justice, juridiction des atteintes à la sûreté de l'État dont les décisions sont sans appel, l'affaire de treize personnes accusées d'avoir transporté pour le Hezbollah des explosifs saisis le 5 octobre à Dahr el-Baïdar. Les deux ministres du Hezbollah ont quitté la séance, et ses partisans multiplient depuis les blocages de routes à Beyrouth, dont celle de l'aéroport : le 12 décembre, le mouvement en était à son douzième jour, et les heurts avaient déjà blessé plus de 115 militaires le 7 décembre, selon le gouvernement. Le président Joseph Aoun, qui a signé le 8 décembre le décret de renvoi, et le Premier ministre Nawaf Salam refusent de revenir sur leur décision.",
       "o": "L'affaire met à l'épreuve le monopole de l'État sur la force armée, cœur du désarmement du Hezbollah prévu par l'accord-cadre négocié sous l'égide des États-Unis après la guerre de 2026.",
       "c": "Le Conseil de justice est une juridiction d'exception réservée aux affaires les plus graves pour la sûreté de l'État : le gouvernement l'avait par exemple saisi de l'explosion du port de Beyrouth en 2020. Le Hezbollah, seule milice à avoir gardé ses armes après la guerre civile au nom de la résistance à Israël, sort affaibli de deux guerres : celle de 2024, où son chef Hassan Nasrallah a été tué, puis celle de 2026, dans laquelle il est entré le 2 mars en attaquant Israël en soutien à l'Iran. Après le cessez-le-feu de juin, un accord-cadre conclu sous médiation américaine prévoit son désarmement et le retrait israélien de la bande frontalière occupée au sud. Élu en janvier 2025, le président Joseph Aoun, ancien commandant de l'armée, et le Premier ministre Nawaf Salam veulent rendre à l'État le monopole des armes. Le mouvement, dirigé par Naïm Qassem, refuse de les rendre et accuse le gouvernement de servir Israël sur ordre de Washington.",
       "w": "Hezbollah",
@@ -281,7 +471,7 @@
         "Le pacte sur la migration et l'asile",
         "Le plan de réarmement ReArm Europe"
       ],
-      "r": "Réunis en sommet extraordinaire à Bruxelles le 26 novembre, les chefs d'État et de gouvernement des Vingt-Sept se sont séparés dans la nuit sans accord sur le cadre financier pluriannuel 2028-2034, ni sur le nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027. Selon le président du Conseil européen António Costa, 24 États sont favorables à ce prêt, mais la Hongrie, la Slovaquie et la République tchèque refusent de s'y associer. Le chancelier allemand Friedrich Merz lie son accord sur le budget à une participation de tous au financement de Kiev, et les discussions reprendront en décembre, lors du prochain Conseil européen.",
+      "r": "Réunis en sommet extraordinaire à Bruxelles le 26 novembre, les chefs d'État et de gouvernement des Vingt-Sept se sont séparés dans la nuit sans accord sur le cadre financier pluriannuel 2028-2034, ni sur le nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027. Selon le président du Conseil européen António Costa, 24 États sont favorables à ce prêt, mais la Hongrie, la Slovaquie et la République tchèque refusent de s'y associer. Le chancelier allemand Friedrich Merz lie son accord sur le budget à une participation de tous au financement de Kiev ; prévues au Conseil européen de décembre, les discussions ont été reportées le 10 décembre à la seconde quinzaine de janvier, le gouvernement espagnol sortant refusant de s'engager avant l'arrivée de son successeur.",
       "o": "Faute de budget commun et de financement assuré pour l'Ukraine, l'Union bute sur la règle de l'unanimité au moment même où elle veut s'affirmer comme une puissance de défense.",
       "c": "Le cadre financier pluriannuel fixe pour sept ans les plafonds de dépenses de l'Union : il doit être adopté à l'unanimité des États, puis approuvé par le Parlement européen. En juillet 2025, la Commission avait proposé près de 2 000 milliards d'euros pour 2028-2034, avec un fonds européen pour la compétitivité ouvert à la défense et à l'espace, mais aussi un regroupement des aides agricoles et régionales contesté par la France et par les agriculteurs. Pour 2027, l'Ukraine aurait besoin d'environ 70 milliards d'euros selon la Commission, et d'au moins 115 milliards selon Volodymyr Zelensky. En décembre 2025, la Hongrie, la Slovaquie et la République tchèque avaient été dispensées de contribuer au prêt de 90 milliards : Friedrich Merz refuse de répéter ce compromis et menace de bloquer le budget si les Vingt-Sept ne partagent pas tous l'effort. Robert Fico propose plutôt une aide slovaque en nature, comme du carburant ou du matériel de déminage.",
       "w": "Budget de l'Union européenne",
@@ -490,7 +680,7 @@
         "Si la guerre s'arrête avant 2028",
         "Si sa croissance dépasse 3 % par an"
       ],
-      "r": "Le 18 novembre, la présidente de la Commission européenne Ursula von der Leyen a proposé un nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027, financé par un emprunt commun garanti par le budget de l'Union. Il s'ajouterait au prêt de 90 milliards décidé en décembre 2025 et ne serait remboursé que si la Russie verse des réparations ; à défaut, l'Union se réserve d'utiliser les avoirs russes gelés. La Hongrie, la Slovaquie et la République tchèque refusant de s'y associer, le sommet extraordinaire des 26 et 27 novembre ne l'a pas adopté, et la décision est renvoyée au Conseil européen de décembre.",
+      "r": "Le 18 novembre, la présidente de la Commission européenne Ursula von der Leyen a proposé un nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027, financé par un emprunt commun garanti par le budget de l'Union. Il s'ajouterait au prêt de 90 milliards décidé en décembre 2025 et ne serait remboursé que si la Russie verse des réparations ; à défaut, l'Union se réserve d'utiliser les avoirs russes gelés. La Hongrie, la Slovaquie et la République tchèque refusant de s'y associer, le sommet extraordinaire des 26 et 27 novembre ne l'a pas adopté, et la décision, d'abord attendue au Conseil européen de décembre, a glissé à janvier avec les négociations sur le budget de l'Union.",
       "o": "Financer l'effort de guerre ukrainien par une dette commune, comme le plan de relance de 2020, fait de l'Union européenne un acteur de sa propre sécurité.",
       "c": "L'Ukraine consacre l'essentiel de ses recettes à la guerre et dépend de ses alliés pour payer salaires, retraites et armes : son besoin de financement pour 2027 est estimé à environ 70 milliards d'euros, dont ce prêt couvrirait les deux tiers, le reste étant attendu du Royaume-Uni, de la Norvège, du Canada ou du Japon. Environ 25 milliards iraient aux besoins militaires, en particulier aux drones. En décembre 2025, les Vingt-Sept n'avaient pas réussi à s'entendre sur un « prêt de réparations » financé par les quelque 210 milliards d'euros d'avoirs russes gelés dans l'Union, surtout chez Euroclear en Belgique, et avaient choisi un emprunt commun, dont la Hongrie, la Slovaquie et la République tchèque s'étaient tenues à l'écart.",
       "w": "Euroclear",
@@ -608,158 +798,6 @@
       "o": "Une négociation entre les trois grandes puissances nucléaires, sans les Européens, ravive la crainte d'un partage du monde en zones d'influence.",
       "c": "Créée en 1989, la Coopération économique pour l'Asie-Pacifique (APEC) réunit 21 économies du pourtour du Pacifique, dont les États-Unis, la Chine, la Russie et le Japon ; Taïwan y siège sous le nom de « Taipei chinois ». La Chine présidait le forum en 2026 et avait choisi Shenzhen, l'une des premières zones économiques spéciales ouvertes par Deng Xiaoping en 1980 et symbole de son essor industriel. La formule de « nouveau Yalta » renvoie à la conférence de février 1945 où Roosevelt, Churchill et Staline avaient préparé l'après-guerre : elle reste, surtout en Europe centrale, le symbole d'un partage du continent entre grandes puissances, décidé sans les peuples concernés.",
       "w": "Conférence de Yalta",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261113-2",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "13 novembre 2026",
-      "t": "Zelensky : Washington évoque l'OTAN en échange du Donbass",
-      "q": "Selon Volodymyr Zelensky, qu'ont évoqué les États-Unis en échange d'un retrait ukrainien du Donbass ?",
-      "a": "Une adhésion de l'Ukraine à l'OTAN",
-      "x": [
-        "Une adhésion rapide à l'Union européenne",
-        "Le retour de la Crimée à l'Ukraine",
-        "Le déploiement de soldats américains"
-      ],
-      "r": "Le 13 novembre, Volodymyr Zelensky a déclaré que les États-Unis avaient, pour la première fois, évoqué une adhésion de l'Ukraine à l'OTAN si elle se retirait des parties du Donbass qu'elle contrôle encore. Il répond que les Ukrainiens auraient le dernier mot, sans reconnaître les territoires occupés comme russes, et réclame des garanties comparables à l'article 5. Washington exclut d'envoyer des soldats américains en Ukraine.",
-      "o": "Toute paix durable en Ukraine dépendra de garanties de sécurité crédibles : c'est tout l'enjeu de l'article 5 du traité de l'Atlantique Nord.",
-      "c": "Le sommet de l'OTAN de Bucarest avait promis en 2008 que l'Ukraine et la Géorgie deviendraient membres, sans calendrier. Kiev a déposé une demande d'adhésion accélérée le 30 septembre 2022, le jour où Moscou annonçait l'annexion de quatre régions ukrainiennes, mais l'administration Trump avait jusqu'ici écarté cette perspective. L'article 5 du traité de Washington de 1949 prévoit qu'une attaque contre un allié est une attaque contre tous, chacun restant libre des moyens de sa réponse ; il n'a été invoqué qu'une fois, après les attentats du 11 septembre 2001. Le Donbass, bassin minier et industriel formé des régions de Donetsk et de Louhansk, est en guerre depuis 2014 ; la Russie contrôle la quasi-totalité de Louhansk et la majeure partie de Donetsk.",
-      "w": "Traité de l'Atlantique nord",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261112-1",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "12 novembre 2026",
-      "t": "Sommet de la Communauté politique européenne à Dublin",
-      "q": "Quelle enceinte, créée en 2022 après l'invasion de l'Ukraine, a réuni plus de 40 dirigeants européens à Dublin ?",
-      "a": "La Communauté politique européenne",
-      "x": [
-        "Le Conseil de l'Europe",
-        "Le Conseil européen",
-        "L'Union de l'Europe occidentale"
-      ],
-      "r": "Le 12 novembre, plus de 40 dirigeants européens se sont retrouvés à Dublin pour le neuvième sommet de la Communauté politique européenne, créée en 2022 sur une idée d'Emmanuel Macron. Les débats ont porté sur la sécurité du continent, les attaques hybrides et la place des Européens dans les négociations sur l'Ukraine. L'émissaire américain Steve Witkoff a affirmé que Vladimir Poutine acceptait que des représentants européens rejoignent la prochaine série de pourparlers, ce que le Kremlin a contesté quelques jours plus tard.",
-      "o": "Les Européens refusent d'être spectateurs d'un règlement négocié entre Washington et Moscou : c'est l'enjeu de l'autonomie stratégique européenne.",
-      "c": "Proposée par Emmanuel Macron en mai 2022, la Communauté politique européenne a tenu son premier sommet à Prague en octobre 2022. Elle rassemble près de cinquante États du continent, membres ou non de l'Union européenne, comme le Royaume-Uni, la Norvège, la Suisse, la Turquie ou l'Ukraine, mais exclut la Russie et la Biélorussie. Sans traité ni secrétariat, c'est un forum de dialogue qui se réunit deux fois par an, tour à tour dans un pays de l'Union et hors de l'Union, sur la sécurité, l'énergie ou les migrations. Les attaques hybrides au cœur des débats de Dublin désignent les sabotages, cyberattaques, survols de drones et campagnes de désinformation attribués à la Russie, qui restent sous le seuil d'une agression armée.",
-      "w": "Communauté politique européenne",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261111-2",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "11 novembre 2026",
-      "t": "Dernier 11-Novembre d'Emmanuel Macron, 108 ans après l'armistice",
-      "q": "Quelle fondation Emmanuel Macron a-t-il annoncée pour le monde combattant lors du 11-Novembre ?",
-      "a": "La Fondation du Bleuet de France",
-      "x": [
-        "La Fondation de la France libre",
-        "La Fondation des Invalides",
-        "La Fondation du Souvenir français"
-      ],
-      "r": "Le 11 novembre, Emmanuel Macron a présidé à l'Arc de Triomphe la commémoration du 108e anniversaire de l'armistice de 1918, la dernière de son mandat. Il a annoncé plusieurs mesures pour le monde combattant : un Conseil du monde combattant dès janvier, la création d'une Fondation du Bleuet de France et une place pour la mémoire du 11-Novembre dans toutes les écoles, grâce aux classes de défense et de cohésion nationale.",
-      "o": "La mémoire combattante entretient le lien entre l'armée et la nation, l'un des piliers de la résilience face aux menaces actuelles.",
-      "c": "L'armistice a été signé le 11 novembre 1918 vers 5 h 15, dans le wagon du maréchal Foch à Rethondes, en forêt de Compiègne, et les combats ont cessé à 11 heures ; la guerre avait coûté la vie à environ 1,4 million de soldats français. Jour férié depuis 1922, le 11-Novembre rend hommage depuis une loi de 2012 à tous les morts pour la France, y compris ceux des opérations extérieures. Le Bleuet de France est né en 1916 dans un atelier de l'Institution nationale des Invalides où travaillaient des soldats blessés ; on achète ce petit insigne le 11 novembre et le 8 mai au profit des anciens combattants, des victimes de guerre et des pupilles de la Nation. C'était le dernier 11-Novembre d'Emmanuel Macron, dont le second mandat s'achève au printemps 2027.",
-      "w": "Bleuet de France",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261112-2",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "12 novembre 2026",
-      "t": "La France crée à Rennes un centre international d'IA de défense",
-      "q": "Dans quelle ville la France installe-t-elle un centre international consacré à l'intelligence artificielle de défense ?",
-      "a": "Rennes",
-      "x": [
-        "Toulouse",
-        "Bordeaux",
-        "Brest"
-      ],
-      "r": "Le 12 novembre, le ministère des Armées a présenté l'International Center for Artificial Intelligence in Defence (ICAID), installé à Rennes et lancé avec plusieurs pays partenaires. À la différence de l'Agence ministérielle de l'intelligence artificielle de défense (AMIAD), il ne produira pas d'outils, mais des référentiels communs, notamment sur la fiabilité des algorithmes. Il démarre avec 34 personnes, dont 17 Français, et pourrait plus tard être reconnu par l'OTAN.",
-      "o": "Maîtriser l'intelligence artificielle de défense est un enjeu de souveraineté et d'interopérabilité entre alliés, comme le cyber, dont Rennes est déjà un pôle.",
-      "c": "Créée en 2024, l'Agence ministérielle de l'intelligence artificielle de défense (AMIAD) développe pour les armées des outils d'IA, par exemple pour analyser des images ou des signaux. Le nouveau centre a une autre mission : établir avec les alliés des règles et des méthodes communes pour tester, certifier et employer l'IA militaire de façon fiable et responsable, dans l'esprit des sommets internationaux sur l'IA, dont celui de Paris en février 2025. Rennes a été choisie parce que la métropole est déjà le premier pôle français de cyberdéfense, avec la DGA Maîtrise de l'information à Bruz, des unités cyber des armées et le salon European Cyber Week. Une reconnaissance par l'OTAN pourrait en faire l'un de ses centres d'excellence, comme celui de Tallinn consacré à la cyberdéfense.",
-      "w": "Intelligence artificielle militaire",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261113-3",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "13 novembre 2026",
-      "t": "Taïwan révèle une vaste mobilisation navale chinoise non annoncée",
-      "q": "Selon Taïwan, combien de navires chinois ont été massés à un moment, début novembre, dans le Pacifique occidental ?",
-      "a": "Plus de 100",
-      "x": [
-        "Une vingtaine",
-        "Une cinquantaine",
-        "Plus de 300"
-      ],
-      "r": "Le 13 novembre, des responsables taïwanais ont révélé que la marine et les garde-côtes chinois avaient massé à un moment plus de 100 navires début novembre, autour de Taïwan et dans le Pacifique occidental, sans aucune annonce. Le dispositif, avec le groupe aéronaval du porte-avions Liaoning, dépasse celui des manœuvres « Justice Mission 2025 ». Taipei y voit une « intimidation silencieuse » avant le sommet de l'APEC à Shenzhen, où Xi Jinping a reçu Donald Trump les 18 et 19 novembre.",
-      "o": "Ces démonstrations de force non annoncées relèvent de la zone grise : faire pression sans franchir le seuil de la guerre.",
-      "c": "Depuis l'élection de Lai Ching-te à la présidence taïwanaise en 2024, Pékin multiplie les grandes manœuvres autour de l'île, comme « Joint Sword » en 2024, « Strait Thunder » en avril 2025 et « Justice Mission 2025 » fin décembre 2025, qui simulent un blocus. Le Liaoning, ancien porte-avions soviétique racheté à l'Ukraine et mis en service en 2012, est le premier des trois porte-avions chinois, avec le Shandong et le Fujian. Xi Jinping aurait demandé à l'Armée populaire de libération d'être capable de prendre Taïwan d'ici 2027, année du centenaire de l'armée chinoise, et le président Lai veut des forces prêtes à cette date. La zone grise désigne ces actions de pression, ni paix ni guerre, qui usent l'adversaire sans franchir le seuil du conflit ouvert.",
-      "w": "Relations entre la Chine et Taïwan",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261113-4",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "13 novembre 2026",
-      "t": "Le Qatar et la Turquie signent un accord de défense mutuelle",
-      "q": "Avec quel pays le Qatar a-t-il signé un accord de défense mutuelle, sur fond de guerre contre l'Iran ?",
-      "a": "La Turquie",
-      "x": [
-        "L'Arabie saoudite",
-        "Le Pakistan",
-        "L'Égypte"
-      ],
-      "r": "Le 13 novembre à Istanbul, après une rencontre entre Recep Tayyip Erdogan et l'émir Tamim ben Hamad Al Thani, la Turquie et le Qatar ont signé un accord de défense mutuelle. Depuis la guerre lancée le 28 février 2026 par les États-Unis et Israël contre l'Iran, les monarchies du Golfe cherchent à multiplier leurs garanties de sécurité. La Turquie, qui a déjà des soldats au Qatar, vient aussi de ratifier un pacte de défense avec l'Arabie saoudite et le Pakistan.",
-      "o": "La recomposition des alliances dans le Golfe illustre la montée de puissances moyennes comme la Turquie dans un monde multipolaire.",
-      "c": "La Turquie dispose depuis 2015 d'une base militaire au Qatar, renforcée en 2017 quand l'Arabie saoudite, les Émirats arabes unis, Bahreïn et l'Égypte imposaient un blocus à l'émirat. Le Qatar accueille aussi la base américaine d'Al-Udeid, la plus grande de la région, que l'Iran avait visée en juin 2025. La frappe israélienne contre des dirigeants du Hamas à Doha, en septembre 2025, a convaincu les monarchies du Golfe que la protection américaine ne suffisait plus : l'Arabie saoudite a signé dans la foulée un pacte de défense mutuelle avec le Pakistan, puissance nucléaire. Membre de l'OTAN, la Turquie de Recep Tayyip Erdogan s'affirme comme une puissance régionale, grâce à son industrie de défense, en particulier ses drones.",
-      "w": "Relations entre la Turquie et le Qatar",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261112-3",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "12 novembre 2026",
-      "t": "Vague de fausses alertes à la bombe en Italie et en France",
-      "q": "Dans quel pays plus de 6 000 écoles ont-elles reçu de fausses alertes à la bombe le 11 novembre ?",
-      "a": "L'Italie",
-      "x": [
-        "L'Allemagne",
-        "La Pologne",
-        "La Belgique"
-      ],
-      "r": "Le 11 novembre, environ 6 300 écoles italiennes ont reçu des courriels d'alerte à la bombe signés d'un pseudonyme à consonance russe, et une nouvelle vague a suivi le lendemain. Le 12 novembre, des lycées ont aussi été évacués en France, notamment à Marseille et dans le Jura. Emmanuel Macron juge trop tôt pour attribuer ces menaces, mais le ministre de l'Intérieur Laurent Nuñez les a jugées « concertées » et relevant possiblement d'une ingérence étrangère.",
-      "o": "Ces opérations peu coûteuses visent la confiance de la population : c'est la logique de la guerre hybride, à laquelle répond l'effort de résilience nationale.",
-      "c": "Depuis 2022, la France et ses voisins font face à des opérations que les enquêteurs attribuent à des ingérences étrangères, souvent russes, qui cherchent à diviser l'opinion à moindre coût : étoiles de David taguées à Paris en 2023, mains rouges sur le Mémorial de la Shoah et cercueils déposés au pied de la tour Eiffel en 2024, têtes de cochon devant des mosquées en 2025. Pour les repérer, le secrétariat général de la défense et de la sécurité nationale s'appuie depuis 2021 sur Viginum, service chargé de détecter les ingérences numériques étrangères. Les fausses alertes à la bombe désorganisent écoles et services publics, mobilisent police et démineurs et entretiennent l'inquiétude. La Revue nationale stratégique de 2025 fait de la résilience de la nation face à ces menaces hybrides une priorité.",
-      "w": "Viginum",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261112-4",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "12 novembre 2026",
-      "t": "La Marine nationale va recevoir 20 vedettes rapides CB90 suédoises",
-      "q": "Quel pays doit fournir à la France 20 vedettes de combat CB90 pour la Marine nationale ?",
-      "a": "La Suède",
-      "x": [
-        "La Norvège",
-        "La Finlande",
-        "Les Pays-Bas"
-      ],
-      "r": "Le 12 novembre, le gouvernement suédois a présenté un projet de budget qui prévoit la cession à la France de 20 vedettes de combat CB90, d'État à État. Commandés par l'agence suédoise de l'armement puis remis à la DGA, ces bateaux iront à la Marine nationale, après l'abandon du programme de vedettes de fusiliers marins lancé en 2018. Rapide et armé de mitrailleuses téléopérées, le CB90 peut transporter un demi-peloton d'infanterie.",
-      "o": "Acheter du matériel éprouvé à un partenaire européen permet de combler vite une lacune : un exemple concret de coopération européenne d'armement.",
-      "c": "Conçu par le chantier suédois Dockstavarvet et en service depuis le début des années 1990, le CB90 (Combat Boat 90) est une vedette d'assaut rapide, propulsée par hydrojets, capable de dépasser 40 nœuds et de débarquer une vingtaine de soldats directement sur une plage. Il équipe une dizaine de marines, dont celles de la Suède, de la Norvège, de la Finlande, du Mexique ou de la Malaisie, et la Suède en a cédé à l'Ukraine. En France, ces vedettes doivent servir aux fusiliers marins, qui protègent les sites sensibles de la Marine comme la base des sous-marins nucléaires de l'île Longue, et aux commandos marine basés à Lorient. Une vente d'État à État passe par les agences d'armement des deux pays, ce qui raccourcit les délais.",
-      "w": "Combat Boat 90",
       "maj": 1
     }
   ]
