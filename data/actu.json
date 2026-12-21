@@ -4,42 +4,232 @@
   "titre": "Actualité de la semaine",
   "court": "Actualité",
   "sous": "Les faits de la semaine à connaître pour l'oral",
-  "maj": "2026-12-14",
+  "maj": "2026-12-21",
   "sources": [
     {
-      "t": "Élysée, discours pour les 150 ans de l'École de guerre, 10 décembre 2026",
-      "u": "https://www.elysee.fr/front/pdf/elysee-module-27861-fr.pdf"
+      "t": "Euronews, pétroliers touchés à Ormuz et « nouvelle phase » de contrôle iranienne, 18 décembre 2026",
+      "u": "https://www.euronews.com/2026/12/18/at-least-six-tankers-hit-near-hormuz-as-irgc-announces-new-phase-of-control"
     },
     {
-      "t": "IntelliNews, trêves des fêtes en Ukraine et échange de prisonniers, 11 décembre 2026",
-      "u": "https://www.intellinews.com/putin-zelenskiy-back-trumps-holiday-ceasefire-in-ukraine-but-split-over-dates/"
+      "t": "Élysée, réunion de la coalition antibalistique, 16 décembre 2026",
+      "u": "https://www.elysee.fr/emmanuel-macron/2026/12/16/reunion-de-la-coalition-antibalistique"
     },
     {
-      "t": "Al Jazeera, la Knesset investit le gouvernement de Gadi Eisenkot, 10 décembre 2026",
-      "u": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+      "t": "Élysée, sommet du G20 à Miami, 15 décembre 2026",
+      "u": "https://www.elysee.fr/emmanuel-macron/2026/12/15/sommet-du-g20-a-miami"
     },
     {
-      "t": "Euronews, conférence de presse de fin d'année de Vladimir Poutine, 10 décembre 2026",
-      "u": "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference"
+      "t": "Kyiv Independent, second jour du plus grand échange de prisonniers de la guerre, 16 décembre 2026",
+      "u": "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/"
     },
     {
-      "t": "ArianeGroup, étude d'un missile balistique conventionnel commandée par la DGA, 9 décembre 2026",
-      "u": "https://press.ariane.group/frappe-dans-la-profondeur-la-dga-commande-a-arianegroup-letude-de-levee-de-risques-pour-le-developpement-de-missiles-balistiques-conventionnels/?lang=fra"
+      "t": "Zone Militaire, commande du missile de croisière SCALP Mk II, 17 décembre 2026",
+      "u": "https://www.opex360.com/2026/12/17/le-ministere-des-armees-a-commande-le-developpement-et-la-production-dune-nouvelle-version-du-missile-de-croisiere-scalp/"
     },
     {
-      "t": "The National, le Qatar accuse l'Iran d'avoir frappé un méthanier, 8 décembre 2026",
-      "u": "https://www.thenationalnews.com/news/gulf/2026/12/08/qatar-accuses-iran-of-hitting-lng-tanker-in-gulf/"
+      "t": "LCP, adoption définitive des budgets de l'État et de la Sécurité sociale, 18 décembre 2026",
+      "u": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"
     },
     {
-      "t": "Reuters (Honolulu Star-Advertiser), projet d'ordre du Pentagone en cas de shutdown, 8 décembre 2026",
-      "u": "https://www.staradvertiser.com/2026/12/08/breaking-news/pentagon-eyes-ukraine-aid-halt-troop-cut-if-shutdown-hits/"
+      "t": "Toute l'Europe, Conseil européen éclair consacré à l'Ukraine, 16 décembre 2026",
+      "u": "https://www.touteleurope.eu/institutions/les-vingt-sept-font-bloc-derriere-l-ukraine-lors-d-un-conseil-europeen-eclair/"
     },
     {
-      "t": "SIPRI, classement des 100 premiers groupes d'armement pour 2025, 7 décembre 2026",
-      "u": "https://www.sipri.org/media/press-release/2026/global-arms-industry-revenues-reach-record-high-85-top-100-arms-companies-report-growth"
+      "t": "Al Jazeera, le Conseil de sécurité sans accord sur le successeur de Guterres, 17 décembre 2026",
+      "u": "https://aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general"
     }
   ],
   "faits": [
+    {
+      "id": "ac-20261216-1",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "Ormuz : l'Iran proclame une « nouvelle phase » de contrôle du détroit",
+      "q": "Qu'ont proclamé les Gardiens de la révolution iraniens dans le détroit d'Ormuz, avant d'annoncer l'explosion de plusieurs pétroliers ?",
+      "a": "Une nouvelle phase de contrôle du trafic maritime",
+      "x": [
+        "Un cessez-le-feu avec la marine américaine",
+        "Une zone d'exclusion aérienne sur le Golfe",
+        "La libre circulation de tous les pétroliers"
+      ],
+      "r": "Le 16 décembre, la marine des Gardiens de la révolution iraniens a proclamé une « nouvelle phase » de gestion et de contrôle du trafic maritime dans le détroit d'Ormuz, puis annoncé que plusieurs pétroliers avaient explosé en heurtant des mines sur des routes « non autorisées ». Selon des sources de sécurité maritime citées par Reuters, au moins huit pétroliers ont été touchés en vingt-quatre heures au Moyen-Orient, un record depuis le début de la guerre en février ; des navires ont été frappés jusqu'au large du port émirien de Fujaïrah et près du terminal pétrolier irakien de Bassora. Téhéran exige que les armateurs obtiennent son autorisation et refuse de rouvrir pleinement le détroit tant que ses exigences, dont la levée du blocus naval américain, ne sont pas satisfaites.",
+      "o": "Avec des drones, des missiles et la menace des mines, l'Iran mène une guerre asymétrique contre le commerce maritime pour desserrer le blocus américain : la liberté de navigation, vitale pour l'économie européenne, repose aussi sur la puissance navale.",
+      "c": "Le détroit d'Ormuz relie le golfe Persique au golfe d'Oman : avant la guerre, environ un cinquième du pétrole consommé dans le monde y transitait, ainsi que le gaz naturel liquéfié du Qatar. La convention des Nations unies sur le droit de la mer, signée à Montego Bay en 1982, y garantit un droit de passage en transit ; l'Iran l'a signée sans la ratifier. Depuis la guerre déclenchée le 28 février 2026 par les États-Unis et Israël, Téhéran s'en prend aux navires, tandis que Washington impose un blocus de ses ports, rétabli en juillet ; selon le commandement central américain, 170 navires de commerce ont été déroutés depuis. Washington affirme avoir déminé les principaux couloirs, et des experts maritimes cités par l'AFP attribuent les explosions à des drones et parfois à des missiles plutôt qu'à des mines. Le Golfe a déjà connu une « guerre des pétroliers » pendant la guerre Iran-Irak : en avril 1988, la frégate américaine Samuel B. Roberts avait heurté une mine iranienne, et l'US Navy avait riposté par l'opération Praying Mantis.",
+      "w": "Détroit d'Ormuz",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261216-2",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "Coalition antibalistique : Macron et Zelensky réunis à l'Élysée",
+      "q": "Quel système la coalition antibalistique réunie à Paris veut-elle tester dès le début de 2027 ?",
+      "a": "Le système ukrainien Freyja",
+      "x": [
+        "Le système américain Patriot",
+        "Le système franco-italien SAMP/T",
+        "Le système israélien Arrow 3"
+      ],
+      "r": "Le 16 décembre, Emmanuel Macron a reçu Volodymyr Zelensky à l'Élysée pour une réunion de la coalition antibalistique, coprésidée par la France et l'Ukraine, avec des ministres, des industriels, l'OTAN et la Commission européenne, prolongée par une visioconférence des chefs d'État et de gouvernement. Rejointe par la Belgique et le Canada, la coalition veut aider l'Ukraine à concevoir et à produire un système européen de défense contre les missiles balistiques russes, Freyja, dont les premiers essais sont prévus au début de 2027 et dont le siège opérationnel sera installé au Danemark. Emmanuel Macron a annoncé de nouvelles livraisons françaises d'avions de combat, de missiles Aster et de radars, et affirmé que la Russie produit environ 200 missiles par mois, dont 110 balistiques.",
+      "o": "Alors que les intercepteurs antibalistiques se font rares dans le monde, l'Europe veut bâtir avec l'Ukraine sa propre défense contre les missiles russes : un test concret de l'autonomie stratégique européenne que défend Paris.",
+      "c": "La coalition antibalistique a été lancée le 13 juillet 2026 à Paris, en marge d'une réunion de la coalition des volontaires, par l'Ukraine, la France, le Royaume-Uni, l'Allemagne, l'Italie, l'Espagne, les Pays-Bas, le Danemark, la Suède et la Norvège ; la Pologne l'a rejointe ensuite. Elle se dit « purement défensive » et veut compléter les systèmes existants. Freyja repose sur un système conçu par l'entreprise ukrainienne Fire Point, connue pour son missile de croisière Flamingo, auquel les Européens ajouteraient leurs radars, leurs moyens de poursuite et leurs centres de commandement. Plus rapides que les missiles de croisière et les drones, les missiles balistiques sont les plus difficiles à intercepter : en Europe, cette mission repose surtout sur le Patriot américain et sur le SAMP/T franco-italien, armé du missile Aster 30, dont les stocks sont limités. La Russie tire notamment sur l'Ukraine des missiles balistiques Iskander et Kinjal.",
+      "w": "Défense antimissile",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261215-1",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "15 décembre 2026",
+      "t": "G20 de Miami : une déclaration finale muette sur l'Ukraine",
+      "q": "Quel sujet la déclaration finale du G20 de Miami ne nomme-t-elle pas, au regret d'Emmanuel Macron ?",
+      "a": "La guerre en Ukraine",
+      "x": [
+        "La sécurité énergétique",
+        "Les minerais critiques",
+        "La navigation à Ormuz"
+      ],
+      "r": "Les 14 et 15 décembre, Donald Trump a réuni le G20 dans son complexe de golf de Doral, près de Miami. La déclaration finale publiée par la présidence américaine traite de dérégulation, d'énergie, de minerais critiques et de « superintelligence », mais ne nomme pas la guerre en Ukraine et ne mentionne pas le changement climatique ; le Brésil a refusé de l'approuver. L'Afrique du Sud, membre du groupe, n'avait pas été invitée, et Vladimir Poutine s'est contenté d'un message vidéo, laissant son ministre des Affaires étrangères, Sergueï Lavrov, le représenter.",
+      "o": "Un G20 qui écarte l'un de ses membres et passe sous silence l'Ukraine et le climat montre l'affaiblissement du multilatéralisme face aux priorités de la puissance invitante, ce qu'Emmanuel Macron a regretté.",
+      "c": "Créé en 1999 après la crise financière asiatique pour réunir les ministres des Finances et les gouverneurs des banques centrales, le G20 tient des sommets de chefs d'État et de gouvernement depuis novembre 2008, date de la première réunion à Washington, en pleine crise financière mondiale. Il rassemble 19 pays, l'Union européenne et, depuis 2023, l'Union africaine, soit environ 85 % du PIB mondial et les deux tiers de la population. Ses textes ne sont pas contraignants. En 2025, l'Afrique du Sud avait accueilli à Johannesburg le premier sommet organisé en Afrique, boycotté par les États-Unis ; Donald Trump l'a ensuite exclue de l'édition 2026 en invoquant le traitement réservé aux Afrikaners et un différend sur la passation de la présidence. Présent à Miami, Emmanuel Macron a regretté que ni l'Afrique du Sud ni l'Ukraine n'aient été invitées. En marge du sommet, Donald Trump et Xi Jinping ont dîné ensemble plus de deux heures et promis de coopérer sur les semi-conducteurs. Le Royaume-Uni présidera le G20 en 2027.",
+      "w": "Sommet du G20 de 2026",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261216-3",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "Ukraine-Russie : le plus grand échange de prisonniers de la guerre",
+      "q": "Combien de prisonniers chaque camp a-t-il libérés lors de l'échange des 15 et 16 décembre ?",
+      "a": "1 002",
+      "x": [
+        "500",
+        "1 500",
+        "2 000"
+      ],
+      "r": "Les 15 et 16 décembre, à la frontière entre l'Ukraine et la Biélorussie, Kiev et Moscou ont échangé 1 002 prisonniers de chaque côté, 500 le premier jour et 502 le second : c'est le plus grand échange depuis le début de la guerre, devant celui de mai 2025. Parmi les Ukrainiens libérés figurent des défenseurs de Marioupol et de l'aciérie Azovstal, détenus depuis 2022, et de nombreux blessés ou malades graves. Les émissaires américains Steve Witkoff et Jared Kushner étaient présents, et les deux camps ont convenu à titre préliminaire d'échanger encore environ 700 prisonniers chacun d'ici à la fin de l'année.",
+      "o": "Prévus par le droit humanitaire, les échanges de prisonniers sont l'un des rares domaines où la diplomatie produit des résultats concrets entre Kiev et Moscou, sans rapprocher pour autant un accord de paix.",
+      "c": "La troisième convention de Genève, adoptée en 1949, protège les prisonniers de guerre : elle impose un traitement humain, ouvre les camps aux visites du Comité international de la Croix-Rouge et prévoit leur libération à la fin des hostilités. Faute de paix, l'Ukraine et la Russie procèdent depuis 2022 à des échanges réguliers, souvent négociés avec l'aide des Émirats arabes unis ; selon CNN, celui-ci est le 78e. Il découle des pourparlers directs tenus à Abou Dhabi les 10 et 11 novembre sous médiation américaine ; selon Donald Trump, l'accord porte au total sur 1 702 prisonniers de chaque côté. L'aciérie Azovstal, à Marioupol, est devenue un symbole de la résistance ukrainienne : ses défenseurs y ont tenu près de trois mois avant de se rendre en mai 2022. L'ONU a documenté à plusieurs reprises des mauvais traitements et des tortures infligés aux prisonniers de guerre ukrainiens en Russie.",
+      "w": "Troisième convention de Genève",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261217-1",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "17 décembre 2026",
+      "t": "Missile de croisière : la France commande le SCALP Mk II",
+      "q": "Laquelle de ces améliorations le SCALP Mk II doit-il apporter ?",
+      "a": "Une navigation qui résiste au brouillage",
+      "x": [
+        "Une vitesse hypersonique en fin de vol",
+        "Un lancement depuis un sous-marin",
+        "Une charge nucléaire de faible puissance"
+      ],
+      "r": "Le 17 décembre, le ministère des Armées a annoncé que la Direction générale de l'armement et l'Organisation conjointe de coopération en matière d'armement (OCCAr) avaient notifié à MBDA le développement et la production du SCALP Mk II, nouvelle version du missile de croisière des Rafale de l'armée de l'Air et de l'Espace et de la Marine nationale. Sa portée sera nettement supérieure à 500 km, et il recevra une nouvelle charge militaire, un nouveau capteur pour la fin du vol et une navigation qui résiste au brouillage ; les livraisons sont prévues en 2029. Le Royaume-Uni, qui emploie le même missile sous le nom de Storm Shadow, ne s'associe pas à cette commande.",
+      "o": "La frappe dans la profondeur, qui permet de détruire à distance de sécurité des cibles très défendues, est un pilier de la puissance aérienne : la guerre en Ukraine a montré l'efficacité de ces missiles et l'importance de stocks suffisants.",
+      "c": "Développé par Matra BAe Dynamics, devenu MBDA, à partir du missile français Apache, le SCALP EG est entré en service au début des années 2000 ; les Britanniques l'emploient sous le nom de Storm Shadow. La France l'a tiré au combat en Libye en 2011, puis en Syrie en avril 2018, lors de l'opération Hamilton. Depuis 2023, Paris et Londres en livrent à l'Ukraine, qui s'en sert contre des cibles russes, notamment en Crimée. Les SCALP français ont été rénovés à mi-vie à partir de 2017, et le dernier lot a été livré en 2024. Le contrat du SCALP Mk II suit de quelques jours celui du missile de croisière naval de nouvelle génération, annoncé le 11 décembre, d'une portée de l'ordre de 1 000 km. À plus long terme, la France, le Royaume-Uni et l'Italie préparent leur successeur commun, Stratus, dans le cadre du programme de futur missile antinavire et de croisière.",
+      "w": "SCALP-EG",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261218-1",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "18 décembre 2026",
+      "t": "Budget 2027 adopté sans vote après trois recours au 49.3",
+      "q": "Comment le budget de l'État pour 2027 a-t-il été définitivement adopté ?",
+      "a": "Sans vote, grâce à l'article 49.3",
+      "x": [
+        "Par un vote à la majorité absolue",
+        "Par ordonnance, faute de vote à temps",
+        "Par une loi spéciale votée en urgence"
+      ],
+      "r": "Le 18 décembre, l'Assemblée nationale a rejeté les dernières motions de censure déposées par la gauche, qui n'ont pas dépassé 150 voix, loin des 288 nécessaires : les budgets de l'État et de la Sécurité sociale pour 2027 sont ainsi définitivement adoptés, sans vote. Pour le seul budget de l'État, le Premier ministre Sébastien Lecornu avait engagé trois fois la responsabilité du gouvernement par l'article 49.3, les 11, 14 et 16 décembre, le Rassemblement national refusant de voter la censure. Le texte vise un déficit public de 5 % du PIB et augmente de plus de 6 milliards d'euros les crédits des armées, malgré une coupe de 250 millions d'euros décidée pour tenir ce déficit.",
+      "o": "Le recours au 49.3, arme du parlementarisme rationalisé voulu en 1958, permet à un gouvernement sans majorité de faire passer son budget et, avec lui, la hausse de l'effort de défense prévue par la loi de programmation militaire.",
+      "c": "L'article 49, alinéa 3, de la Constitution permet au Premier ministre d'engager la responsabilité du gouvernement sur un texte : celui-ci est considéré comme adopté sans vote, sauf si une motion de censure réunit la majorité absolue des députés. Depuis la révision constitutionnelle de 2008, cette procédure est illimitée pour les lois de finances et de financement de la Sécurité sociale, mais réservée à un seul autre texte par session. L'article 47 donne au Parlement 70 jours pour se prononcer sur le budget ; au-delà, le gouvernement peut le mettre en œuvre par ordonnance, une possibilité jamais utilisée. Privée de majorité depuis la dissolution de 2024, l'Assemblée avait rejeté le 4 novembre la partie recettes du projet par 458 voix contre zéro. Pour la première fois depuis cette dissolution, le budget pourra s'appliquer au 1er janvier sans loi spéciale ; le Premier ministre saisira lui-même le Conseil constitutionnel d'une disposition fiscale rétroactive. Les crédits militaires ont presque doublé depuis 2017, où ils s'élevaient à 32,7 milliards d'euros.",
+      "w": "Article 49 alinéa 3 de la Constitution de la Cinquième République française",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261216-4",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "Conseil européen : feu vert aux derniers chapitres d'adhésion de Kiev",
+      "q": "Qu'ont décidé les Vingt-Sept pour l'Ukraine lors du Conseil européen du 16 décembre ?",
+      "a": "Ouvrir ses derniers groupes de chapitres d'adhésion",
+      "x": [
+        "Lui accorder le statut de pays candidat",
+        "Clore ses négociations d'adhésion",
+        "Lui verser un nouveau prêt de 45 milliards"
+      ],
+      "r": "Le 16 décembre, à Bruxelles, un Conseil européen de moins d'une heure, en présence de Volodymyr Zelensky, a donné son feu vert à l'ouverture, d'ici à la fin de l'année, des deux derniers groupes de chapitres des négociations d'adhésion de l'Ukraine et de la Moldavie, consacrés notamment à la transition écologique et à l'agriculture : le Hongrois Péter Magyar et le Slovaque Robert Fico ont levé leur veto. En revanche, le budget de l'Union pour 2028-2034 et le nouveau prêt de 45 milliards d'euros à Kiev sont renvoyés à un sommet prévu en janvier, le chef du gouvernement espagnol sortant, Pedro Sánchez, s'estimant incapable de s'engager après sa défaite électorale. Le même jour, l'Union et l'Inde ont signé leur accord de libre-échange, et le lendemain l'Union et l'Ukraine ont signé un protocole d'accord sur la coopération de leurs industries de défense.",
+      "o": "Chaque étape de l'élargissement exige l'unanimité des Vingt-Sept : l'adhésion de l'Ukraine, devenue un enjeu de sécurité pour l'Europe, peut ainsi être bloquée par un seul État, comme le budget et l'aide financière à Kiev.",
+      "c": "L'Ukraine a demandé à adhérer à l'Union européenne quatre jours après l'invasion russe de février 2022 ; elle est devenue candidate en juin 2022, et les négociations se sont ouvertes en juin 2024. Elles portent sur 35 chapitres, rassemblés en six groupes, qui couvrent l'ensemble du droit européen ; l'ouverture comme la clôture de chacun exigent l'unanimité des États membres. Sous Viktor Orbán, la Hongrie a longtemps bloqué ces étapes ; Péter Magyar l'a remplacé au printemps 2026. Kiev vise la fin des négociations en 2028, mais beaucoup d'experts parlent d'au moins dix ans. La Moldavie, candidate depuis 2022 elle aussi, avance au même rythme. L'accord de libre-échange avec l'Inde, conclu en janvier 2026 et surnommé « la mère de tous les accords », concerne près de deux milliards d'habitants ; Narendra Modi a dîné avec les Vingt-Sept à Bruxelles après sa signature.",
+      "w": "Procédure d'adhésion de l'Ukraine à l'Union européenne",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261216-5",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "ONU : toujours pas de successeur pour António Guterres",
+      "q": "Quelle candidate arrive en tête des votes indicatifs du Conseil de sécurité pour succéder à António Guterres ?",
+      "a": "La Costaricienne Rebeca Grynspan",
+      "x": [
+        "L'Émirienne Lana Nusseibeh",
+        "La Chilienne Michelle Bachelet",
+        "La Guyanienne Carolyn Rodrigues Birkett"
+      ],
+      "r": "Le 16 décembre, le Conseil de sécurité de l'ONU a échoué pour la onzième fois à recommander un successeur à António Guterres, dont le mandat s'achève le 31 décembre. Selon des diplomates, la Costaricienne Rebeca Grynspan, en tête avec 10 voix favorables, se heurte à l'opposition de deux membres permanents, que l'on pense être les États-Unis et la Russie, et l'Émirienne Lana Nusseibeh au refus du Royaume-Uni, lié au rôle prêté aux Émirats dans la guerre au Soudan, qu'ils démentent. Deux jours plus tôt, António Guterres avait fait ses adieux à l'Assemblée générale en disant partir « le cœur lourd » ; faute d'accord, l'ONU pourrait commencer 2027 avec un dirigeant intérimaire.",
+      "o": "Ce blocage traduit la rivalité des grandes puissances au Conseil de sécurité et affaiblit une ONU déjà critiquée pour son impuissance face aux guerres d'Ukraine, de Gaza ou du Soudan.",
+      "c": "Selon l'article 97 de la Charte des Nations unies, le secrétaire général est nommé par l'Assemblée générale sur recommandation du Conseil de sécurité, ce qui donne de fait un droit de veto aux cinq membres permanents : États-Unis, Russie, Chine, France et Royaume-Uni. Le Conseil procède d'abord à des votes indicatifs secrets, où chaque membre « encourage » ou « décourage » un candidat, ou ne se prononce pas ; une recommandation exige au moins neuf voix et aucune opposition d'un membre permanent. Aucune femme n'a jamais dirigé l'ONU, et les pays d'Amérique latine et des Caraïbes estiment que leur tour est venu : le dernier secrétaire général issu de la région, le Péruvien Javier Pérez de Cuéllar, a quitté ses fonctions en 1991. L'ONU n'a été privée de chef qu'une seule fois, en 1961, après la mort de Dag Hammarskjöld dans un accident d'avion en Afrique. Ancien Premier ministre du Portugal et ancien haut-commissaire pour les réfugiés, António Guterres dirige l'organisation depuis le 1er janvier 2017.",
+      "w": "Secrétaire général des Nations unies",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261218-2",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "18 décembre 2026",
+      "t": "Le Danemark achète d'autres SAMP/T NG et veut produire des Aster",
+      "q": "Quel système de défense sol-air à longue portée le Danemark a-t-il décidé d'acheter en plus grand nombre ?",
+      "a": "Le système franco-italien SAMP/T NG",
+      "x": [
+        "Le système américain Patriot",
+        "Le système allemand IRIS-T SLM",
+        "Le système norvégien NASAMS"
+      ],
+      "r": "Le 18 décembre, le Danemark a annoncé l'achat de systèmes de défense sol-air à longue portée SAMP/T NG supplémentaires et de leurs missiles, pour environ 8 milliards de couronnes, soit près de 1,1 milliard d'euros, afin d'étendre sa couverture contre les missiles balistiques. En visite à Copenhague, la ministre des Armées Catherine Vautrin et son homologue danois Jeppe Bruus ont signé une déclaration de coopération pour étudier la production et l'entretien de missiles Aster au Danemark. Copenhague avait déjà préféré ce système franco-italien au Patriot américain en 2025, notamment pour ses délais de livraison plus courts.",
+      "o": "Préférer un système européen à un système américain, et produire ses missiles sur place, renforce l'industrie de défense européenne et la préférence européenne que la France défend dans les achats d'armement.",
+      "c": "Le SAMP/T, pour sol-air moyenne portée terrestre, est produit par Eurosam, coentreprise de MBDA et de Thales. Sa nouvelle génération, le SAMP/T NG, commandée par la France et l'Italie, associe un radar à couverture complète et le missile Aster 30 B1NT, capable d'intercepter des avions, des missiles de croisière et des missiles balistiques. Des SAMP/T fournis par la France et l'Italie protègent l'Ukraine depuis 2023. En septembre 2025, le Danemark avait annoncé le plus gros achat d'armement de son histoire, environ 58 milliards de couronnes pour sa défense sol-air, en retenant le SAMP/T NG pour la longue portée et des systèmes norvégien, allemand et français pour la moyenne portée ; il a signé une première commande en 2026. La production des missiles Aster est au cœur de l'« économie de guerre » voulue par Paris : leur délai de fabrication atteignait 42 mois en 2022.",
+      "w": "Aster (missile)",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261216-6",
+      "g": "Semaine du 14 décembre 2026",
+      "y": 2026,
+      "d": "16 décembre 2026",
+      "t": "Golan : quatre Casques bleus népalais tués par un obus israélien",
+      "q": "À quelle mission de l'ONU appartenaient les quatre Casques bleus népalais tués par un obus israélien ?",
+      "a": "La FNUOD, entre Israël et la Syrie",
+      "x": [
+        "La FINUL, entre Israël et le Liban",
+        "La MINURSO, au Sahara occidental",
+        "La MONUSCO, en RD Congo"
+      ],
+      "r": "Le 16 décembre, un obus de l'artillerie israélienne a frappé une position de la Force des Nations unies chargée d'observer le désengagement (FNUOD), sur le plateau du Golan, dans le sud de la Syrie, tuant quatre Casques bleus népalais et en blessant une dizaine d'autres. L'armée israélienne affirme qu'un obus tiré par un bataillon de réservistes a dévié de sa cible et a ouvert une enquête ; le Premier ministre Gadi Eisenkot a exprimé ses profonds regrets, tandis que le Népal et la Syrie dénoncent une violation grave du droit international. Selon l'ONU, 2026 est l'année la plus meurtrière pour cette mission depuis plus de quarante ans.",
+      "o": "La mort de Casques bleus rappelle la vulnérabilité des missions de maintien de la paix, prises entre les belligérants, et pose la question du respect du droit international par les armées engagées au Proche-Orient.",
+      "c": "La FNUOD a été créée par la résolution 350 du Conseil de sécurité, le 31 mai 1974, pour surveiller l'accord de désengagement conclu le même jour entre Israël et la Syrie après la guerre du Kippour d'octobre 1973. Elle contrôle une zone de séparation démilitarisée entre la partie du Golan conquise par Israël en 1967, annexée en 1981 sans reconnaissance internationale, sauf celle des États-Unis en 2019, et le reste du territoire syrien. Après la chute de Bachar al-Assad, en décembre 2024, l'armée israélienne est entrée dans cette zone et au-delà, en invoquant sa sécurité, et y mène depuis des opérations. La mission compte un peu plus de 1 000 personnes, dont le Népal est le premier contributeur. Les Casques bleus de la FINUL, au Liban, ont eux aussi été touchés à plusieurs reprises par des tirs israéliens, notamment en 2024.",
+      "w": "Force des Nations unies chargée d'observer le désengagement",
+      "maj": 1
+    },
     {
       "id": "ac-20261210-1",
       "g": "Semaine du 7 décembre 2026",
@@ -72,7 +262,7 @@
         "La Saint-Nicolas et le Noël catholique",
         "Le Nouvel An et la Pâque orthodoxe"
       ],
-      "r": "Le 11 décembre, après un appel de 45 minutes avec Vladimir Poutine, Donald Trump a annoncé deux trêves dans la guerre en Ukraine, du 31 décembre au 2 janvier puis du 6 au 8 janvier, pour le Noël orthodoxe ; selon le Kremlin, Vladimir Poutine les a lui-même proposées et elles couvriront toute la ligne de front. Une troisième trêve, du 24 au 26 décembre, demandée par Washington et soutenue par Kiev, reste à l'étude. Les deux camps ont aussi finalisé l'accord sur un échange de 1 702 prisonniers chacun, convenu en novembre à Abou Dhabi et prévu vers les 15 et 16 décembre, que Volodymyr Zelensky présente comme le plus important de la guerre.",
+      "r": "Le 11 décembre, après un appel de 45 minutes avec Vladimir Poutine, Donald Trump a annoncé deux trêves dans la guerre en Ukraine, du 31 décembre au 2 janvier puis du 6 au 8 janvier, pour le Noël orthodoxe ; selon le Kremlin, Vladimir Poutine les a lui-même proposées et elles couvriront toute la ligne de front. Une troisième trêve, du 24 au 26 décembre, demandée par Washington et soutenue par Kiev, s'y est ajoutée le 14 décembre : le ministère russe de la Défense a confirmé les trois pauses, à condition que l'Ukraine les respecte aussi. Les deux camps ont aussi finalisé l'accord sur un échange de 1 702 prisonniers chacun, convenu en novembre à Abou Dhabi : 1 002 ont été libérés de chaque côté les 15 et 16 décembre, et environ 700 autres doivent l'être d'ici à la fin de l'année.",
       "o": "Ces trêves ponctuelles, obtenues dans un tête-à-tête entre Washington et Moscou, montrent que les États-Unis restent le pivot des négociations, mais elles ne règlent rien sur le fond : sort du Donbass, garanties de sécurité pour l'Ukraine et place des Européens.",
       "c": "Ce ne sont pas les premières trêves de cette guerre : en janvier 2023, Vladimir Poutine avait décrété un cessez-le-feu de 36 heures pour le Noël orthodoxe, rejeté par Kiev, et en 2025 il avait proclamé de courtes trêves pour Pâques puis pour l'anniversaire de la victoire de 1945, chacune suivie d'accusations mutuelles de violations. En mars 2025, après un appel avec Donald Trump, il avait aussi accepté de suspendre pendant 30 jours les frappes contre les infrastructures énergétiques. Depuis 2023, l'Ukraine fête Noël le 25 décembre, et non plus le 7 janvier comme l'Église orthodoxe russe, pour marquer sa rupture avec Moscou : la trêve du 24 au 26 décembre a donc pour elle une portée symbolique. Les échanges de prisonniers sont l'un des rares sujets sur lesquels les deux camps s'entendent régulièrement ; en mai 2025, après des pourparlers à Istanbul, ils avaient échangé 1 000 prisonniers chacun. Selon le directeur de la CIA, John Ratcliffe, le front est aujourd'hui dans une quasi-impasse stratégique.",
       "w": "Invasion de l'Ukraine par la Russie",
@@ -608,196 +798,6 @@
       "o": "L'orbite basse devient un espace saturé et disputé : pour la France, dont l'armée de l'Air et de l'Espace dispose d'un Commandement de l'espace depuis 2019, sa maîtrise est un enjeu de souveraineté et de sécurité.",
       "c": "SpaceX exploite déjà Starlink, la plus grande constellation du monde avec plusieurs milliers de satellites, dont le rôle dans les communications de l'armée ukrainienne a montré le poids militaire de ces réseaux privés. La société a déposé sa demande fin janvier 2026, au moment où elle rachetait xAI, l'entreprise d'intelligence artificielle d'Elon Musk. Le président de la FCC, Brendan Carr, y voit une nouvelle frontière pour le leadership américain, et d'autres projets sont à l'étude, comme ceux de Blue Origin (51 600 satellites) ou de Starcloud (88 000). Les astronomes redoutent la pollution du ciel nocturne, et des spécialistes de la sécurité spatiale s'inquiètent de la multiplication des débris, qui pourrait provoquer des collisions en chaîne, le syndrome de Kessler. L'Europe mise de son côté sur IRIS², une constellation souveraine d'environ 290 satellites prévue vers 2030 pour sécuriser les communications de ses gouvernements et de ses armées.",
       "w": "Starlink",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261119-1",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "19 novembre 2026",
-      "t": "Premier sommet à trois Trump-Xi-Poutine à Shenzhen",
-      "q": "À quoi Donald Trump, Xi Jinping et Vladimir Poutine se sont-ils engagés dans leur déclaration commune de Shenzhen ?",
-      "a": "Maintenir la stabilité stratégique",
-      "x": [
-        "Réduire de moitié leurs arsenaux",
-        "Instaurer une trêve en Ukraine",
-        "Former une alliance militaire"
-      ],
-      "r": "Le 19 novembre, en marge du sommet de l'APEC à Shenzhen, Donald Trump, Xi Jinping et Vladimir Poutine ont tenu leur première rencontre à trois, qui a duré environ 1 h 20. Ils ont adopté une courte « déclaration pour la paix », dans laquelle ils s'engagent à maintenir la stabilité stratégique et la sécurité internationale, sans évoquer l'Ukraine. Donald Trump a jugé les trois pays en « position unique » pour réduire le nombre d'armes nucléaires, mais aucun engagement chiffré n'a été pris.",
-      "o": "Sans traité ni chiffres, ce sommet montre que la maîtrise des armements nucléaires se jouera désormais à trois, et non plus seulement entre Washington et Moscou.",
-      "c": "Le traité New START, qui limitait les arsenaux stratégiques russe et américain, a expiré le 5 février 2026 : pour la première fois depuis des décennies, aucun traité n'encadre plus ces deux arsenaux. Washington veut désormais y associer la Chine, dont l'arsenal grossit vite (plus de 600 ogives en 2024 selon le Pentagone, plus de 1 000 attendues vers 2030), mais Pékin a toujours refusé toute limitation tant que ses stocks restent très inférieurs à ceux des deux autres. Avant la réunion à trois, Donald Trump a eu avec Vladimir Poutine leur premier entretien de fond depuis le sommet d'Alaska d'août 2025, sans avancée majeure. Absents, les Européens étaient sceptiques : le ministre français des Affaires étrangères, Jean-Noël Barrot, avait jugé que les trois dirigeants ne s'entendaient sur rien.",
-      "w": "New START",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261119-2",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "19 novembre 2026",
-      "t": "À Berlin, la coalition des volontaires refuse un « Yalta 2.0 »",
-      "q": "À quelle conférence de 1945 les dirigeants européens réunis à Berlin ont-ils fait référence pour refuser un règlement imposé par les grandes puissances ?",
-      "a": "La conférence de Yalta",
-      "x": [
-        "La conférence de Potsdam",
-        "La conférence de San Francisco",
-        "La conférence de Moscou"
-      ],
-      "r": "Le 19 novembre, quelques heures après le sommet de Shenzhen, une trentaine de dirigeants de la coalition des volontaires se sont réunis à Berlin autour de Friedrich Merz, d'Emmanuel Macron et du Premier ministre britannique Andy Burnham, en présence de Volodymyr Zelensky et des émissaires américains Steve Witkoff et Jared Kushner. Ils ont rejeté tout « Yalta 2.0 », c'est-à-dire un règlement imposé par les grandes puissances, et réclamé leur place dans les négociations, où l'Europe serait représentée par sept délégués (France, Royaume-Uni, Allemagne, Pologne, Italie, Union européenne et OTAN). Jared Kushner a indiqué que Donald Trump était ouvert à une garantie de sécurité inspirée de l'article 5, si elle sert les intérêts américains.",
-      "o": "Refuser un « Yalta 2.0 », c'est défendre le principe selon lequel les frontières et les alliances d'un État ne se décident pas sans lui, inscrit dans l'Acte final d'Helsinki de 1975.",
-      "c": "Lancée en mars 2025 à l'initiative d'Emmanuel Macron et de Keir Starmer, la coalition des volontaires réunit les pays prêts à garantir la sécurité de l'Ukraine après un cessez-le-feu. Par la déclaration de Paris du 6 janvier 2026, la France et le Royaume-Uni se sont engagés à déployer une force multinationale, dont l'état-major est installé au Mont-Valérien : elle ne combattrait pas, mais aiderait à reconstruire l'armée ukrainienne. Moscou rejette toute présence militaire européenne en Ukraine, et Vladimir Poutine propose plutôt aux Européens de venir exposer leurs positions à Moscou. Pendant la réunion, Donald Trump a appelé depuis son avion ; selon la presse britannique, il a mis en doute le plan européen pour couvrir les besoins financiers de l'Ukraine en 2027, estimés à 70 milliards d'euros.",
-      "w": "Coalition des volontaires",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261120-1",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "20 novembre 2026",
-      "t": "Des missiles russes tombent en Pologne près de l'exercice KOALICJA",
-      "q": "Quel type de missiles russes le parquet polonais a-t-il identifié après les chutes d'engins du 20 novembre ?",
-      "a": "Des missiles de croisière Kh-101",
-      "x": [
-        "Des missiles balistiques Iskander",
-        "Des missiles hypersoniques Kinjal",
-        "Des missiles antinavires Onyx"
-      ],
-      "r": "Le 20 novembre au matin, pendant une frappe massive de la Russie contre l'Ukraine, trois engins sont tombés dans l'est de la Pologne, à Nowy Lipowiec, Rudnik nad Sanem et Mołodycz, sans faire de victimes. Le 22 novembre, le parquet de Lublin a annoncé avoir trouvé sur les trois sites des débris de missiles de croisière russes Kh-101. Le ministre de la Défense Władysław Kosiniak-Kamysz estime qu'il ne s'agit pas d'un accident : les engins sont tombés non loin du camp de Nowa Dęba, où la coalition des volontaires achevait l'exercice KOALICJA.",
-      "o": "Voulues ou non, ces chutes de missiles sur le sol d'un allié éprouvent les défenses aériennes et la cohésion de l'OTAN, sous le seuil qui déclencherait l'article 5.",
-      "c": "La Pologne a déjà subi plusieurs incidents : en novembre 2022, un missile de la défense antiaérienne ukrainienne avait tué deux personnes à Przewodów ; en septembre 2025, une vingtaine de drones russes avaient pénétré son espace aérien, si bien que Varsovie avait invoqué l'article 4 et que l'OTAN avait lancé l'opération Eastern Sentry ; fin juillet 2026, un missile russe s'était encore écrasé dans l'est du pays. Le Kh-101 est un missile de croisière tiré depuis des bombardiers stratégiques, très utilisé contre les infrastructures ukrainiennes. L'exercice KOALICJA, du 9 au 22 novembre, était le premier de la force multinationale prévue pour l'Ukraine : environ 2 800 soldats de onze pays, sous commandement franco-britannique, dont 1 100 Français, le plus gros contingent. Varsovie veut demander à l'OTAN davantage de moyens pour Eastern Sentry.",
-      "w": "Kh-101",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261118-1",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "18 novembre 2026",
-      "t": "L'Union européenne propose un nouveau prêt de 45 milliards à Kiev",
-      "q": "Selon la proposition de la Commission du 18 novembre, à quelle condition l'Ukraine devra-t-elle rembourser le nouveau prêt européen ?",
-      "a": "Si la Russie lui verse des réparations",
-      "x": [
-        "Si elle adhère à l'Union européenne",
-        "Si la guerre s'arrête avant 2028",
-        "Si sa croissance dépasse 3 % par an"
-      ],
-      "r": "Le 18 novembre, la présidente de la Commission européenne Ursula von der Leyen a proposé un nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027, financé par un emprunt commun garanti par le budget de l'Union. Il s'ajouterait au prêt de 90 milliards décidé en décembre 2025 et ne serait remboursé que si la Russie verse des réparations ; à défaut, l'Union se réserve d'utiliser les avoirs russes gelés. La Hongrie, la Slovaquie et la République tchèque refusant de s'y associer, le sommet extraordinaire des 26 et 27 novembre ne l'a pas adopté, et la décision, d'abord attendue au Conseil européen de décembre, a glissé à janvier avec les négociations sur le budget de l'Union.",
-      "o": "Financer l'effort de guerre ukrainien par une dette commune, comme le plan de relance de 2020, fait de l'Union européenne un acteur de sa propre sécurité.",
-      "c": "L'Ukraine consacre l'essentiel de ses recettes à la guerre et dépend de ses alliés pour payer salaires, retraites et armes : son besoin de financement pour 2027 est estimé à environ 70 milliards d'euros, dont ce prêt couvrirait les deux tiers, le reste étant attendu du Royaume-Uni, de la Norvège, du Canada ou du Japon. Environ 25 milliards iraient aux besoins militaires, en particulier aux drones. En décembre 2025, les Vingt-Sept n'avaient pas réussi à s'entendre sur un « prêt de réparations » financé par les quelque 210 milliards d'euros d'avoirs russes gelés dans l'Union, surtout chez Euroclear en Belgique, et avaient choisi un emprunt commun, dont la Hongrie, la Slovaquie et la République tchèque s'étaient tenues à l'écart.",
-      "w": "Euroclear",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261116-1",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "16 novembre 2026",
-      "t": "Yémen : les Houthis reprennent Bab el-Mandeb et menacent Aden",
-      "q": "Quel détroit stratégique les forces progouvernementales yéménites ont-elles abandonné aux Houthis à la mi-novembre ?",
-      "a": "Le détroit de Bab el-Mandeb",
-      "x": [
-        "Le détroit d'Ormuz",
-        "Le détroit de Tiran",
-        "Le détroit de Malacca"
-      ],
-      "r": "Le 15 novembre, les forces du Sud alliées au gouvernement yéménite reconnu ont annoncé quitter la zone de Bab el-Mandeb pour se replier vers Aden, capitale provisoire de ce gouvernement. Le lendemain, les Houthis, soutenus par l'Iran, ont atteint la côte à une centaine de kilomètres à l'ouest d'Aden, et la coalition menée par l'Arabie saoudite a riposté le 17 novembre en frappant une soixantaine de cibles houthies. Les Houthis reprennent ainsi la rive yéménite du détroit qui relie la mer Rouge au golfe d'Aden.",
-      "o": "Avec Ormuz, Bab el-Mandeb est l'un des deux verrous maritimes du Moyen-Orient : la route entre l'Asie et l'Europe par Suez, que la France surveille depuis sa base de Djibouti, en dépend.",
-      "c": "La guerre civile yéménite oppose depuis 2014 les Houthis, mouvement zaïdite qui tient Sanaa et le nord du pays avec l'appui de l'Iran, au gouvernement reconnu par l'ONU, soutenu depuis 2015 par une coalition menée par l'Arabie saoudite. La trêve de 2022 s'est effondrée et, depuis septembre 2026, les Houthis ont repris l'offensive : ils ont conquis la côte ouest et le port de Mokha, puis encerclé Taëz. Large d'une trentaine de kilomètres, Bab el-Mandeb commande le passage entre l'océan Indien et la Méditerranée par le canal de Suez ; il compte encore davantage depuis que la guerre contre l'Iran perturbe Ormuz. Entre 2023 et 2025, les attaques houthies contre les navires avaient déjà conduit l'Union européenne à lancer l'opération navale Aspides, à laquelle participent des frégates françaises.",
-      "w": "Bab-el-Mandeb",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261116-2",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "16 novembre 2026",
-      "t": "Ormuz : nouvelle montée des tensions entre Washington et Téhéran",
-      "q": "Quel porte-avions américain le commandement central des États-Unis a-t-il annoncé dans sa zone le 16 novembre ?",
-      "a": "L'USS Theodore Roosevelt",
-      "x": [
-        "L'USS Gerald R. Ford",
-        "L'USS Abraham Lincoln",
-        "L'USS Carl Vinson"
-      ],
-      "r": "Le 16 novembre, le commandement central américain a confirmé la présence du porte-avions USS Theodore Roosevelt au Moyen-Orient, alors que Téhéran menace de frapper en premier en cas de nouvelle attaque américaine. Dans le détroit d'Ormuz, plusieurs pétroliers ont encore heurté des mines, l'Iran affirmant qu'ils naviguaient sans son autorisation, tandis que les États-Unis maintiennent leur blocus des ports iraniens. Le Qatar et le Pakistan intensifient leur médiation, sans accord en vue.",
-      "o": "Ormuz montre qu'avec des moyens peu coûteux comme les mines, un État peut perturber l'économie mondiale : la liberté de navigation, garantie par le droit de la mer, repose aussi sur la puissance navale.",
-      "c": "La guerre a commencé le 28 février 2026 par des frappes américaines et israéliennes contre l'Iran. Téhéran a riposté en s'en prenant à la navigation dans le détroit d'Ormuz, par lequel passait avant le conflit environ un cinquième des hydrocarbures consommés dans le monde. Les États-Unis ont imposé en avril un blocus des exportations pétrolières iraniennes, levé en juin après un projet d'accord, puis rétabli le 14 juillet quand ce projet a échoué. Début novembre, Donald Trump a jugé la guerre terminée sur le plan militaire, mais aucun accord n'est signé : le négociateur iranien Mohammad Bagher Ghalibaf, président du Parlement, lie la paix à la fin de la guerre au Liban, et l'Arabie saoudite contourne le détroit grâce à son oléoduc est-ouest.",
-      "w": "Détroit d'Ormuz",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261119-3",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "19 novembre 2026",
-      "t": "Taranis 26 : le transport aérien militaire face à la haute intensité",
-      "q": "Quelle composante de l'armée de l'Air et de l'Espace l'exercice Taranis 26 met-il à l'épreuve ?",
-      "a": "Le transport aérien militaire",
-      "x": [
-        "L'aviation de chasse",
-        "La défense sol-air",
-        "La surveillance spatiale"
-      ],
-      "r": "Le 19 novembre, la générale de brigade aérienne Solène Le Floch, qui commande la brigade aérienne d'assaut et de projection (BAAP), a présenté l'exercice Taranis 26, prévu du 30 novembre au 10 décembre depuis Nancy-Ochey, Châteauroux et Dijon. Plus de 400 militaires et une trentaine d'appareils, dont des A400M, des C-130J, des CASA 235 et des hélicoptères, y affronteront une crise de haute intensité : évacuation de blessés après une attaque de drones, récupération de ressortissants, largages de parachutistes, le tout sous cyberattaques et désinformation. Depuis le 16 novembre, l'exercice CENTAURIS 26 entraîne par ailleurs 600 aviateurs à installer des bases aériennes projetées au camp de La Courtine, dans la Creuse.",
-      "o": "La haute intensité concerne aussi la logistique : sans avions de transport ni bases projetées, la puissance aérienne ne peut ni se déployer loin ni durer.",
-      "c": "La BAAP regroupe les avions de transport, les hélicoptères et les unités de transit aérien de l'armée de l'Air et de l'Espace. Ses moyens servent aux opérations aéroportées avec l'armée de Terre, aux évacuations sanitaires et aux évacuations de ressortissants, comme à Kaboul en 2021 (opération Apagan) ou à Khartoum en 2023 (opération Sagittaire). Taranis, exercice de synthèse de l'année, insiste cette fois sur le « MCO de combat » : réparer et remettre en vol des appareils en milieu dégradé, avec des équipes de l'industrie, l'impression 3D et l'intelligence artificielle. Les unités d'appui au déploiement engagées dans CENTAURIS, comme le 25e régiment du génie de l'Air, savent aménager une piste sommaire, monter un poste de commandement et des réseaux, en se protégeant des menaces chimiques et biologiques.",
-      "w": "Airbus A400M Atlas",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261117-1",
-      "g": "Semaine du 16 novembre 2026",
-      "y": 2026,
-      "d": "17 novembre 2026",
-      "t": "Groupe de contact Ramstein : nouveaux financements pour l'Ukraine",
-      "q": "Que finance le mécanisme PURL, abondé par les alliés lors du groupe de contact du 17 novembre ?",
-      "a": "L'achat d'armes américaines pour l'Ukraine",
-      "x": [
-        "La production de drones en Ukraine",
-        "La reconstruction des villes ukrainiennes",
-        "La formation de pilotes ukrainiens"
-      ],
-      "r": "Le 17 novembre, le groupe de contact pour la défense de l'Ukraine, dit format Ramstein, s'est réuni au siège de l'OTAN à Bruxelles, à l'initiative des ministres de la Défense allemand, Boris Pistorius, et britannique, Wes Streeting. Les alliés y ont annoncé de nouvelles contributions, de plusieurs centaines de millions de dollars, au mécanisme PURL, qui finance l'achat d'armes américaines pour Kiev, surtout pour la défense antiaérienne et les munitions. Le secrétaire général Mark Rutte a plaidé pour une « OTAN 3.0 », où l'Europe et le Canada pèsent davantage.",
-      "o": "PURL illustre le partage du fardeau voulu par Washington, les Européens payant des armes américaines, et nourrit le débat sur la préférence européenne en matière d'armement.",
-      "c": "Le groupe de contact pour la défense de l'Ukraine a été créé en avril 2022 sur la base américaine de Ramstein, en Allemagne, pour coordonner l'aide militaire d'une cinquantaine de pays. Depuis le retour de Donald Trump à la Maison Blanche en 2025, les États-Unis n'en assurent plus la conduite, reprise par le Royaume-Uni et l'Allemagne, et ils n'offrent plus guère d'armes : ils les vendent. Lancé à l'été 2025, le mécanisme PURL (liste des besoins prioritaires de l'Ukraine) permet aux alliés de payer des équipements américains, comme les intercepteurs des systèmes Patriot, livrés ensuite à Kiev. L'OTAN y voit un moyen de maintenir le flux d'armes malgré le désengagement américain ; certains Européens préfèrent acheter européen pour soutenir leur propre industrie de défense.",
-      "w": "Groupe de contact pour la défense de l'Ukraine",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261111-1",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "11 novembre 2026",
-      "t": "Ukraine-Russie : reprise des négociations directes à Abou Dhabi",
-      "q": "Quel résultat concret les négociations russo-ukrainiennes d'Abou Dhabi ont-elles produit ?",
-      "a": "Un vaste échange de prisonniers",
-      "x": [
-        "Un cessez-le-feu général",
-        "Une zone démilitarisée",
-        "Un gel de la ligne de front"
-      ],
-      "r": "Les 10 et 11 novembre, Russes et Ukrainiens ont négocié directement à Abou Dhabi, pour la première fois depuis neuf mois, avec les émissaires américains Steve Witkoff et Jared Kushner comme médiateurs. Ils se sont accordés sur un vaste échange de prisonniers, sans avancée sur le fond : Moscou exige le retrait ukrainien de toute la région de Donetsk, ce que Kiev refuse. Le 12 novembre, les deux émissaires ont été reçus plus de quatre heures par Vladimir Poutine au Kremlin.",
-      "o": "Les échanges de prisonniers sont des mesures de confiance : ils entretiennent le dialogue quand la question territoriale reste bloquée.",
-      "c": "Depuis l'invasion de février 2022, les rares négociations directes ont surtout produit des échanges de prisonniers, souvent avec la médiation des Émirats arabes unis : en mai 2025 à Istanbul, les deux camps avaient ainsi convenu d'un échange de 1 000 prisonniers contre 1 000. Revenu à la Maison Blanche en 2025, Donald Trump a confié les discussions avec Moscou à Steve Witkoff, promoteur immobilier devenu émissaire spécial, rejoint ensuite par son gendre Jared Kushner ; un plan américain en 28 points, présenté en novembre 2025, avait été jugé trop favorable à Moscou par Kiev et les Européens. Le point de blocage reste le Donbass : la Russie revendique toute la région de Donetsk, dont l'Ukraine contrôle encore une partie qu'elle a fortifiée.",
-      "w": "Négociations de paix russo-ukrainiennes",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261113-1",
-      "g": "Semaine du 9 novembre 2026",
-      "y": 2026,
-      "d": "13 novembre 2026",
-      "t": "Washington annonce une rencontre inédite Trump-Poutine-Xi en Chine",
-      "q": "Sur quel sujet la Maison Blanche veut-elle centrer la rencontre entre Donald Trump, Vladimir Poutine et Xi Jinping ?",
-      "a": "La maîtrise des armes nucléaires",
-      "x": [
-        "Le statut futur de Taïwan",
-        "La fin de la guerre en Ukraine",
-        "Les droits de douane américains"
-      ],
-      "r": "Le 13 novembre, la Maison Blanche a annoncé une première rencontre à trois entre Donald Trump, Vladimir Poutine et Xi Jinping, en marge du sommet de l'APEC à Shenzhen, les 18 et 19 novembre. Washington veut y parler de prolifération et de maîtrise des armes nucléaires, alors que le traité russo-américain New START a expiré en février 2026. La guerre contre l'Iran et le commerce sont aussi au programme ; à Moscou, un député a parlé d'un possible « nouveau Yalta ».",
-      "o": "Une négociation entre les trois grandes puissances nucléaires, sans les Européens, ravive la crainte d'un partage du monde en zones d'influence.",
-      "c": "Créée en 1989, la Coopération économique pour l'Asie-Pacifique (APEC) réunit 21 économies du pourtour du Pacifique, dont les États-Unis, la Chine, la Russie et le Japon ; Taïwan y siège sous le nom de « Taipei chinois ». La Chine présidait le forum en 2026 et avait choisi Shenzhen, l'une des premières zones économiques spéciales ouvertes par Deng Xiaoping en 1980 et symbole de son essor industriel. La formule de « nouveau Yalta » renvoie à la conférence de février 1945 où Roosevelt, Churchill et Staline avaient préparé l'après-guerre : elle reste, surtout en Europe centrale, le symbole d'un partage du continent entre grandes puissances, décidé sans les peuples concernés.",
-      "w": "Conférence de Yalta",
       "maj": 1
     }
   ]
