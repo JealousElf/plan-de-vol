@@ -1,23 +1,32 @@
 {
- "maj": "2026-12-26T00:18:26.428Z",
+ "maj": "2026-12-26T11:48:21.446Z",
  "articles": [
   {
-   "t": "Tchad : plusieurs militaires tués lors d’une attaque de Boko Haram, Emmanuel Macron dénonce un nouvel acte de « terrorisme »",
+   "t": "Ce que l'on sait de l'engin volant abattu en Finlande, décrit comme étant \"très probablement un missile de croisière russe\" transportant des explosifs",
+   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/ce-que-l-on-sait-de-l-engin-volant-abattu-en-finlande-decrit-comme-etant-tres-probablement-un-missile-de-croisiere-russe-transportant-des-explosifs_8344322.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T17:27:13.000Z",
+   "n": 4,
+   "i": "https://www.franceinfo.fr/pictures/wUvP1smuHqdQ0tvMxI0WuBJIwew/0x223:2599x1685/432x243/filters:format(jpg)/2026/12/25/6b2e86685707e607674515.jpg"
+  },
+  {
+   "t": "Tchad : 56 militaires tués lors d’une attaque de Boko Haram, Emmanuel Macron dénonce un nouvel acte de « terrorisme »",
    "u": "https://www.lemonde.fr/afrique/article/2026/12/26/tchad-plusieurs-militaires-tues-lors-d-une-attaque-de-boko-haram-emmanuel-macron-denonce-un-nouvel-acte-de-terrorisme_6825361_3212.html",
    "s": "Le Monde",
    "th": "int",
-   "d": "2026-12-26T00:01:28.000Z",
-   "n": 1,
+   "d": "2026-12-26T00:01:26.000Z",
+   "n": 2,
    "i": "https://img.lemde.fr/2026/05/07/194/0/5437/2718/644/322/60/0/d3049da_ftp-1-kohx1h59fvnu-5966178-01-06.jpg"
   },
   {
-   "t": "Missile russe abattu en Finlande : nouveau signe de la menace qui plane sur les pays européens",
-   "u": "https://www.lemonde.fr/international/article/2026/12/25/la-finlande-abat-un-missile-russe-signe-de-la-fermete-de-l-otan-face-aux-provocations-du-kremlin_6825304_3210.html",
+   "t": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France",
+   "u": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html",
    "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T19:45:02.000Z",
-   "n": 1,
-   "i": "https://img.lemde.fr/2026/12/23/218/0/2599/1299/644/322/60/0/b9bb0e3_ftp-1-zrtpxs2nxnfh-6fe1992c874e46c0ab741f0273fb3a49-0-ca9c01b44db74c1ca1b2988fc8977063.jpg"
+   "th": "pol",
+   "d": "2026-12-24T16:40:19.000Z",
+   "n": 2,
+   "i": "https://img.lemde.fr/2025/07/17/250/0/3000/1500/644/322/60/0/374fffb_upload-1-czi5zzhyld8a-frame-404.jpg"
   },
   {
    "t": "Le ministère des Armées se met en quête d’un nouvel hélicoptère pour la formation initiale des pilotes militaires",
@@ -29,27 +38,256 @@
    "i": "https://www.opex360.com/wp-content/uploads/ealat-20261224.jpg"
   },
   {
-   "t": "Présidentielle 2027 : Bercy missionne quatre économistes pour faire des propositions concrètes afin de réduire le déficit",
-   "u": "https://www.lemonde.fr/politique/article/2026/12/25/jean-luc-tavernier-xavier-jaravel-natacha-valla-xavier-ragot-bercy-missionne-quatre-economistes-pour-faire-des-propositions-concretes-afin-de-reduire-le-deficit_6825301_823448.html",
-   "s": "Le Monde",
+   "t": "Premier cercle cannois, famille libérale et figures médiatiques : on vous présente la galaxie David Lisnard pour la présidentielle",
+   "u": "https://www.franceinfo.fr/elections/premier-cercle-cannois-famille-liberale-et-figures-mediatiques-on-vous-presente-la-galaxie-david-lisnard-pour-la-presidentielle_8338409.html#xtor=RSS-3-%5Bpolitique%5D",
+   "s": "franceinfo",
    "th": "pol",
-   "d": "2026-12-25T18:11:54.000Z",
+   "d": "2026-12-26T06:00:36.000Z",
    "n": 1,
-   "i": "https://img.lemde.fr/2026/12/17/666/0/8000/4000/644/322/60/0/138fbae_upload-1-jwhsykbz4r6i-jmug261216056.jpg"
-  },
-  {
-   "t": "Un F/A-18 Hornet finlandais a abattu un drone inconnu près de la ville de Pihtipudas",
-   "u": "https://www.opex360.com/2026/12/23/un-f-a-18-hornet-finlandais-a-abattu-un-drone-inconnu-pres-de-la-ville-de-pihtipudas/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-23T15:20:00.000Z",
-   "n": 2,
-   "i": "https://www.opex360.com/wp-content/uploads/f18-finlande-20261223.jpg"
+   "i": "https://www.franceinfo.fr/pictures/tx8_oiHjBVZ_FtN1md-nEmzeMEQ/0x32:5976x3393/432x243/filters:format(jpg)/2026/12/21/6b290c9dc2643050704173.jpg"
   }
  ],
  "fil": [
   {
-   "t": "En Equateur, au moins huit morts après des inondations et des glissements de terrain liés à El Niño",
+   "t": "Ebola en République démocratique du Congo : l’épidémie a fait plus de 7 000 morts, malgré des « signes positifs » dans quatre provinces",
+   "u": "https://www.lemonde.fr/afrique/article/2026/12/26/ebola-en-republique-democratique-du-congo-l-epidemie-a-fait-plus-de-7-000-morts-malgre-des-signes-positifs-dans-quatre-provinces_6825496_3212.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T11:38:31.000Z"
+  },
+  {
+   "t": "Chaleur, sécheresse, incendies… Le phénomène El Niño provoque des records de température en Colombie",
+   "u": "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/chaleur-secheresse-incendies-le-phenomene-el-nino-provoque-des-records-de-temperature-en-colombie_8345054.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T11:25:13.000Z"
+  },
+  {
+   "t": "En Ukraine, des frappes russes intervenues dans la nuit, dès la fin de la trêve de Noël, font au moins deux morts à Kiev et Zaporijjia",
+   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/kiev-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel_8344967.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T11:10:01.000Z"
+  },
+  {
+   "t": "Noël est fabriqué à Yiwu et à Shenzhen",
+   "u": "https://legrandcontinent.eu/fr/2026/12/26/noel-est-fabrique-a-yiwu-et-a-shenzhen/",
+   "s": "Le Grand Continent",
+   "th": "int",
+   "d": "2026-12-26T11:07:00.000Z"
+  },
+  {
+   "t": "La Finlande suspecte la Russie d'une nouvelle violation de son espace aérien",
+   "u": "https://www.franceinfo.fr/monde/russie/la-finlande-suspecte-la-russie-d-une-nouvelle-violation-de-son-espace-aerien_8344979.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T11:03:05.000Z"
+  },
+  {
+   "t": "Vietnam : 190 000 dollars oubliés à Tan Son Nhut, une passagère pour Singapour retrouve tout son argent",
+   "u": "https://www.air-journal.fr/2026-12-26-vietnam-190-000-dollars-oublies-a-tan-son-nhut-une-passagere-pour-singapour-retrouve-tout-son-argent-5285237.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T11:00:42.000Z"
+  },
+  {
+   "t": "Au Guatemala, l’organisation indigène des 48 Cantons, prête à reprendre la lutte pour la démocratie",
+   "u": "https://www.lemonde.fr/international/article/2026/12/26/au-guatemala-l-organisation-indigene-des-48-cantons-prete-a-reprendre-la-lutte-pour-la-democratie_6825494_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T11:00:09.000Z"
+  },
+  {
+   "t": "« Les gens hurlaient en appelant leurs enfants emportés par l’eau » : en RDC, la désolation à Kinshasa, balayée par des pluies meurtrières",
+   "u": "https://www.lemonde.fr/international/article/2026/12/26/les-gens-hurlaient-en-appelant-leurs-enfants-emportes-par-l-eau-en-rdc-la-desolation-dans-la-capitale-balayee-par-des-pluies-meurtrieres_6825491_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T10:56:45.000Z"
+  },
+  {
+   "t": "Au Bangladesh, des milliers de partisans de l’ex-première ministre renversée manifestent avant son possible retour d’exil",
+   "u": "https://www.lemonde.fr/international/article/2026/12/26/au-bangladesh-des-milliers-de-partisans-de-l-ex-premiere-ministre-renversee-manifestent-avant-son-possible-retour-d-exil_6825490_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T10:36:23.000Z"
+  },
+  {
+   "t": "Après l’attentat de Trappes, le poison du racisme à Lisieux",
+   "u": "https://www.lemonde.fr/idees/article/2026/12/26/apres-l-attentat-de-trappes-le-poison-du-racisme-a-lisieux_6825487_3232.html",
+   "s": "Le Monde",
+   "th": "pol",
+   "d": "2026-12-26T10:00:08.000Z"
+  },
+  {
+   "t": "Air Tahiti Nui ajuste son réseau face au coût du carburant : Papeete – Sydney inaugurée, Tokyo-Narita en pause l’été 2027",
+   "u": "https://www.air-journal.fr/2026-12-26-air-tahiti-nui-ajuste-son-reseau-face-cout-du-carburant-papeete-sydney-inauguree-tokyo-narita-en-pause-lete-2027-5285227.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T10:00:05.000Z"
+  },
+  {
+   "t": "Au Brésil, au moins 14 morts dans l'incendie d'une maison de retraite",
+   "u": "https://www.franceinfo.fr/monde/bresil/au-bresil-au-moins-14-morts-dans-l-incendie-d-une-maison-de-retraite_8345045.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T09:36:09.000Z"
+  },
+  {
+   "t": "Grèves au Portugal : 175 vols easyJet déjà supprimés pour le Nouvel An, Ryanair touchée dès le 27 décembre",
+   "u": "https://www.air-journal.fr/2026-12-26-greves-au-portugal-175-vols-easyjet-deja-supprimes-pour-le-nouvel-an-ryanair-touchee-des-le-27-decembre-5285243.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T09:00:48.000Z"
+  },
+  {
+   "t": "« Qu’y a-t-il de plus sain que les controverses politiques de réveillon à l’heure des bulles algorithmiques ? »",
+   "u": "https://www.lemonde.fr/idees/article/2026/12/26/qu-y-a-t-il-de-plus-sain-que-les-controverses-politiques-de-reveillon-a-l-heure-des-bulles-algorithmiques_6825481_3232.html",
+   "s": "Le Monde",
+   "th": "pol",
+   "d": "2026-12-26T09:00:12.000Z"
+  },
+  {
+   "t": "C'est Benjamin... en boîte de nuit à Kirrwiller",
+   "u": "https://www.franceinfo.fr/politique/c-est-benjamin-en-boite-de-nuit-a-kirrwiller_8343065.html#xtor=RSS-3-%5Bpolitique%5D",
+   "s": "franceinfo",
+   "th": "pol",
+   "d": "2026-12-26T09:00:02.000Z"
+  },
+  {
+   "t": "États-Unis : de fortes intempéries paralysent le pays",
+   "u": "https://www.franceinfo.fr/monde/usa/etats-unis-de-fortes-intemperies-paralysent-le-pays_8345027.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T08:46:11.000Z"
+  },
+  {
+   "t": "REX : Quand les bagages à main ralentissent l’évacuation d’urgence d’un ATR 72",
+   "u": "https://www.aerobuzz.fr/transport-aerien/rex-quand-les-bagages-a-main-ralentissent-levacuation-durgence-dun-atr-72/",
+   "s": "Aerobuzz",
+   "th": "aero",
+   "d": "2026-12-26T08:30:00.000Z"
+  },
+  {
+   "t": "Farm Bill : la nouvelle loi américaine qui menace les appellations d'origine européennes",
+   "u": "https://www.franceinfo.fr/monde/usa/presidentielle/donald-trump/farm-bill-la-nouvelle-loi-americaine-qui-menace-les-appellations-d-origine-europeennes_8345021.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T08:19:40.000Z"
+  },
+  {
+   "t": "La Compagnie, 100% classe Affaires, ouvre une base à Milan-Malpensa et lance Düsseldorf – New York-Newark en 2027",
+   "u": "https://www.air-journal.fr/2026-12-26-285218-5285218.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T08:00:02.000Z"
+  },
+  {
+   "t": "Nouvel An en Italie : à Naples, la salade de renfort avec le chef Stefano Marano",
+   "u": "https://www.franceinfo.fr/replay-radio/cuisiniers-d-ailleurs/nouvel-an-en-italie-a-naples-la-salade-de-renfort-avec-le-chef-stefano-marano_8314323.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T07:50:39.000Z"
+  },
+  {
+   "t": "En Inde, une explosion meurtrière dans une mine illégale dans l’Etat du Meghalaya fait au moins huit morts",
+   "u": "https://www.lemonde.fr/international/article/2026/12/26/en-inde-une-explosion-meurtriere-dans-une-mine-illegale-dans-l-etat-du-meghalaya-fait-au-moins-huit-morts_6825477_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T07:34:40.000Z"
+  },
+  {
+   "t": "Données des passagers aériens : Trump attaqué en justice après la flambée des arrestations de l’ICE",
+   "u": "https://www.air-journal.fr/2026-12-26-donnees-des-passagers-aeriens-trump-attaque-en-justice-apres-la-flambee-des-arrestations-de-lice-5285231.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T07:00:34.000Z"
+  },
+  {
+   "t": "Inondations : au moins 115 morts à Kinshasa",
+   "u": "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/inondations-et-crues/inondations-au-moins-115-morts-a-kinshasa_8344694.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T07:00:02.000Z"
+  },
+  {
+   "t": "Le Boléro de Ravel : derrière l’œuvre planétaire, la bataille sans fin du droit d’auteur",
+   "u": "https://www.publicsenat.fr/actualites/politique/le-bolero-de-ravel-derriere-loeuvre-planetaire-la-bataille-sans-fin-du-droit-dauteur",
+   "s": "Public Sénat",
+   "th": "pol",
+   "d": "2026-12-26T07:00:00.000Z"
+  },
+  {
+   "t": "\"Un drone met des heures à parcourir la même distance\" : pourquoi le tir d'un missile balistique FP-7 est important pour l'Ukraine face à la Russie",
+   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/un-drone-met-des-heures-a-parcourir-la-meme-distance-pourquoi-le-tir-d-un-missile-balistique-fp-7-est-important-pour-l-ukraine-face-a-la-russie_8341664.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T06:01:23.000Z"
+  },
+  {
+   "t": "Kérosène en repli : Cathay Pacific baisse de nouveau ses surcharges carburant de 18% au 1er janvier",
+   "u": "https://www.air-journal.fr/2026-12-26-kerosene-en-repli-cathay-pacific-baisse-de-nouveau-ses-surcharges-carburant-de-18-au-1er-janvier-5285147.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-26T06:00:09.000Z"
+  },
+  {
+   "t": "26 décembre 1774 : création par ordonnance du Roi du Corps royal d’Infanterie de la Marine.",
+   "u": "https://theatrum-belli.com/26-decembre-1774-creation-par-ordonnance-du-roi-du-corps-royal-dinfanterie-de-la-marine/",
+   "s": "Theatrum Belli",
+   "th": "def",
+   "d": "2026-12-26T05:30:00.000Z"
+  },
+  {
+   "t": "En Syrie, deux ans après la fin du régime Al-Assad, le brumeux marché des pièces de l’organisation Etat islamique, vendues à prix d’or",
+   "u": "https://www.lemonde.fr/m-perso/article/2026/12/26/en-syrie-deux-ans-apres-la-fin-du-regime-al-assad-le-brumeux-marche-des-pieces-de-l-organisation-etat-islamique-vendues-a-prix-d-or_6825467_4497916.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T05:00:21.000Z"
+  },
+  {
+   "t": "En Ukraine, les crimes de guerre contre l’environnement, terrain d’une bataille judiciaire sans précédent",
+   "u": "https://www.lemonde.fr/planete/article/2026/12/26/en-ukraine-les-crimes-de-guerre-contre-l-environnement-terrain-d-une-bataille-judiciaire-sans-precedent_6825465_3244.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T05:00:08.000Z"
+  },
+  {
+   "t": "Présidentielle 2027 : l’avenir incertain d’Ambroise de Rancourt, artisan de la « normalisation » de Marine Le Pen",
+   "u": "https://www.lemonde.fr/politique/article/2026/12/26/presidentielle-2027-l-avenir-incertain-d-ambroise-de-rancourt-artisan-de-la-normalisation-de-marine-le-pen_6825464_823448.html",
+   "s": "Le Monde",
+   "th": "pol",
+   "d": "2026-12-26T05:00:08.000Z"
+  },
+  {
+   "t": "Estonie : des cours de drone dans les lycées",
+   "u": "https://www.franceinfo.fr/monde/estonie-des-cours-de-drone-dans-les-lycees_8343254.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-26T05:00:01.000Z"
+  },
+  {
+   "t": "Opération « Boléro-Paprika » : quand la France expulsait des réfugiés espagnols vers des pays d’Europe de l’Est en pleine guerre froide",
+   "u": "https://www.lemonde.fr/histoire/article/2026/12/26/operation-bolero-paprika-quand-la-france-expulsait-des-refugies-espagnols-vers-l-urss-en-pleine-guerre-froide_6825462_4655323.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-26T04:30:04.000Z"
+  },
+  {
+   "t": "Entre Emmanuel Macron et les journalistes, l’histoire d’une grande défiance",
+   "u": "https://www.lemonde.fr/politique/article/2026/12/26/entre-emmanuel-macron-et-les-journalistes-l-histoire-d-une-grande-defiance_6825461_823448.html",
+   "s": "Le Monde",
+   "th": "pol",
+   "d": "2026-12-26T04:30:04.000Z"
+  },
+  {
+   "t": "CHRONICORUM BELLI du 26 décembre",
+   "u": "https://theatrum-belli.com/chronicorum-belli-du-26-decembre/",
+   "s": "Theatrum Belli",
+   "th": "def",
+   "d": "2026-12-26T04:09:40.000Z"
+  },
+  {
+   "t": "En Equateur, au moins 17 morts après des inondations et des glissements de terrain liés à El Niño",
    "u": "https://www.lemonde.fr/climat/article/2026/12/26/en-equateur-au-moins-huit-morts-apres-des-inondations-et-des-glissements-de-terrain-lies-a-el-nino_6825328_1652612.html",
    "s": "Le Monde",
    "th": "int",
@@ -63,11 +301,18 @@
    "d": "2026-12-25T23:03:39.000Z"
   },
   {
-   "t": "Un groupe irakien pro-Iran revendique l’attaque menée jeudi au Koweït",
+   "t": "Un groupe irakien pro-Iran revendique une attaque menée jeudi au Koweït",
    "u": "https://www.lemonde.fr/international/article/2026/12/25/un-groupe-irakien-pro-iran-revendique-l-attaque-menee-jeudi-au-koweit_6825307_3210.html",
    "s": "Le Monde",
    "th": "int",
-   "d": "2026-12-25T22:12:25.000Z"
+   "d": "2026-12-25T22:12:24.000Z"
+  },
+  {
+   "t": "Pour son discours de Noël, Charles III rompt avec la tradition et met en garde contre les dangers de l'intelligence artificielle",
+   "u": "https://www.franceinfo.fr/monde/royaume-uni/roi-charles-iii/pour-son-discours-de-noel-charles-iii-rompt-avec-la-tradition-et-met-en-garde-contre-les-dangers-de-l-intelligence-artificielle_8344670.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T20:38:49.000Z"
   },
   {
    "t": "Pérou : le bilan de la coulée de boue, provoquée par des pluies liées à El Niño, s’alourdit à 73 morts",
@@ -75,6 +320,20 @@
    "s": "Le Monde",
    "th": "int",
    "d": "2026-12-25T19:10:56.000Z"
+  },
+  {
+   "t": "En Israël, Gadi Eisenkot veut rétablir la pratique des réunions régulières avec le chef de l'opposition, Benyamin Nétanyahou",
+   "u": "https://www.franceinfo.fr/monde/israel/en-israel-gadi-eisenkot-veut-retablir-la-pratique-des-reunions-regulieres-avec-le-chef-de-l-opposition-benyamin-netanyahou_8344619.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T19:09:32.000Z"
+  },
+  {
+   "t": "Présidentielle 2027 : Bercy missionne quatre économistes pour faire des propositions concrètes afin de réduire le déficit",
+   "u": "https://www.lemonde.fr/politique/article/2026/12/25/jean-luc-tavernier-xavier-jaravel-natacha-valla-xavier-ragot-bercy-missionne-quatre-economistes-pour-faire-des-propositions-concretes-afin-de-reduire-le-deficit_6825301_823448.html",
+   "s": "Le Monde",
+   "th": "pol",
+   "d": "2026-12-25T18:11:54.000Z"
   },
   {
    "t": "Ladislas Vergne, maire de Chartres : « Seule une action publique forte peut faire contrepoids à la loi du marché »",
@@ -98,11 +357,25 @@
    "d": "2026-12-25T17:00:00.000Z"
   },
   {
+   "t": "Un Français sur cinq est-il mal ou non inscrit sur les listes électorales, comme l'affirme la députée LFI Aurélie Trouvé ?",
+   "u": "https://www.franceinfo.fr/replay-radio/le-vrai-du-faux/un-francais-sur-cinq-est-il-mal-ou-non-inscrit-sur-les-listes-electorales-comme-l-affirme-la-deputee-lfi-aurelie-trouve_8314464.html#xtor=RSS-3-%5Bpolitique%5D",
+   "s": "franceinfo",
+   "th": "pol",
+   "d": "2026-12-25T16:20:14.000Z"
+  },
+  {
    "t": "Un ex-médecin condamné à 15 ans de prison pour viols retrouvé à Lille, après deux ans de cavale",
    "u": "https://www.lemonde.fr/societe/article/2026/12/25/un-ex-medecin-condamne-pour-viols-retrouve-a-lille-apres-deux-ans-de-cavale_6825287_3224.html",
    "s": "Le Monde",
    "th": "pol",
    "d": "2026-12-25T16:18:12.000Z"
+  },
+  {
+   "t": "La Chine prédit un \"chaos\" provoqué par les restrictions américaines sur les puces et promet \"de fermes contre-mesures\"",
+   "u": "https://www.franceinfo.fr/monde/chine/la-chine-predit-un-chaos-provoque-par-les-restrictions-americaines-sur-les-puces-et-promet-de-fermes-contre-mesures_8344451.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T16:15:38.000Z"
   },
   {
    "t": "25 août 1689 : Walcourt, le maréchal d’Humières se brise sur la petite ville",
@@ -126,20 +399,6 @@
    "d": "2026-12-25T15:55:39.000Z"
   },
   {
-   "t": "24 novembre 1643 : Tuttlingen, l’armée weimarienne surprise dans ses quartiers d’hiver",
-   "u": "https://theatrum-belli.com/bataille-tuttlingen-24-novembre-1643/",
-   "s": "Theatrum Belli",
-   "th": "def",
-   "d": "2026-12-25T15:55:35.000Z"
-  },
-  {
-   "t": "26 mai 1642 : Honnecourt, les tercios de Francisco de Melo écrasent l’armée du maréchal de Guiche",
-   "u": "https://theatrum-belli.com/bataille-honnecourt-26-mai-1642-guiche-melo/",
-   "s": "Theatrum Belli",
-   "th": "def",
-   "d": "2026-12-25T15:55:32.000Z"
-  },
-  {
    "t": "Au Soudan, l’armée accuse les paramilitaires d’avoir lancé une attaque de l’Ethiopie voisine, les affrontements ont fait trois morts",
    "u": "https://www.lemonde.fr/international/article/2026/12/25/au-soudan-l-armee-accuse-les-paramilitaires-d-avoir-lance-leur-attaque-de-l-ethiopie-les-affrontements-ont-fait-trois-morts_6825284_3210.html",
    "s": "Le Monde",
@@ -147,11 +406,25 @@
    "d": "2026-12-25T15:54:19.000Z"
   },
   {
+   "t": "Les lunettes connectées Meta dans le viseur des justices européennes",
+   "u": "https://www.franceinfo.fr/internet/objets-connectes/les-lunettes-connectees-meta-dans-le-viseur-des-justices-europeennes_8344358.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T15:52:20.000Z"
+  },
+  {
    "t": "Mgr Laurent Ulrich, l’archevêque à la foi « paisible et ferme » qui a pacifié le diocèse de Paris, se prépare à devenir cardinal",
    "u": "https://www.lemonde.fr/societe/article/2026/12/25/mgr-laurent-ulrich-l-archeveque-a-la-foi-paisible-et-ferme-qui-a-pacifie-le-diocese-de-paris-se-prepare-a-devenir-cardinal_6825280_3224.html",
    "s": "Le Monde",
    "th": "int",
    "d": "2026-12-25T15:30:02.000Z"
+  },
+  {
+   "t": "\"Noël sans stollen, ce n'est pas Noël\" : les secrets de fabrication de la célèbre brioche allemande",
+   "u": "https://www.franceinfo.fr/monde/europe/allemagne/noel-sans-stollen-ce-n-est-pas-noel-les-secrets-de-fabrication-de-la-celebre-brioche-allemande_8344427.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-25T15:24:10.000Z"
   },
   {
    "t": "30 °C à Tel-Aviv, 25 °C à Jérusalem… en Israël, des records de chaleur enregistrés la semaine de Noël",
@@ -168,25 +441,11 @@
    "d": "2026-12-25T15:00:59.000Z"
   },
   {
-   "t": "« La position du CIO vis-à-vis de la Russie souffre d’un manque de crédibilité et de constance »",
-   "u": "https://www.lemonde.fr/idees/article/2026/12/25/la-position-du-cio-vis-a-vis-de-la-russie-souffre-d-un-manque-de-credibilite-et-de-constance_6825277_3232.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T15:00:00.000Z"
-  },
-  {
-   "t": "Etats-Unis : la Chine promet une riposte après les nouvelles restrictions sur les exportations de puces américaines",
-   "u": "https://www.lemonde.fr/international/article/2026/12/25/etats-unis-la-chine-promet-une-riposte-apres-les-nouvelles-restrictions-sur-les-exportations-de-puces-americaines_6825275_3210.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T14:43:55.000Z"
-  },
-  {
-   "t": "En images : le pape prie pour la fin des « ténèbres » à Gaza, au Soudan et en Ukraine dans sa bénédiction de Noël",
-   "u": "https://www.lemonde.fr/international/video/2026/12/25/en-images-le-pape-prie-pour-la-fin-des-tenebres-a-gaza-au-soudan-et-en-ukraine-dans-sa-benediction-de-noel_6825274_3210.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T14:28:25.000Z"
+   "t": "\"Je viens de 2026 et la situation est critique\" : François Hollande partage une vidéo de vœux aux allures de clip de campagne pour la présidentielle",
+   "u": "https://www.franceinfo.fr/elections/je-viens-de-2026-et-la-situation-est-critique-francois-hollande-partage-une-video-de-v-ux-aux-allures-de-clip-de-campagne-pour-la-presidentielle_8344331.html#xtor=RSS-3-%5Bpolitique%5D",
+   "s": "franceinfo",
+   "th": "pol",
+   "d": "2026-12-25T14:15:38.000Z"
   },
   {
    "t": "Ryanair se retire d’Oslo, se renforce ailleurs : la low cost continue d’ajuster son réseau aux taxes aériennes et redevances aéroportuaires",
@@ -196,39 +455,11 @@
    "d": "2026-12-25T14:00:52.000Z"
   },
   {
-   "t": "En Corée du Sud, le Parti démocrate au pouvoir fragilisé par une forte mobilisation étudiante",
-   "u": "https://www.lemonde.fr/international/article/2026/12/25/en-coree-du-sud-le-parti-democrate-au-pouvoir-fragilise-par-une-forte-mobilisation-etudiante_6825272_3210.html",
-   "s": "Le Monde",
+   "t": "Le pape Léon XIV prie pour Gaza, l'Ukraine et le Soudan lors de sa bénédiction de Noël",
+   "u": "https://www.rfi.fr/fr/monde/20261225-le-pape-l%C3%A9on-xiv-prie-pour-gaza-l-ukraine-et-le-soudan-lors-de-sa-b%C3%A9n%C3%A9diction-de-no%C3%ABl",
+   "s": "RFI",
    "th": "int",
-   "d": "2026-12-25T14:00:06.000Z"
-  },
-  {
-   "t": "Avec une économie dopée aux exportations, la Chine ne parvient pas à stimuler la consommation des ménages",
-   "u": "https://www.lemonde.fr/economie/article/2026/12/25/avec-une-economie-dopee-aux-exportations-la-chine-ne-parvient-pas-stimuler-la-consommation-des-menages_6825271_3234.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T14:00:06.000Z"
-  },
-  {
-   "t": "Aux Etats-Unis, neige, vent et pluies torrentielles perturbent les transports et les fêtes de fin d’année",
-   "u": "https://www.lemonde.fr/international/article/2026/12/25/aux-etats-unis-neige-vent-et-pluies-torrentielles-perturbent-les-transports-et-les-fetes-de-fin-d-annee_6825270_3210.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T13:44:01.000Z"
-  },
-  {
-   "t": "Kinshasa : les images des inondations mortelles provoquées par les fortes pluies",
-   "u": "https://www.lemonde.fr/international/video/2026/12/25/kinshasa-les-images-des-inondations-mortelles-provoquees-par-les-fortes-pluies_6825269_3210.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T13:39:04.000Z"
-  },
-  {
-   "t": "« Retour pour un meilleur futur » : l’étrange clip relayé par François Hollande où il apparaît comme le sauveur de la France",
-   "u": "https://www.lemonde.fr/politique/article/2026/12/25/retour-pour-un-meilleur-futur-l-etrange-clip-relaye-par-francois-hollande-ou-il-apparait-comme-le-sauveur-de-la-france_6825268_823448.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-25T13:33:45.000Z"
+   "d": "2026-12-25T13:34:42.000Z"
   },
   {
    "t": "En Guadeloupe, un homme tué par des gendarmes lors du braquage d’un petit supermarché à Sainte-Rose",
@@ -236,237 +467,6 @@
    "s": "Le Monde",
    "th": "pol",
    "d": "2026-12-25T13:28:42.000Z"
-  },
-  {
-   "t": "En Tunisie, la peine de Chawki Tabib, ex-président d’une instance anticorruption, réduite en appel à six ans de prison",
-   "u": "https://www.lemonde.fr/afrique/article/2026/12/25/en-tunisie-la-peine-de-chawki-tabib-ex-president-d-une-instance-anticorruption-reduite-en-appel-a-six-ans-de-prison_6825266_3212.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T13:18:00.000Z"
-  },
-  {
-   "t": "Sanctions américaines et sécurité : la Thaïlande interdit Mahan Air, des passagers iraniens bloqués et en colère à Phuket",
-   "u": "https://www.air-journal.fr/2026-12-25-sanctions-americaines-et-securite-la-thailande-interdit-mahan-air-des-passagers-iraniens-bloques-et-en-colere-a-phuket-5285221.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T13:00:21.000Z"
-  },
-  {
-   "t": "Derrière la disparition d’adolescents tunisiens durant un séjour linguistique à Londres, la piste d’une fuite organisée",
-   "u": "https://www.lemonde.fr/afrique/article/2026/12/25/derriere-la-disparition-d-adolescents-tunisiens-durant-un-sejour-linguistique-a-londres-la-piste-d-une-fuite-organisee_6825263_3212.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-25T13:00:04.000Z"
-  },
-  {
-   "t": "Joyeux Noël chez Helvetic Airways : une copropriétaire offre 2 000 francs de sa poche à chacun de ses 600 employés",
-   "u": "https://www.air-journal.fr/2026-12-25-joyeux-noel-chez-helvetic-airways-une-coproprietaire-offre-2-000-francs-de-sa-poche-a-chacun-de-ses-600-employes-5285203.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T12:00:15.000Z"
-  },
-  {
-   "t": "Le blindé Jaguar a démontré sa capacité à évoluer en milieu montagnard",
-   "u": "https://www.opex360.com/2026/12/25/le-blinde-jaguar-a-demontre-sa-capacite-a-evoluer-en-milieu-montagnard/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-25T11:21:51.000Z"
-  },
-  {
-   "t": "Bons plans : le Maghreb au départ de Lille, Bruxelles et Charleroi dès 62 € l’aller-retour",
-   "u": "https://www.air-journal.fr/2026-12-25-bons-plans-le-maghreb-au-depart-de-lille-bruxelles-et-charleroi-des-62-e-laller-retour-5285201.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T11:00:55.000Z"
-  },
-  {
-   "t": "Les baptèmes de l’air en Spitfire reprennent à Solent en 2027",
-   "u": "https://www.aerobuzz.fr/aviation-generale/les-baptemes-de-lair-en-spitfire-reprennent-a-solent-en-2027/",
-   "s": "Aerobuzz",
-   "th": "aero",
-   "d": "2026-12-25T10:30:00.000Z"
-  },
-  {
-   "t": "Valises piégées : le « bag tag switch », ou comment des passagers deviennent passeurs de drogue malgré eux",
-   "u": "https://www.air-journal.fr/2026-12-25-valises-piegees-le-bag-tag-switch-ou-comment-des-passagers-deviennent-passeurs-de-drogue-malgre-eux-5285197.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T10:00:56.000Z"
-  },
-  {
-   "t": "Zone Militaire vous souhaite un très joyeux Noël 2026 !",
-   "u": "https://www.opex360.com/2026/12/25/zone-militaire-vous-souhaite-un-tres-joyeux-noel-2026/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-25T10:00:12.000Z"
-  },
-  {
-   "t": "Le plan du SSA pour transformer trains et bus en ambulances improvisées",
-   "u": "https://forcesoperations.com/le-plan-du-ssa-pour-transformer-trains-et-bus-en-ambulances-improvisees/",
-   "s": "Forces Operations Blog",
-   "th": "def",
-   "d": "2026-12-25T09:22:43.000Z"
-  },
-  {
-   "t": "Hong Kong : l’aéroport rompt avec un sous-traitant accusé d’avoir rempli lui-même des votes Skytrax",
-   "u": "https://www.air-journal.fr/2026-12-25-hong-kong-laeroport-rompt-avec-un-sous-traitant-accuse-davoir-rempli-lui-meme-des-votes-skytrax-5285194.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T09:00:16.000Z"
-  },
-  {
-   "t": "NOËL 2026 / « Carnets de l’espace », la conquête spatiale autrement",
-   "u": "https://www.aerobuzz.fr/culture-aero/noel-2026-carnets-de-lespace-la-conquete-spatiale-autrement/",
-   "s": "Aerobuzz",
-   "th": "aero",
-   "d": "2026-12-25T08:30:00.000Z"
-  },
-  {
-   "t": "Surréservation et enchères au pied du vol : American Airlines offre jusqu’à 8 000 dollars à des passagers pour renoncer à un vol vers Shanghai",
-   "u": "https://www.air-journal.fr/2026-12-25-surreservation-et-encheres-au-pied-du-vol-american-airlines-offre-jusqua-8-000-dollars-a-des-passagers-pour-renoncer-a-un-vol-vers-shanghai-5285174.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T08:00:54.000Z"
-  },
-  {
-   "t": "Norse Atlantic UK : 171 millions de dollars de trous dans la caisse après l’effondrement",
-   "u": "https://www.air-journal.fr/2026-12-25-norse-atlantic-uk-171-millions-de-dollars-de-trous-dans-la-caisse-apres-leffondrement-5285176.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T07:00:31.000Z"
-  },
-  {
-   "t": "« La guerre totale dans le monde » (à la TV)",
-   "u": "https://www.areion24.news/2026/12/25/la-guerre-totale-dans-le-monde-a-la-tv/",
-   "s": "Areion24",
-   "th": "def",
-   "d": "2026-12-25T06:40:49.000Z"
-  },
-  {
-   "t": "Air India veut faire de Mumbai son deuxième hub international, avec 22 nouvelles lignes dès avril 2027",
-   "u": "https://www.air-journal.fr/2026-12-25-air-india-veut-faire-de-mumbai-son-deuxieme-hub-international-avec-22-nouvelles-lignes-des-avril-2027-5285193.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-25T06:00:26.000Z"
-  },
-  {
-   "t": "En Pologne, le temps consacré à la religion à Noël a été divisé par deux en vingt ans",
-   "u": "https://legrandcontinent.eu/fr/2026/12/25/en-pologne-le-temps-consacre-a-la-religion-a-noel-a-ete-divise-par-deux-en-vingt-ans/",
-   "s": "Le Grand Continent",
-   "th": "int",
-   "d": "2026-12-25T05:00:00.000Z"
-  },
-  {
-   "t": "Le 25 décembre 1910 dans le ciel : La découverte de deux appareils sans doute de Grace et Wellman ?",
-   "u": "https://www.air-journal.fr/2026-12-25-le-25-decembre-1910-dans-le-ciel-la-decouverte-de-deux-appareils-sans-doute-de-grace-et-wellman-5285070.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-24T23:03:35.000Z"
-  },
-  {
-   "t": "L’armée de l’Air & de l’Espace valide une nouvelle capacité pour le drone MQ-9A Reaper",
-   "u": "https://www.opex360.com/2026/12/24/larmee-de-lair-de-lespace-valide-une-nouvelle-capacite-pour-le-drone-mq-9a-reaper/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-24T18:58:47.000Z"
-  },
-  {
-   "t": "Violences sexuelles dans le périscolaire à Paris : un animateur poursuivi pour viol sur mineur remis en liberté sous bracelet électronique",
-   "u": "https://www.lemonde.fr/societe/article/2026/12/24/violences-sexuelles-dans-le-periscolaire-a-paris-un-animateur-poursuivi-pour-viol-sur-mineur-remis-en-liberte-sous-bracelet-electronique_6825117_3224.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-24T17:26:52.000Z"
-  },
-  {
-   "t": "La Royal Navy risque d’être dépourvue de frégates de lutte anti-sous-marine en 2028",
-   "u": "https://www.opex360.com/2026/12/24/la-royal-navy-risque-detre-depourvue-de-fregate-de-lutte-anti-sous-marine-en-2028/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-24T17:26:04.000Z"
-  },
-  {
-   "t": "Cancer du pancréas : Emmanuel Macron annonce un accord pour « un accès accéléré » au médicament Rasonque en France",
-   "u": "https://www.lemonde.fr/sante/article/2026/12/24/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-pour-un-acces-accelere-au-medicament-rasonque-en-france_6825113_1651302.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-24T16:40:19.000Z"
-  },
-  {
-   "t": "ISS : la veille de Noël, deux astronautes sortent en urgence dans l’espace pour effectuer des réparations",
-   "u": "https://www.lemonde.fr/sciences/article/2026/12/24/deux-astronautes-sortent-de-l-iss-pour-y-effectuer-des-reparations_6825110_1650684.html",
-   "s": "Le Monde",
-   "th": "aero",
-   "d": "2026-12-24T16:22:23.000Z"
-  },
-  {
-   "t": "L’Estonie confirme son intention de se doter à nouveau d’une aviation de combat avec l’achat de 6 chasseurs légers",
-   "u": "https://www.opex360.com/2026/12/24/lestonie-confirme-son-intention-de-se-doter-a-nouveau-dune-aviation-de-combat-avec-lachat-de-6-chasseurs-legers/",
-   "s": "Zone Militaire",
-   "th": "def",
-   "d": "2026-12-24T15:45:51.000Z"
-  },
-  {
-   "t": "La dette française désormais détenue à 60 % par des investisseurs étrangers",
-   "u": "https://www.lemonde.fr/politique/article/2026/12/24/la-dette-francaise-desormais-detenue-a-60-par-des-investisseurs-etrangers_6825101_823448.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-24T15:14:50.000Z"
-  },
-  {
-   "t": "Le C919 chinois atterrit à Macao : China Eastern Airlines inaugure sa liaison régulière avec Wi-Fi satellite à bord",
-   "u": "https://www.air-journal.fr/2026-12-24-le-c919-chinois-atterrit-a-macao-china-eastern-airlines-inaugure-sa-liaison-reguliere-avec-wi-fi-satellite-a-bord-5285172.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-24T15:00:30.000Z"
-  },
-  {
-   "t": "Air France aux Antilles-Guyane : un A320 en panne, des vols supprimés du 22 au 24 décembre et des voyageurs en colère",
-   "u": "https://www.air-journal.fr/2026-12-24-air-france-aux-antilles-guyane-un-a320-en-panne-des-vols-supprimes-du-22-au-24-decembre-et-des-voyageurs-en-colere-5285171.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-24T14:00:51.000Z"
-  },
-  {
-   "t": "Élection présidentielle 2027 : un guide pratique pour les repas de Noël",
-   "u": "https://legrandcontinent.eu/fr/2026/12/24/election-presidentielle-2027-un-guide-pratique-pour-les-repas-de-noel/",
-   "s": "Le Grand Continent",
-   "th": "int",
-   "d": "2026-12-24T14:00:00.000Z"
-  },
-  {
-   "t": "L’Australie cherche un remplaçant à ses Hawk",
-   "u": "https://www.aerobuzz.fr/breves-defense/laustralie-cherche-un-remplacant-a-ses-hawk/",
-   "s": "Aerobuzz",
-   "th": "aero",
-   "d": "2026-12-24T14:00:00.000Z"
-  },
-  {
-   "t": "Le bad buzz des marchés de Noël : « Dans le prix de la tartiflette, il y a un bout de la féerie »",
-   "u": "https://www.lemonde.fr/economie/article/2026/12/24/le-bad-buzz-des-marches-de-noel-dans-le-prix-de-la-tartiflette-il-y-a-un-bout-de-la-feerie_6825092_3234.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-24T13:46:31.000Z"
-  },
-  {
-   "t": "Pour un siège incliné, il frappe un passager : un vol Scoot rebrousse chemin, l’agresseur écope de prison",
-   "u": "https://www.air-journal.fr/2026-12-24-pour-un-siege-incline-il-frappe-un-passager-un-vol-scoot-rebrousse-chemin-lagresseur-ecope-de-prison-5285162.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-24T13:00:40.000Z"
-  },
-  {
-   "t": "Quinze sujets de dispute 100 % politique pour animer vos repas de fêtes : LFI et RN, bilan de Macron, vote à 16 ans, clim partout…",
-   "u": "https://www.lemonde.fr/les-decodeurs/article/2026/12/24/quinze-sujets-de-dispute-100-politique-pour-animer-vos-repas-de-fetes-lfi-et-rn-bilan-de-macron-vote-a-16-ans-clim-partout_6825088_4355770.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-24T13:00:17.000Z"
-  },
-  {
-   "t": "Etihad Cargo rappelle l’A330 cargo, en version P2F, neuf ans après l’avoir retiré, pour soulager sa flotte de Boeing 777F",
-   "u": "https://www.air-journal.fr/2026-12-24-etihad-cargo-rappelle-la330-cargo-neuf-ans-apres-lavoir-retire-pour-soulager-sa-flotte-de-boeing-777fetihad-cargo-a-fait-entrer-en-service-un-airbus-a330-200-converti-en-cargo-capable-demport-5285157.html",
-   "s": "Air Journal",
-   "th": "aero",
-   "d": "2026-12-24T12:00:42.000Z"
   }
  ]
 }
