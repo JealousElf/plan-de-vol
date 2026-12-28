@@ -1,23 +1,23 @@
 {
- "maj": "2026-12-27T18:31:05.550Z",
+ "maj": "2026-12-28T00:03:27.574Z",
  "articles": [
   {
-   "t": "Jean-Luc Mélenchon dénonce la préparation d'une \"invasion violente et destructrice\" de Cuba par les États-Unis",
-   "u": "https://www.franceinfo.fr/elections/jean-luc-melenchon-denonce-la-preparation-d-une-invasion-violente-et-destructrice-de-cuba-par-les-etats-unis_8346146.html#xtor=RSS-3-%5Bmonde%5D",
-   "s": "franceinfo",
+   "t": "Finlande : l’engin volant abattu était bien un « missile russe Kh-101 », confirme l’enquête technique",
+   "u": "https://www.lemonde.fr/international/article/2026/12/27/finlande-l-engin-volant-abattu-etait-bien-un-missile-russe-kh-101-confirme-l-enquete-technique_6825904_3210.html",
+   "s": "Le Monde",
    "th": "int",
-   "d": "2026-12-27T16:12:18.000Z",
-   "n": 2,
-   "i": "https://www.franceinfo.fr/pictures/BrDrBRk17JKpWe-fpW9VDrvD1WE/0x0:7728x4347/432x243/filters:format(jpg)/2026/12/27/6b3138a9c0c3a961011831.jpg"
+   "d": "2026-12-27T19:48:54.000Z",
+   "n": 4,
+   "i": "https://img.lemde.fr/2026/12/25/125/0/1200/600/644/322/60/0/8d377d7_ftp-1-wbx2nhqxembx-afp-e3eb8jj.jpg"
   },
   {
-   "t": "Volodymyr Zelensky affirme que l'Ukraine a frappé une usine en Russie pour la première fois avec son missile balistique FP-7",
-   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html#xtor=RSS-3-%5Bmonde%5D",
-   "s": "franceinfo",
+   "t": "Au Liban, le Hezbollah jure de poursuivre le combat après la mort de son chef militaire ; des routes de nouveau bloquées",
+   "u": "https://www.lemonde.fr/international/article/2026/12/27/au-liban-le-hezbollah-jure-de-poursuivre-le-combat-apres-la-mort-de-son-commandant-tue-par-une-frappe-israelienne_6825907_3210.html",
+   "s": "Le Monde",
    "th": "int",
-   "d": "2026-12-27T14:35:01.000Z",
-   "n": 1,
-   "i": "https://www.franceinfo.fr/pictures/Zx73hrVUqj82WfhVGvfPkNCZqCc/0x15:4648x2629/432x243/filters:format(jpg)/2026/12/27/6b3116b1515b9580398864.jpg"
+   "d": "2026-12-27T20:06:00.000Z",
+   "n": 2,
+   "i": "https://img.lemde.fr/2026/12/27/56/0/3450/1725/644/322/60/0/47fd672_ftp-1-wtusctvw6paa-2026-12-27t152349z-804581045-rc2egpadqox5-rtrmadp-3-lebanon-israel.JPG"
   },
   {
    "t": "Emmanuel Macron et la promesse perdue de lutter contre le déterminisme social",
@@ -48,6 +48,48 @@
   }
  ],
  "fil": [
+  {
+   "t": "Etats-Unis : des élus s’opposent à une offensive militaire à Cuba, tandis que Donald Trump entretient le doute sur une possible opération",
+   "u": "https://www.lemonde.fr/international/article/2026/12/28/etats-unis-des-elus-s-opposent-a-une-offensive-militaire-a-cuba-tandis-que-donald-trump-entretient-le-doute-sur-une-possible-operation_6825922_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-27T23:15:04.000Z"
+  },
+  {
+   "t": "Le 28 décembre 1910 dans le ciel : Le raid aérien chaotique de l’ingénieur Willows jusqu’en France en ballon dirigeable",
+   "u": "https://www.air-journal.fr/2026-12-28-le-28-decembre-1910-dans-le-ciel-le-raid-aerien-chaotique-de-lingenieur-willows-jusquen-france-en-ballon-dirigeable-5285366.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-27T23:03:21.000Z"
+  },
+  {
+   "t": "Manifestations de partisans de Benyamin Netanyahou : de nouvelles scènes de chaos à Tel-Aviv",
+   "u": "https://www.franceinfo.fr/monde/israel/manifestations-de-partisans-de-benyamin-netanyahou-de-nouvelles-scenes-de-chaos-a-tel-aviv_8346365.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-27T22:57:35.000Z"
+  },
+  {
+   "t": "Pologne, Moldavie, Allemagne ou Norvège : les incursions russes se multiplient au-dessus des pays européens",
+   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/pologne-moldavie-allemagne-ou-norvege-les-incursions-russes-se-multiplient-au-dessus-des-pays-europeens_8346302.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-27T22:37:01.000Z"
+  },
+  {
+   "t": "En Serbie, Radomir Saicic, le candidat des étudiants, élu président, selon des résultats préliminaires",
+   "u": "https://www.lemonde.fr/international/article/2026/12/27/en-serbie-radomir-saicic-le-candidat-des-etudiants-elu-president-selon-des-resultats-preliminaires_6825908_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-27T21:19:04.000Z"
+  },
+  {
+   "t": "\"Il faut le tenter\" : aux États-Unis, un couple sauve de justesse des automobilistes en train de couler dans un lac gelé",
+   "u": "https://www.franceinfo.fr/monde/usa/il-faut-le-tenter-aux-etats-unis-un-couple-sauve-de-justesse-des-automobilistes-en-train-de-couler-dans-un-lac-gele_8346341.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-27T21:16:59.000Z"
+  },
   {
    "t": "Le BHV, emblématique grand magasin parisien, a fermé ses portes après 170 ans d’histoire",
    "u": "https://www.lemonde.fr/economie/article/2026/12/27/le-bhv-emblematique-grand-magasin-parisien-a-ferme-ses-portes-apres-170-ans-d-histoire_6825863_3235.html",
@@ -89,6 +131,13 @@
    "s": "Air Journal",
    "th": "aero",
    "d": "2026-12-27T15:00:46.000Z"
+  },
+  {
+   "t": "Volodymyr Zelensky affirme que l'Ukraine a frappé une usine en Russie pour la première fois avec son missile balistique FP-7",
+   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html#xtor=RSS-3-%5Bmonde%5D",
+   "s": "franceinfo",
+   "th": "int",
+   "d": "2026-12-27T14:35:01.000Z"
   },
   {
    "t": "En Turquie, malgré un taux de mortalité au travail très élevé, « les inspections restent superficielles »",
@@ -140,13 +189,6 @@
    "d": "2026-12-27T14:00:00.000Z"
   },
   {
-   "t": "EN IMAGES - Israël élimine un chef militaire du Hezbollah et bombarde l’est du Liban ; Gadi Eisenkot salue « la neutralisation de menaces immédiates »",
-   "u": "https://www.lemonde.fr/flux-video-immersif/video/2026/12/27/en-images-israel-elimine-un-chef-militaire-du-hezbollah-et-bombarde-l-est-du-liban-gadi-eisenkot-salue-la-neutralisation-de-menaces-immediates_6825881_6717263.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-27T13:05:16.000Z"
-  },
-  {
    "t": "Nice-Côte d’Azur victime collatérale du piratage d’un prestataire, alors que les cyberattaques se multiplient dans le secteur aérien",
    "u": "https://www.air-journal.fr/2026-12-27-nice-cote-dazur-victime-collaterale-du-piratage-dun-prestataire-alors-que-les-cyberattaques-se-multiplient-dans-le-secteur-aerien-5285354.html",
    "s": "Air Journal",
@@ -175,11 +217,25 @@
    "d": "2026-12-27T12:14:03.000Z"
   },
   {
+   "t": "Israël : une centaine de personnes arrêtées après de nouvelles émeutes lors d’un nouveau rassemblement contre le gouvernement de Gadi Eisenkot",
+   "u": "https://www.lemonde.fr/international/article/2026/12/27/israel-une-centaine-de-personnes-arretees-apres-de-nouvelles-emeutes-lors-d-un-nouveau-rassemblement-contre-le-gouvernement-de-gadi-eisenkot_6825877_3210.html",
+   "s": "Le Monde",
+   "th": "int",
+   "d": "2026-12-27T12:06:00.000Z"
+  },
+  {
    "t": "Sébastien Lecornu se rendra en Guyane le 31 décembre, auprès des militaires qui luttent contre l’orpaillage illégal",
    "u": "https://www.lemonde.fr/politique/article/2026/12/27/sebastien-lecornu-se-rendra-en-guyane-le-31-decembre-aupres-des-militaires-qui-luttent-contre-l-orpaillage-illegal_6825875_823448.html",
    "s": "Le Monde",
    "th": "pol",
    "d": "2026-12-27T12:04:39.000Z"
+  },
+  {
+   "t": "États-Unis : l’IA fixe de plus en plus les prix des billets d’avion, entre hausse des recettes et craintes sur les données",
+   "u": "https://www.air-journal.fr/2026-12-27-etats-unis-lia-fixe-de-plus-en-plus-les-prix-des-billets-davion-entre-hausse-des-recettes-et-craintes-sur-les-donnees-5285339.html",
+   "s": "Air Journal",
+   "th": "aero",
+   "d": "2026-12-27T12:00:57.000Z"
   },
   {
    "t": "Trois drones détectés en Moldavie, une partie de l'espace aérien brièvement fermé",
@@ -287,13 +343,6 @@
    "d": "2026-12-27T09:00:51.000Z"
   },
   {
-   "t": "L'armée israélienne frappe un village de l'est du Liban après un ordre d'évacuation",
-   "u": "https://www.franceinfo.fr/monde/proche-orient/liban/l-armee-israelienne-ordonne-l-evacuation-d-un-secteur-de-l-est-du-liban_8345822.html#xtor=RSS-3-%5Bmonde%5D",
-   "s": "franceinfo",
-   "th": "int",
-   "d": "2026-12-27T08:42:17.000Z"
-  },
-  {
    "t": "Un drone \"très probablement russe\" s'est écrasé en Pologne",
    "u": "https://www.franceinfo.fr/monde/russie/un-drone-tres-probablement-russe-s-est-ecrase-en-pologne_8345831.html#xtor=RSS-3-%5Bmonde%5D",
    "s": "franceinfo",
@@ -350,13 +399,6 @@
    "d": "2026-12-27T07:00:44.000Z"
   },
   {
-   "t": "Comment la Finlande, en première ligne face à la menace russe, renforce sa défense",
-   "u": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-la-finlande-en-premiere-ligne-face-a-la-menace-russe-renforce-sa-defense_8345213.html#xtor=RSS-3-%5Bmonde%5D",
-   "s": "franceinfo",
-   "th": "int",
-   "d": "2026-12-27T06:05:58.000Z"
-  },
-  {
    "t": "Casablanca : Emirates ouvre un nouveau salon au Terminal 2, dédié aux passagers premium sur A380 vers Dubaï",
    "u": "https://www.air-journal.fr/2026-12-27-casablanca-emirates-ouvre-un-nouveau-salon-au-terminal-2-dedie-aux-passagers-premium-sur-a380-vers-dubai-5285264.html",
    "s": "Air Journal",
@@ -392,13 +434,6 @@
    "d": "2026-12-27T05:30:00.000Z"
   },
   {
-   "t": "La rapide montée en puissance de l’industrie du ski chinoise inquiète les acteurs européens du secteur",
-   "u": "https://www.lemonde.fr/economie/article/2026/12/27/la-rapide-montee-en-puissance-de-l-industrie-du-ski-chinoise-inquiete-les-acteurs-europeens-du-secteur_6825691_3234.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-27T05:27:48.000Z"
-  },
-  {
    "t": "« On ne remplacera jamais les mains d’une sténotypiste » : à l’Assemblée de Corse, la dernière transcriptrice des débats laissera bientôt sa place à une IA",
    "u": "https://www.lemonde.fr/politique/article/2026/12/27/on-ne-remplacera-jamais-les-mains-d-une-stenotypiste-a-l-assemblee-de-corse-la-derniere-transcriptrice-des-debats-bientot-remplacee-par-une-ia_6825625_823448.html",
    "s": "Le Monde",
@@ -411,20 +446,6 @@
    "s": "Le Monde",
    "th": "pol",
    "d": "2026-12-27T04:30:12.000Z"
-  },
-  {
-   "t": "Menace russe : visualisez comment l’Europe fortifie ses frontières à l’Est",
-   "u": "https://www.lemonde.fr/les-decodeurs/article/2026/12/27/menace-russe-visualisez-comment-l-europe-fortifie-ses-frontieres-a-l-est_6825593_4355770.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-27T04:30:10.000Z"
-  },
-  {
-   "t": "El Niño : le Paraguay évacue des habitants cernés par les eaux ; au moins 17 morts dans un éboulement en Equateur",
-   "u": "https://www.lemonde.fr/climat/article/2026/12/27/el-nino-le-paraguay-evacue-des-habitants-cernes-par-les-eaux-17-morts-dans-un-eboulement-en-equateur-et-13-victimes-de-la-chaleur-en-bolivie_6825328_1652613.html",
-   "s": "Le Monde",
-   "th": "int",
-   "d": "2026-12-27T03:39:22.000Z"
   },
   {
    "t": "Le 27 décembre 1909 dans le ciel : Prix Giffard : le comte de la Vaulx décolle pour faire une tentative",
@@ -441,32 +462,11 @@
    "d": "2026-12-26T23:00:01.000Z"
   },
   {
-   "t": "À Mossoul, Français et Irakiens s'entraident pour faire revivre le patrimoine détruit par Daesh",
-   "u": "https://www.franceinfo.fr/monde/proche-orient/irak/a-mossoul-francais-et-irakiens-s-entraident-pour-faire-revivre-le-patrimoine-detruit-par-daesh_8345510.html#xtor=RSS-3-%5Bmonde%5D",
-   "s": "franceinfo",
-   "th": "int",
-   "d": "2026-12-26T22:44:12.000Z"
-  },
-  {
    "t": "A Paris, 28 personnes interpellées après des dégradations lors de « manifestations sauvages », annonce la Préfecture de police",
    "u": "https://www.lemonde.fr/societe/article/2026/12/26/a-paris-28-personnes-interpellees-apres-des-degradations-lors-de-manifestations-sauvages-annonce-la-prefecture-de-police_6825520_3224.html",
    "s": "Le Monde",
    "th": "pol",
    "d": "2026-12-26T18:09:50.000Z"
-  },
-  {
-   "t": "Le plaidoyer de Dominique Sopo pour replacer la lutte contre le racisme au cœur des préoccupations politiques",
-   "u": "https://www.lemonde.fr/idees/article/2026/12/26/le-plaidoyer-de-dominique-sopo-pour-replacer-la-lutte-contre-le-racisme-au-c-ur-des-preoccupations-politiques_6825519_3232.html",
-   "s": "Le Monde",
-   "th": "pol",
-   "d": "2026-12-26T18:00:01.000Z"
-  },
-  {
-   "t": "L’étoile de Noël – Poétique du ciel #170",
-   "u": "https://www.aerobuzz.fr/podcast-cat/letoile-de-noel-poetique-du-ciel-170/",
-   "s": "Aerobuzz",
-   "th": "aero",
-   "d": "2026-12-26T15:33:00.000Z"
   }
  ]
 }
