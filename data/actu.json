@@ -4,42 +4,232 @@
   "titre": "Actualité de la semaine",
   "court": "Actualité",
   "sous": "Les faits de la semaine à connaître pour l'oral",
-  "maj": "2026-12-21",
+  "maj": "2026-12-28",
   "sources": [
     {
-      "t": "Euronews, pétroliers touchés à Ormuz et « nouvelle phase » de contrôle iranienne, 18 décembre 2026",
-      "u": "https://www.euronews.com/2026/12/18/at-least-six-tankers-hit-near-hormuz-as-irgc-announces-new-phase-of-control"
+      "t": "Zone Militaire, le missile russe Kh-101 abattu par un F/A-18 finlandais, 26 décembre 2026",
+      "u": "https://www.opex360.com/2026/12/26/lobjet-abattu-par-un-f-a-18-hornet-finlandais-etait-un-missile-de-croisiere-russe-kh-101/"
     },
     {
-      "t": "Élysée, réunion de la coalition antibalistique, 16 décembre 2026",
-      "u": "https://www.elysee.fr/emmanuel-macron/2026/12/16/reunion-de-la-coalition-antibalistique"
+      "t": "Élysée, déplacement auprès des forces françaises déployées au Liban, 21 décembre 2026",
+      "u": "https://www.elysee.fr/emmanuel-macron/2026/12/21/deplacement-aupres-des-forces-francaises-deployees-au-liban"
     },
     {
-      "t": "Élysée, sommet du G20 à Miami, 15 décembre 2026",
-      "u": "https://www.elysee.fr/emmanuel-macron/2026/12/15/sommet-du-g20-a-miami"
+      "t": "Al Jazeera, la trêve de Noël tient malgré des milliers de violations dénoncées, 25 décembre 2026",
+      "u": "https://www.aljazeera.com/news/2026/12/25/russia-says-ceasefire-holding-as-both-sides-report-thousands-of-violations"
     },
     {
-      "t": "Kyiv Independent, second jour du plus grand échange de prisonniers de la guerre, 16 décembre 2026",
-      "u": "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/"
+      "t": "ONU Info, Catherine Pollard nommée secrétaire générale par intérim, 23 décembre 2026",
+      "u": "https://news.un.org/en/story/2026/12/1169065"
     },
     {
-      "t": "Zone Militaire, commande du missile de croisière SCALP Mk II, 17 décembre 2026",
-      "u": "https://www.opex360.com/2026/12/17/le-ministere-des-armees-a-commande-le-developpement-et-la-production-dune-nouvelle-version-du-missile-de-croisiere-scalp/"
+      "t": "The Defense Post, le Hezbollah confirme la mort de son chef militaire, 27 décembre 2026",
+      "u": "https://thedefensepost.com/2026/12/27/hezbollah-confirms-its-military-chief-was-killed-in-israeli-strike-near-beirut/"
     },
     {
-      "t": "LCP, adoption définitive des budgets de l'État et de la Sécurité sociale, 18 décembre 2026",
-      "u": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d"
+      "t": "Al Jazeera, le Koweït condamne les tirs iraniens visant une batterie Patriot, 22 décembre 2026",
+      "u": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military"
     },
     {
-      "t": "Toute l'Europe, Conseil européen éclair consacré à l'Ukraine, 16 décembre 2026",
-      "u": "https://www.touteleurope.eu/institutions/les-vingt-sept-font-bloc-derriere-l-ukraine-lors-d-un-conseil-europeen-eclair/"
+      "t": "Times of Israel, première rencontre entre Donald Trump et Gadi Eisenkot, 22 décembre 2026",
+      "u": "https://www.timesofisrael.com/in-first-meeting-trump-lauds-eisenkots-tremendous-victory-says-no-immediate-plan-to-attack-iran/"
     },
     {
-      "t": "Al Jazeera, le Conseil de sécurité sans accord sur le successeur de Guterres, 17 décembre 2026",
-      "u": "https://aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general"
+      "t": "Al Jazeera, 56 soldats tchadiens tués dans une attaque de Boko Haram, 26 décembre 2026",
+      "u": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack"
     }
   ],
   "faits": [
+    {
+      "id": "ac-20261223-1",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "23 décembre 2026",
+      "t": "Finlande : un chasseur F/A-18 abat un missile de croisière russe",
+      "q": "Selon le président Alexander Stubb, quel engin un F/A-18 finlandais a-t-il très probablement abattu le 23 décembre ?",
+      "a": "Un missile de croisière russe Kh-101",
+      "x": [
+        "Un drone d'attaque russe Geran-2",
+        "Un ballon d'observation chinois",
+        "Un avion de reconnaissance russe"
+      ],
+      "r": "Le 23 décembre, un chasseur F/A-18 Hornet de l'armée de l'air finlandaise a abattu près de Pihtipudas, dans le centre du pays, un engin venu de Russie qui avait survolé la Finlande pendant environ 35 minutes, après un avertissement du contrôle aérien russe de la région de Saint-Pétersbourg. Le 25 décembre, le président Alexander Stubb a déclaré qu'il s'agissait très probablement d'un missile de croisière russe Kh-101 chargé d'explosifs, un incident « très grave et exceptionnel », tout en assurant que rien n'indiquait un acte délibéré contre son pays, qui ne fait face à aucune menace militaire directe. Helsinki a convoqué l'ambassadeur de Russie, et le secrétaire général de l'OTAN, Mark Rutte, y voit un nouvel incident dangereux causé par la guerre de la Russie contre l'Ukraine.",
+      "o": "Un missile russe abattu dans le ciel d'un pays de l'OTAN : l'incident illustre le rôle de la police du ciel et de la défense aérienne sur le flanc est de l'Alliance, et le risque d'escalade accidentelle que la guerre en Ukraine fait peser sur l'Europe.",
+      "c": "La Finlande, qui partage environ 1 340 km de frontière avec la Russie, a renoncé à des décennies de non-alignement militaire après l'invasion de l'Ukraine et a rejoint l'OTAN le 4 avril 2023. Son armée de l'air vole sur F/A-18 Hornet américains, que doivent remplacer 64 F-35A choisis en 2021. Le Kh-101 est un missile de croisière subsonique tiré par les bombardiers stratégiques russes Tu-95 et Tu-160, d'une portée de plusieurs milliers de kilomètres, que la Russie emploie massivement contre l'Ukraine. Les débordements de cette guerre sur le territoire de l'OTAN se multiplient : dans la nuit du 9 au 10 septembre 2025, des avions alliés avaient abattu des drones russes au-dessus de la Pologne, qui avait invoqué l'article 4 du traité de l'Atlantique Nord, et l'Alliance avait lancé la mission Eastern Sentry pour renforcer la surveillance de son flanc est. Le Kremlin a refusé de commenter l'incident finlandais avant la fin d'une enquête.",
+      "w": "Kh-101",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261221-1",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "21 décembre 2026",
+      "t": "Liban : Macron fête Noël avec les soldats français de la FINUL",
+      "q": "Quelle force des Nations unies, à laquelle la France participe depuis 1978, entame son désengagement du Liban le 31 décembre ?",
+      "a": "La FINUL",
+      "x": [
+        "La FNUOD",
+        "La MINURSO",
+        "La MONUSCO"
+      ],
+      "r": "Le 21 décembre, Emmanuel Macron a partagé au Liban son huitième et dernier dîner de Noël de président avec les militaires français, engagés dans l'opération Daman au sein de la Force intérimaire des Nations unies au Liban (FINUL), avant de s'entretenir le lendemain avec les autorités libanaises. Il a rappelé que plus de 150 militaires français sont morts au Liban depuis 1978, dont trois en 2026, et que la FINUL entame son désengagement le 31 décembre, à la fin de son mandat. Il a demandé le retrait israélien du Sud-Liban et jugé possible une nouvelle mission multinationale d'appui à l'armée libanaise, si Beyrouth la demande, si sa souveraineté est respectée et si la France participe à sa coordination.",
+      "o": "Après près de cinquante ans de présence française sous casque bleu, la fin de la FINUL pose la question de la relève au Sud-Liban : une force plus européenne, une mission de formation de l'armée libanaise, ou un vide sécuritaire face au Hezbollah et à Israël.",
+      "c": "Le Conseil de sécurité a créé la FINUL par ses résolutions 425 et 426 du 19 mars 1978, après l'invasion du Sud-Liban par Israël, et la France y participe depuis sa création. Après la guerre de 2006 entre Israël et le Hezbollah, la résolution 1701 l'a autorisée à compter jusqu'à 15 000 Casques bleus pour aider l'armée libanaise à se déployer au sud du fleuve Litani : c'est alors que la France a lancé l'opération Daman. En août 2025, sous la pression des États-Unis, le Conseil l'a prolongée une dernière fois jusqu'au 31 décembre 2026. Adoptée le 18 décembre par 13 voix, la Chine et la Russie s'abstenant, la résolution 2844 lui permet de poursuivre pendant son retrait des tâches de déminage, de génie et de soutien maritime à l'armée libanaise ; tous les Casques bleus doivent partir d'ici à la fin de 2027. Le pays reste un lieu de mémoire pour l'armée française : le 23 octobre 1983, l'attentat du Drakkar avait tué 58 parachutistes à Beyrouth.",
+      "w": "Force intérimaire des Nations unies au Liban",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261224-1",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "24 décembre 2026",
+      "t": "Ukraine : une trêve de Noël de 48 heures, sans attaque majeure",
+      "q": "Combien de temps a duré la trêve de Noël négociée par les États-Unis entre la Russie et l'Ukraine ?",
+      "a": "48 heures",
+      "x": [
+        "24 heures",
+        "72 heures",
+        "96 heures"
+      ],
+      "r": "Négociée par les États-Unis, la première des trois trêves des fêtes est entrée en vigueur le 23 décembre à 21 h 01 GMT et a duré 48 heures, jusqu'à la fin du 25 décembre, après des frappes russes qui avaient fait au moins 17 morts dans les heures précédentes, selon l'agence AP. Aucune attaque majeure de missiles ou de drones n'a été signalée, mais les combats ont continué sur le front : l'état-major ukrainien a recensé 101 affrontements en 24 heures, et le ministère russe de la Défense a reproché 3 210 violations à l'Ukraine. Vladimir Poutine a jugé ces violations « mineures », et Volodymyr Zelensky a proposé de prolonger les trêves jusqu'au Noël orthodoxe, le 7 janvier, le Kremlin assurant qu'une prolongation n'avait pas été évoquée.",
+      "o": "Ces trêves ponctuelles, obtenues par Washington, montrent qu'un cessez-le-feu peut tenir quand les deux camps y trouvent un intérêt, mais elles ne règlent ni la question des territoires ni celle des garanties de sécurité, au cœur de toute paix durable en Ukraine.",
+      "c": "La trêve de Noël, demandée par Washington, s'était ajoutée le 14 décembre aux deux pauses annoncées le 11 décembre par Donald Trump après un appel avec Vladimir Poutine : du 31 décembre au 2 janvier pour le Nouvel An, et du 6 au 8 janvier pour le Noël orthodoxe. Les précédentes trêves de cette guerre, comme celle de 30 heures décrétée par Moscou pour Pâques en avril 2025, s'étaient achevées sur des accusations mutuelles de violations. Sur le fond, la négociation reste bloquée : le Kremlin a exclu toute nouvelle séance de pourparlers avant 2027, Kiev évoque une reprise à Abou Dhabi après le Nouvel An, et un nouvel échange d'environ 700 prisonniers de chaque côté est attendu d'ici à la fin de l'année. L'idée d'une trêve de Noël renvoie aussi à la Première Guerre mondiale : en décembre 1914, sur le front de l'Ouest, des soldats surtout britanniques et allemands avaient spontanément cessé le feu et fraternisé entre les tranchées.",
+      "w": "Négociations de paix entre la Russie et l'Ukraine",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261223-2",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "23 décembre 2026",
+      "t": "ONU : Catherine Pollard nommée secrétaire générale par intérim",
+      "q": "Qui dirigera l'ONU par intérim en janvier et février 2027, faute d'accord sur un successeur à António Guterres ?",
+      "a": "Catherine Pollard",
+      "x": [
+        "Rebeca Grynspan",
+        "Amina Mohammed",
+        "Michelle Bachelet"
+      ],
+      "r": "Le 23 décembre, l'Assemblée générale des Nations unies a nommé par acclamation la Guyanienne Catherine Pollard pour diriger l'organisation par intérim du 1er janvier au 28 février 2027, sur recommandation unanime du Conseil de sécurité adoptée le 21 décembre. Le Conseil n'a pas réussi à désigner un successeur à António Guterres, dont le second mandat s'achève le 31 décembre : en onze votes indicatifs depuis juillet, aucun des sept derniers candidats n'a obtenu l'accord des cinq membres permanents. Entrée à l'ONU en 1989 et secrétaire générale adjointe chargée de la gestion depuis 2019, Catherine Pollard aura toute l'autorité d'un secrétaire général, mais ne pourra pas être candidate au poste.",
+      "o": "Ce blocage, inédit depuis 1961, illustre la paralysie d'un Conseil de sécurité divisé entre grandes puissances, au moment où l'ONU, en crise financière, peine déjà à peser dans les guerres d'Ukraine, du Moyen-Orient ou du Soudan.",
+      "c": "La Charte des Nations unies ne prévoit pas d'intérim : son article 97 dispose seulement que le secrétaire général est nommé par l'Assemblée générale sur recommandation du Conseil de sécurité. Le seul précédent remonte à 1961 : après la mort de Dag Hammarskjöld, le Birman U Thant avait été nommé secrétaire général par intérim en novembre, avant d'être confirmé l'année suivante. En 1950 déjà, en pleine guerre froide, le veto soviétique avait bloqué le renouvellement du Norvégien Trygve Lie, dont l'Assemblée avait alors prolongé le mandat. Depuis 2016, la sélection est plus ouverte, avec des candidatures publiques et des auditions devant l'Assemblée, mais le veto des membres permanents reste décisif. Le futur secrétaire général héritera d'une organisation en crise de trésorerie, qui réduit ses effectifs et ses dépenses dans le cadre de la réforme UN80, lancée en 2025 par António Guterres face notamment à la baisse des contributions américaines.",
+      "w": "Élection du secrétaire général des Nations unies en 2026",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261226-1",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "26 décembre 2026",
+      "t": "Liban : Israël tue le chef militaire du Hezbollah près de Beyrouth",
+      "q": "Quel poste occupait le responsable du Hezbollah tué par une frappe israélienne le 26 décembre près de Beyrouth ?",
+      "a": "Chef d'état-major du mouvement",
+      "x": [
+        "Secrétaire général du mouvement",
+        "Chef du groupe parlementaire",
+        "Porte-parole du mouvement"
+      ],
+      "r": "Le 26 décembre, une frappe israélienne contre un immeuble de Dohat al-Hoss, juste au sud de Beyrouth, a tué le chef d'état-major du Hezbollah, considéré comme le numéro deux du mouvement derrière le secrétaire général Naïm Qassem : Israël le nomme Bilal Abou Issa, le Hezbollah Mohammad Ali Sharaf, dit Hajj Abou Issa. C'est la première frappe dans la région de Beyrouth depuis le cessez-le-feu négocié par les États-Unis et entré en vigueur en juin, et le troisième chef militaire du mouvement tué par Israël depuis octobre 2023. Le Premier ministre Gadi Eisenkot et son ministre de la Défense Avigdor Lieberman ont salué l'opération, l'armée israélienne affirmant que ce responsable préparait des attaques et qu'Israël restait engagé dans le cessez-le-feu.",
+      "o": "Cette frappe, au moment où la FINUL se retire, montre la fragilité du cessez-le-feu au Liban : le désarmement du Hezbollah, que l'État libanais peine à obtenir, reste la condition d'un retrait israélien et d'une paix durable.",
+      "c": "Fondé en 1982, pendant l'occupation israélienne du Liban, avec le soutien de l'Iran, le Hezbollah a perdu ses chefs les uns après les autres : son chef militaire Fouad Chokr en juillet 2024, son secrétaire général Hassan Nasrallah le 27 septembre 2024, puis Haytham Ali Tabatabaï, chef de sa branche armée, tué le 23 novembre 2025 dans la banlieue sud de Beyrouth et remplacé ce mois-là par Abou Issa. Après le cessez-le-feu de novembre 2024, le gouvernement libanais avait chargé l'armée, en août 2025, de préparer un plan pour rétablir le monopole de l'État sur les armes. La guerre a repris le 2 mars 2026, deux jours après le début de la guerre contre l'Iran, et Israël occupe depuis une partie du Sud-Liban. L'accord-cadre signé en juin à Washington, sous l'égide des États-Unis, lie un redéploiement progressif des forces israéliennes au désarmement vérifié des groupes armés, mais le Hezbollah refuse de rendre ses armes et Israël ne s'est retiré que d'une localité.",
+      "w": "Hezbollah",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261222-1",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "22 décembre 2026",
+      "t": "Koweït : l'Iran dit avoir tiré sur une batterie Patriot américaine",
+      "q": "Qu'ont visé les Gardiens de la révolution iraniens, selon leurs dires, sur la base aérienne d'Ali Al Salem, au Koweït ?",
+      "a": "Une batterie antimissile Patriot américaine",
+      "x": [
+        "Des bombardiers stratégiques B-52 américains",
+        "Un dépôt de carburant de l'armée koweïtienne",
+        "Des drones MQ-9 Reaper américains"
+      ],
+      "r": "Le 22 décembre, les Gardiens de la révolution iraniens ont affirmé avoir tiré des missiles sol-sol sur une batterie antimissile Patriot américaine installée sur la base aérienne d'Ali Al Salem, au Koweït, en représailles à une violation de l'espace aérien iranien et à une attaque américaine manquée contre des positions à Jask, dans le sud de l'Iran. L'armée koweïtienne a dit avoir intercepté des missiles et des drones hostiles, sans faire état de dégâts, et le Koweït a dénoncé avec la plus grande fermeté ces agressions iraniennes répétées, la quatrième attaque contre l'émirat depuis la mi-novembre. Le même jour, les Gardiens ont promis de briser « bientôt » le blocus naval imposé par les États-Unis aux ports iraniens.",
+      "o": "Ces tirs sur un pays du Golfe qui accueille des forces américaines montrent comment la guerre avec l'Iran menace la sécurité de toute la région, où la France est liée par des accords de défense au Koweït, au Qatar et aux Émirats arabes unis.",
+      "c": "La guerre a commencé le 28 février 2026 par des frappes américaines et israéliennes contre l'Iran, qui riposte depuis contre Israël, contre des bases américaines et contre plusieurs pays arabes du Golfe, tandis que Washington impose un blocus naval à ses ports. Libéré de l'occupation irakienne en février 1991 par une coalition menée par les États-Unis, à laquelle la France participait avec l'opération Daguet, le Koweït accueille depuis d'importantes forces américaines, notamment sur la base d'Ali Al Salem et au camp Arifjan. Le 26 novembre, deux techniciens italiens avaient été tués par un drone sur un site militaire koweïtien ; l'Italie et le Koweït avaient accusé l'Iran, qui a démenti. Conçu par les États-Unis pour intercepter avions, missiles de croisière et missiles balistiques, le système Patriot protège les bases américaines et équipe plusieurs armées du Golfe. La tension gagne aussi l'Irak voisin, où des pétroliers sont attaqués près du terminal de Bassora et où Téhéran accuse Washington de frappes contre ses ressortissants.",
+      "w": "Guerre d'Iran de 2026",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261222-2",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "22 décembre 2026",
+      "t": "Mar-a-Lago : première rencontre entre Donald Trump et Gadi Eisenkot",
+      "q": "Qu'a déclaré Donald Trump sur l'Iran lors de sa première rencontre avec le Premier ministre israélien Gadi Eisenkot ?",
+      "a": "Qu'aucune attaque immédiate n'était prévue",
+      "x": [
+        "Qu'il frapperait l'Iran avant le Nouvel An",
+        "Qu'il levait le blocus des ports iraniens",
+        "Qu'il ouvrait des négociations directes"
+      ],
+      "r": "Le 22 décembre, Donald Trump a reçu pour la première fois le nouveau Premier ministre israélien, Gadi Eisenkot, dans sa résidence de Mar-a-Lago, en Floride. Il a affirmé ne prévoir « rien d'immédiat » contre l'Iran, qui va « très mal », tout en se réservant une attaque si Téhéran ne capitule pas, et s'est dit prêt à soutenir une opération israélienne contre le Hamas s'il refuse de désarmer. Il a aussi jugé l'Arabie saoudite « très proche » d'une normalisation avec Israël, que Riyad conditionne à une perspective d'État palestinien, exclue pour l'instant par Gadi Eisenkot.",
+      "o": "Après le départ de Benyamin Nétanyahou, cette rencontre confirme la continuité de l'alliance américano-israélienne : la guerre contre l'Iran, le désarmement du Hamas et l'élargissement des accords d'Abraham restent les dossiers qui structurent le Moyen-Orient.",
+      "c": "Ancien chef d'état-major de l'armée israélienne de 2015 à 2019, Gadi Eisenkot avait rejoint le cabinet de guerre de Benyamin Nétanyahou après l'attaque du Hamas du 7 octobre 2023, avant de le quitter en juin 2024 ; son fils Gal a été tué dans la bande de Gaza en décembre 2023. Il dirige depuis le 10 décembre 2026 une coalition minoritaire. À Gaza, le cessez-le-feu entré en vigueur en octobre 2025 repose sur le plan en vingt points de Donald Trump, endossé en novembre 2025 par la résolution 2803 du Conseil de sécurité, qui prévoit un Conseil de la paix présidé par le président américain et une force internationale de stabilisation ; le désarmement du Hamas reste le principal point de blocage. Conclus à partir de 2020, les accords d'Abraham ont rapproché Israël des Émirats arabes unis, de Bahreïn, du Maroc et du Soudan ; une normalisation avec l'Arabie saoudite, gardienne des lieux saints de l'islam, en serait le prolongement le plus important. La France, qui a reconnu l'État de Palestine en septembre 2025, défend avec Riyad la solution à deux États.",
+      "w": "Accords d'Abraham",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261224-2",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "24 décembre 2026",
+      "t": "Tchad : 56 soldats tués dans une attaque de Boko Haram au lac Tchad",
+      "q": "Quel groupe jihadiste a tué 56 soldats tchadiens lors d'une attaque contre une patrouille dans la région du lac Tchad ?",
+      "a": "Boko Haram",
+      "x": [
+        "Al-Shabaab",
+        "JNIM",
+        "Ansarul Islam"
+      ],
+      "r": "Le 24 décembre, des combattants de Boko Haram ont attaqué une patrouille de l'armée tchadienne dans la région du lac Tchad, à la frontière du Niger, au cours de combats qui ont duré près de cinq heures. Le lendemain soir, le porte-parole de l'armée, le général Chanane Issakha Acheikh, a annoncé 56 soldats tués et 145 blessés, dont le commandant de la zone, et affirmé que plus de 200 assaillants avaient été tués, dont quatre chefs. Emmanuel Macron a condamné l'attaque, en assurant que la France se tenait aux côtés du peuple tchadien.",
+      "o": "Près de deux ans après le départ des forces françaises du Tchad, cette attaque rappelle que le bassin du lac Tchad reste l'un des principaux foyers du jihadisme en Afrique, aux confins du Nigeria, du Niger, du Cameroun et du Tchad.",
+      "c": "Né au Nigeria au début des années 2000 et passé à l'insurrection armée en 2009, Boko Haram s'est scindé en 2016 : sa faction historique, le JAS, rivalise depuis avec l'État islamique en Afrique de l'Ouest (Iswap). Partagé entre le Nigeria, le Niger, le Cameroun et le Tchad, le lac offre aux jihadistes des îles et des marécages difficiles à contrôler. Le Tchad y avait déjà perdu 92 soldats à Bohoma en mars 2020, puis une quarantaine lors de l'attaque de Barkaram en octobre 2024, qui avait déclenché l'opération Haskanite ; en mai 2026, 23 soldats avaient encore été tués dans la même région. En novembre 2024, N'Djamena a mis fin à son accord de coopération de défense avec la France, dont les derniers militaires ont quitté le pays fin janvier 2025, et le Niger s'est retiré en 2025 de la Force multinationale mixte, qui coordonne la lutte contre Boko Haram autour du lac.",
+      "w": "Boko Haram",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261222-3",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "22 décembre 2026",
+      "t": "Ukraine : Zelensky revendique un premier tir réussi du missile FP-7",
+      "q": "Avec quelle arme de fabrication ukrainienne Volodymyr Zelensky revendique-t-il une première frappe balistique pleinement réussie contre une cible russe ?",
+      "a": "Le missile balistique FP-7",
+      "x": [
+        "Le missile de croisière Flamingo",
+        "Le missile antinavire Neptune",
+        "Le drone à longue portée Lyutyi"
+      ],
+      "r": "Le 22 décembre, Volodymyr Zelensky a revendiqué la « première frappe efficace à 100 % » d'un missile balistique ukrainien, le FP-7 de l'entreprise Fire Point, contre une cible militaire russe non précisée, vidéo à l'appui ; Moscou n'a ni confirmé ni démenti. Ce missile balistique de courte portée, tiré depuis le sol, avait déjà été employé au combat en octobre, selon Kiev. Fire Point, qui produit aussi le missile de croisière Flamingo, développe un modèle à plus longue portée, le FP-9, ainsi qu'une version antimissile du FP-7 pour le système Freyja de la coalition antibalistique.",
+      "o": "En produisant ses propres missiles balistiques, l'Ukraine veut frapper dans la profondeur sans dépendre des stocks et des autorisations de ses alliés : la souveraineté industrielle est devenue une condition de la puissance militaire dans une guerre longue.",
+      "c": "Depuis 2022, l'Ukraine s'appuie surtout, pour ses frappes à longue distance, sur des missiles fournis par ses alliés, comme les ATACMS américains ou les SCALP et Storm Shadow franco-britanniques, dont l'emploi contre le territoire russe a longtemps été limité par leurs fournisseurs. Elle a donc développé sa propre industrie : selon son ministère de la Défense, les entreprises ukrainiennes fournissent désormais plus de la moitié des armes et équipements de ses forces, et le pays aurait produit environ quatre millions de drones en 2025, selon le service de recherche du Parlement européen. Fire Point s'est fait connaître par son drone d'attaque à longue portée FP-1, puis par le missile de croisière FP-5 Flamingo. Plus rapides et plus difficiles à intercepter que les drones et les missiles de croisière, les missiles balistiques sont aussi l'arme que la Russie emploie contre les villes ukrainiennes, avec ses Iskander et ses Kinjal ; l'Ukraine, qui ne produit pas encore d'intercepteur antibalistique en série, compte sur Freyja pour s'en protéger.",
+      "w": "Fire Point",
+      "maj": 1
+    },
+    {
+      "id": "ac-20261223-3",
+      "g": "Semaine du 21 décembre 2026",
+      "y": 2026,
+      "d": "23 décembre 2026",
+      "t": "Washington et Pékin prolongent de six mois leur trêve commerciale",
+      "q": "Qu'ont annoncé les États-Unis et la Chine le 23 décembre, malgré leurs tensions sur les puces électroniques ?",
+      "a": "La prolongation de six mois de leur trêve commerciale",
+      "x": [
+        "Le retour à des droits de douane de 145 %",
+        "La suspension de leurs négociations commerciales",
+        "Un embargo chinois sur les terres rares"
+      ],
+      "r": "Le 23 décembre, le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer ont annoncé que les États-Unis et la Chine prolongeaient de six mois, jusqu'au 10 juillet 2027, la trêve commerciale conclue par Donald Trump et Xi Jinping en Corée du Sud à la fin de 2025 ; Pékin a confirmé la prolongation le lendemain. Les deux pays s'engagent à maintenir des droits de douane bas et à assouplir leurs restrictions à l'exportation, notamment sur les terres rares chinoises. Dans la même semaine, le Congrès américain a pourtant adopté un texte qui restreint encore l'accès de la Chine aux puces les plus avancées, que Pékin juge contraire aux engagements pris par les deux dirigeants.",
+      "o": "La rivalité sino-américaine se joue aussi sur le terrain économique et technologique : la Chine domine le raffinage des terres rares, indispensables aux moteurs, aux missiles et aux avions de combat, tandis que les États-Unis maîtrisent la conception des puces les plus avancées, clés de l'intelligence artificielle.",
+      "c": "La guerre commerciale a été lancée en 2018 par Donald Trump lors de son premier mandat, puis relancée en 2025 : en avril, les droits de douane américains sur les produits chinois ont atteint 145 %, et ceux de la Chine 125 % sur les produits américains. Une première trêve, conclue à Genève en mai 2025, a fait baisser ces taux, avant l'accord du 30 octobre 2025 à Busan, en Corée du Sud : Xi Jinping a accepté de suspendre pour un an ses nouvelles restrictions sur les exportations de terres rares et de reprendre ses achats de soja américain, en échange d'une baisse des droits de douane liés au fentanyl. Les terres rares sont devenues une arme économique, car la Chine assure l'essentiel de leur raffinage et de la production d'aimants permanents. Washington, de son côté, restreint depuis 2022 les exportations vers la Chine de puces avancées et des machines qui servent à les fabriquer, pour freiner ses progrès militaires et dans l'intelligence artificielle.",
+      "w": "Guerre commerciale entre la Chine et les États-Unis",
+      "maj": 1
+    },
     {
       "id": "ac-20261216-1",
       "g": "Semaine du 14 décembre 2026",
@@ -186,7 +376,7 @@
         "La Chilienne Michelle Bachelet",
         "La Guyanienne Carolyn Rodrigues Birkett"
       ],
-      "r": "Le 16 décembre, le Conseil de sécurité de l'ONU a échoué pour la onzième fois à recommander un successeur à António Guterres, dont le mandat s'achève le 31 décembre. Selon des diplomates, la Costaricienne Rebeca Grynspan, en tête avec 10 voix favorables, se heurte à l'opposition de deux membres permanents, que l'on pense être les États-Unis et la Russie, et l'Émirienne Lana Nusseibeh au refus du Royaume-Uni, lié au rôle prêté aux Émirats dans la guerre au Soudan, qu'ils démentent. Deux jours plus tôt, António Guterres avait fait ses adieux à l'Assemblée générale en disant partir « le cœur lourd » ; faute d'accord, l'ONU pourrait commencer 2027 avec un dirigeant intérimaire.",
+      "r": "Le 16 décembre, le Conseil de sécurité de l'ONU a échoué pour la onzième fois à recommander un successeur à António Guterres, dont le mandat s'achève le 31 décembre. Selon des diplomates, la Costaricienne Rebeca Grynspan, en tête avec 10 voix favorables, se heurte à l'opposition de deux membres permanents, que l'on pense être les États-Unis et la Russie, et l'Émirienne Lana Nusseibeh au refus du Royaume-Uni, lié au rôle prêté aux Émirats dans la guerre au Soudan, qu'ils démentent. Deux jours plus tôt, António Guterres avait fait ses adieux à l'Assemblée générale en disant partir « le cœur lourd » ; faute d'accord, l'Assemblée générale a confié le 23 décembre l'intérim de janvier et février 2027 à la Guyanienne Catherine Pollard.",
       "o": "Ce blocage traduit la rivalité des grandes puissances au Conseil de sécurité et affaiblit une ONU déjà critiquée pour son impuissance face aux guerres d'Ukraine, de Gaza ou du Soudan.",
       "c": "Selon l'article 97 de la Charte des Nations unies, le secrétaire général est nommé par l'Assemblée générale sur recommandation du Conseil de sécurité, ce qui donne de fait un droit de veto aux cinq membres permanents : États-Unis, Russie, Chine, France et Royaume-Uni. Le Conseil procède d'abord à des votes indicatifs secrets, où chaque membre « encourage » ou « décourage » un candidat, ou ne se prononce pas ; une recommandation exige au moins neuf voix et aucune opposition d'un membre permanent. Aucune femme n'a jamais dirigé l'ONU, et les pays d'Amérique latine et des Caraïbes estiment que leur tour est venu : le dernier secrétaire général issu de la région, le Péruvien Javier Pérez de Cuéllar, a quitté ses fonctions en 1991. L'ONU n'a été privée de chef qu'une seule fois, en 1961, après la mort de Dag Hammarskjöld dans un accident d'avion en Afrique. Ancien Premier ministre du Portugal et ancien haut-commissaire pour les réfugiés, António Guterres dirige l'organisation depuis le 1er janvier 2017.",
       "w": "Secrétaire général des Nations unies",
@@ -608,196 +798,6 @@
       "o": "Ces frappes sur la capitale saoudienne montrent que la guerre du Yémen, relancée en 2026, déborde sur le Golfe, où la France a des intérêts et des forces, aux Émirats arabes unis comme à Djibouti.",
       "c": "Inaugurée en 2000 et dessinée par l'architecte britannique Norman Foster, la tour Al-Faisaliah, haute de 267 mètres et coiffée d'une sphère de verre, a été le premier gratte-ciel d'Arabie saoudite ; son complexe réunit bureaux, hôtel et centre commercial. Les Houthis visent le royaume depuis l'intervention au Yémen de la coalition qu'il dirige, en 2015 : en 2019, une attaque qu'ils ont revendiquée contre les installations d'Aramco à Abqaïq avait un temps réduit de moitié la production pétrolière saoudienne. Après la trêve de 2022, les combats ont repris à l'été 2026 et les Houthis ont gagné du terrain jusqu'au détroit de Bab el-Mandeb. En novembre, ils avaient déjà visé à Riyad les sièges du fonds souverain saoudien et d'Aramco. Le secrétaire général du Conseil de coopération du Golfe a dénoncé un acte terroriste qui doit, selon lui, entraîner une réaction internationale immédiate.",
       "w": "Houthis",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261123-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "23 novembre 2026",
-      "t": "L'Ukraine coule une corvette russe dans le port libyen de Benghazi",
-      "q": "Dans quel port libyen des drones navals ukrainiens ont-ils coulé une corvette russe ?",
-      "a": "Benghazi",
-      "x": [
-        "Tobrouk",
-        "Misrata",
-        "Tripoli"
-      ],
-      "r": "Le 23 novembre, Volodymyr Zelensky a annoncé que le service de sécurité ukrainien (SBU) avait coulé la veille, avec sept drones navals, la corvette russe Merkury, amarrée dans le port de Benghazi, dans l'est de la Libye. Elle escortait l'Angara, un cargo russe sous sanctions que Kiev accuse de livrer des armes en Syrie et en Libye ; un hélicoptère Ka-27 a aussi été détruit à bord. Le Kremlin dénonce une « tendance très dangereuse », et les deux gouvernements libyens rivaux condamnent une atteinte à la souveraineté du pays.",
-      "o": "En frappant un navire de guerre russe à près de 2 000 kilomètres du front, l'Ukraine porte la guerre en Méditerranée, aux portes de l'Europe, et vise les lignes logistiques russes vers l'Afrique.",
-      "c": "Depuis 2014, la Libye est divisée entre le gouvernement de Tripoli, reconnu par l'ONU et dirigé par Abdelhamid Dbeibah, et l'est du pays, tenu par le maréchal Khalifa Haftar, allié de Moscou. Après la chute de Bachar al-Assad en décembre 2024, qui a réduit sa présence en Syrie, la Russie s'appuie davantage sur Haftar : environ 1 800 de ses militaires, dont ceux de l'Africa Corps, utilisent des bases comme Al-Jufra ou Maaten al-Sarra, relais vers le Sahel et le Soudan. L'Ukraine mène de son côté une guerre discrète en Méditerranée : selon RFI, plus de 200 de ses militaires seraient présents dans l'ouest libyen. Des navires liés à Moscou y ont déjà été visés, comme le pétrolier Qendil en décembre 2025, et le méthanier Arctic Metagaz a coulé au large de la Libye en mars 2026, une attaque que Moscou impute à Kiev. La mission de l'ONU en Libye demande une enquête indépendante.",
-      "w": "Khalifa Haftar",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261125-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "25 novembre 2026",
-      "t": "Lutte anti-drones : un nouveau volet pour le pacte drones de la DGA",
-      "q": "Quel nouveau volet le ministère des Armées a-t-il ajouté au pacte « drones aériens de défense » ?",
-      "a": "La lutte anti-drones",
-      "x": [
-        "Les drones navals",
-        "Les munitions téléopérées",
-        "Les drones de reconnaissance"
-      ],
-      "r": "Le 25 novembre à Montrouge, devant plus de 150 industriels et représentants du ministère, Alice Rufo, ministre déléguée auprès de la ministre des Armées, a lancé avec la DGA et le GICAT un volet consacré à la lutte anti-drones au sein du pacte « drones aériens de défense ». Il doit faire connaître aux entreprises les besoins des armées et leurs modes d'achat, et faire tester leurs solutions en continu par le centre expert de lutte anti-drones de la DGA, créé début 2026. « L'épée et le bouclier doivent avancer ensemble », a résumé la ministre.",
-      "o": "Face aux drones bon marché employés en Ukraine et au Moyen-Orient, la défense anti-drones devient une affaire de masse et de coût, qui concerne aussi l'armée de l'Air et de l'Espace, chargée de la défense aérienne du territoire.",
-      "c": "Le pacte « drones aériens de défense » a été lancé par la DGA en juin 2024, au salon Eurosatory, avec le soutien du GICAT, pour bâtir une filière française capable de produire vite et en nombre des drones de moins de 150 kg. Il compte environ 200 partenaires, de la start-up au grand groupe, et a déjà permis de livrer à l'armée de Terre 1 000 petits drones d'entraînement de la société Harmattan AI, à moins de 1 000 euros pièce, pour l'exercice Orion 2026. Le nouveau volet, prévu jusqu'à la fin de l'été 2027, s'ajoute aux programmes déjà engagés : PARADE pour protéger les sites sensibles, MILAD pour les unités en mouvement, LADAC pour les avions de combat, le canon de 20 mm Proteus ou les drones intercepteurs. Il répond aussi à des survols de drones non identifiés au-dessus de sites militaires, comme la base des sous-marins nucléaires de l'île Longue en décembre 2025 ou la rade de Toulon en octobre 2026.",
-      "w": "Direction générale de l'Armement",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261127-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "27 novembre 2026",
-      "t": "Sommet européen : ni budget 2028-2034 ni prêt de 45 milliards à Kiev",
-      "q": "Sur quel texte les dirigeants européens réunis en sommet extraordinaire à Bruxelles ne sont-ils pas parvenus à s'entendre ?",
-      "a": "Le budget pluriannuel 2028-2034",
-      "x": [
-        "L'accord commercial avec le Mercosur",
-        "Le pacte sur la migration et l'asile",
-        "Le plan de réarmement ReArm Europe"
-      ],
-      "r": "Réunis en sommet extraordinaire à Bruxelles le 26 novembre, les chefs d'État et de gouvernement des Vingt-Sept se sont séparés dans la nuit sans accord sur le cadre financier pluriannuel 2028-2034, ni sur le nouveau prêt de 45 milliards d'euros à l'Ukraine pour 2027. Selon le président du Conseil européen António Costa, 24 États sont favorables à ce prêt, mais la Hongrie, la Slovaquie et la République tchèque refusent de s'y associer. Le chancelier allemand Friedrich Merz lie son accord sur le budget à une participation de tous au financement de Kiev ; prévues au Conseil européen de décembre, les discussions ont été reportées le 10 décembre à la seconde quinzaine de janvier, le gouvernement espagnol sortant refusant de s'engager avant l'arrivée de son successeur.",
-      "o": "Faute de budget commun et de financement assuré pour l'Ukraine, l'Union bute sur la règle de l'unanimité au moment même où elle veut s'affirmer comme une puissance de défense.",
-      "c": "Le cadre financier pluriannuel fixe pour sept ans les plafonds de dépenses de l'Union : il doit être adopté à l'unanimité des États, puis approuvé par le Parlement européen. En juillet 2025, la Commission avait proposé près de 2 000 milliards d'euros pour 2028-2034, avec un fonds européen pour la compétitivité ouvert à la défense et à l'espace, mais aussi un regroupement des aides agricoles et régionales contesté par la France et par les agriculteurs. Pour 2027, l'Ukraine aurait besoin d'environ 70 milliards d'euros selon la Commission, et d'au moins 115 milliards selon Volodymyr Zelensky. En décembre 2025, la Hongrie, la Slovaquie et la République tchèque avaient été dispensées de contribuer au prêt de 90 milliards : Friedrich Merz refuse de répéter ce compromis et menace de bloquer le budget si les Vingt-Sept ne partagent pas tous l'effort. Robert Fico propose plutôt une aide slovaque en nature, comme du carburant ou du matériel de déminage.",
-      "w": "Budget de l'Union européenne",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261129-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "29 novembre 2026",
-      "t": "Espagne : le Parti populaire et Vox obtiennent la majorité absolue",
-      "q": "Combien de sièges le Parti populaire et Vox totalisent-ils au Congrès des députés espagnol, selon les résultats provisoires ?",
-      "a": "184 sur 350",
-      "x": [
-        "150 sur 350",
-        "170 sur 350",
-        "202 sur 350"
-      ],
-      "r": "Lors des élections générales anticipées du 29 novembre, le Parti populaire (PP) d'Alberto Núñez Feijóo arrive en tête avec 132 sièges sur 350, devant le Parti socialiste du chef du gouvernement sortant Pedro Sánchez, qui en obtient 116. Le parti d'extrême droite Vox, dirigé par Santiago Abascal, passe de 33 à 52 sièges : ensemble, le PP et Vox totalisent 184 sièges, au-delà de la majorité absolue de 176, selon les résultats provisoires. La participation atteint 79,5 %, l'une des plus fortes depuis le retour de la démocratie.",
-      "o": "La percée de Vox illustre la montée des droites radicales en Europe ; elle pose aussi la question de l'effort de défense espagnol, l'Espagne ayant obtenu en 2025 de ne pas viser l'objectif de 5 % du PIB fixé par l'OTAN.",
-      "c": "Au pouvoir depuis 2018, Pedro Sánchez avait été reconduit fin 2023 grâce aux partis basques et catalans, en échange notamment d'une loi d'amnistie très contestée pour les indépendantistes catalans, et il gouvernait en minorité. Le 5 octobre 2026, il a annoncé ces élections, prévues normalement en 2027, après le rejet par le Congrès de deux de ses décrets sur le logement, devenu le thème central de la campagne. Fondé en 2013 par d'anciens membres du PP, Vox défend une ligne nationaliste, hostile à l'immigration et à l'autonomie des régions. Pour gouverner, Feijóo a besoin de Vox, avec qui une coalition ou un simple soutien reste à négocier avant la réunion des nouvelles Cortes, le 23 décembre. La droite garde aussi une large majorité au Sénat, et le décompte définitif, qui intègre les votes des Espagnols de l'étranger, commence le 4 décembre.",
-      "w": "Vox (parti politique)",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261124-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "24 novembre 2026",
-      "t": "Israël accuse l'Iran de développer des armes chimiques",
-      "q": "Quelles armes le ministre israélien de la Défense, Israel Katz, accuse-t-il l'Iran de développer ?",
-      "a": "Des armes chimiques",
-      "x": [
-        "Des armes biologiques",
-        "Des armes nucléaires tactiques",
-        "Des armes à sous-munitions"
-      ],
-      "r": "Le 24 novembre, devant des journalistes israéliens, le ministre de la Défense Israel Katz a affirmé que l'Iran développait des armes chimiques et qu'Israël ne le laisserait pas acquérir cette capacité. Selon lui, le programme n'en est qu'à ses débuts, les plans de frappe sont prêts et la décision reviendra à Donald Trump ; il n'a présenté aucune preuve. L'Iran dément, et son ministre des Affaires étrangères, Abbas Araghchi, accuse les États-Unis d'affaiblir l'organisation chargée d'interdire ces armes en ne lui versant pas leurs contributions.",
-      "o": "L'accusation, faite sans preuve publique, montre que la prolifération des armes de destruction massive reste au cœur du débat sur une reprise des frappes contre l'Iran.",
-      "c": "Les armes chimiques sont interdites par la convention signée à Paris en 1993 et entrée en vigueur en 1997 ; l'Iran l'a ratifiée, tandis qu'Israël l'a seulement signée. Son application est contrôlée par l'Organisation pour l'interdiction des armes chimiques (OIAC), installée à La Haye et prix Nobel de la paix en 2013, qui a annoncé une pause partielle de ses activités en décembre, faute d'un quart de son budget annuel de 83 millions d'euros. L'Iran rappelle souvent qu'il a lui-même subi des attaques chimiques irakiennes pendant la guerre de 1980 à 1988. La guerre lancée contre l'Iran le 28 février 2026 par les États-Unis et Israël n'a débouché sur aucun accord : Donald Trump l'a jugée terminée sur le plan militaire début novembre, mais maintient le blocus naval, et Israël estime que l'Iran conserve plus de 1 700 missiles balistiques. Benyamin Nétanyahou aurait demandé à Washington de reprendre les frappes, tandis que Gadi Eisenkot ne voit pas de menace immédiate.",
-      "w": "Convention sur l'interdiction des armes chimiques",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261124-2",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "24 novembre 2026",
-      "t": "Données piratées : près de 500 000 soldats russes tués en Ukraine",
-      "q": "D'après les actes de décès tirés des données piratées, combien de soldats russes sont morts en Ukraine entre février 2022 et août 2026 ?",
-      "a": "Près de 500 000",
-      "x": [
-        "Environ 50 000",
-        "Environ 200 000",
-        "Plus de 1,5 million"
-      ],
-      "r": "Les 23 et 24 novembre, plusieurs médias russes indépendants, dont Meduza, Mediazona et The Insider, ont publié leurs analyses des données dérobées début novembre à Rosstat, l'agence russe des statistiques, par les pirates des groupes Cyber Partisans et Silent Crow. Les actes de décès enregistrés de février 2022 à fin août 2026 font apparaître entre 472 000 et 499 000 soldats russes tués, et plus de 700 000 en tenant compte des morts pas encore déclarés. Moscou ne publie plus aucun bilan depuis septembre 2022, quand il reconnaissait 5 937 morts.",
-      "o": "Avec près de 300 morts par jour, ce coût humain caché par le Kremlin mesure le prix d'une guerre d'usure de haute intensité.",
-      "c": "Depuis 2022, la BBC en russe et Mediazona recensent nommément les militaires russes tués à partir de sources publiques : leur liste comptait 285 881 noms au 6 novembre. Les données de Rosstat, environ 23 téraoctets selon les pirates, vont plus loin : 11,6 millions d'actes de décès, que les journalistes ont triés selon les causes militaires, comme les éclats d'obus, ou les décès déclarés par un tribunal. Leur authenticité a été vérifiée par recoupement, notamment à 95 % avec la liste de Mediazona. Rosstat reconnaît des attaques informatiques mais nie toute fuite, et la justice russe avait classé les deux groupes de pirates comme extrémistes en juillet 2026. L'état-major ukrainien avance de son côté plus de 1,6 million de pertes russes, tués et blessés confondus, un chiffre invérifiable. Rapportées à la population, les pertes frappent surtout des régions pauvres et éloignées, comme la Transbaïkalie ou Touva.",
-      "w": "Guerre russo-ukrainienne",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261128-1",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "28 novembre 2026",
-      "t": "Israël : Nétanyahou offre à Eisenkot de gouverner en premier",
-      "q": "Quel poste Benyamin Nétanyahou a-t-il proposé à Gadi Eisenkot d'occuper en premier dans un gouvernement d'union ?",
-      "a": "Celui de Premier ministre",
-      "x": [
-        "Celui de ministre de la Défense",
-        "Celui de président de la Knesset",
-        "Celui de vice-Premier ministre"
-      ],
-      "r": "Après les législatives du 27 octobre, le bloc de Benyamin Nétanyahou n'a que 53 sièges sur 120, et le président Isaac Herzog a chargé son rival Gadi Eisenkot, ancien chef d'état-major, de former le gouvernement. Le 28 novembre au soir, Nétanyahou lui a proposé un gouvernement d'union avec rotation, dans lequel Eisenkot serait Premier ministre en premier. Les deux hommes se sont rencontrés le lendemain à Tel-Aviv sans conclure, faute d'accord sur la place du dirigeant d'extrême droite Itamar Ben Gvir et sur le service militaire des ultraorthodoxes ; le 6 décembre, Eisenkot a finalement annoncé un gouvernement sans le Likoud.",
-      "o": "Avec la proportionnelle intégrale, aucun parti israélien n'a jamais obtenu seul la majorité : ces tractations diront si Nétanyahou, au pouvoir presque sans interruption depuis 2009, cède la place.",
-      "c": "Gadi Eisenkot, chef d'état-major de Tsahal de 2015 à 2019, a siégé comme observateur au cabinet de guerre formé après l'attaque du Hamas du 7 octobre 2023, avant de le quitter en juin 2024 ; l'un de ses fils a été tué à Gaza. Sa liste, Yashar, a obtenu 21 sièges, et son bloc en réunit 48 avec le parti de Naftali Bennett et Yaïr Lapid, les Démocrates de Yaïr Golan et Israël Beytenou d'Avigdor Lieberman. Pour atteindre 61 sièges, il lui faut soit une partie du bloc adverse, Likoud ou partis ultraorthodoxes, soit l'appui des 19 députés arabes, dont Bennett et Lieberman ne veulent pas. Eisenkot et ses alliés réclament une commission d'enquête d'État sur le 7 octobre et la fin des exemptions de service pour les étudiants des écoles talmudiques. Son mandat expire le 6 décembre et il a exclu de demander les 14 jours de prolongation possibles ; il accuse Nétanyahou de faire traîner les discussions pour provoquer de nouvelles élections.",
-      "w": "Gadi Eisenkot",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261128-2",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "28 novembre 2026",
-      "t": "Huit pays, dont la France, pressent Abbas d'organiser des élections",
-      "q": "Quelle décision de Mahmoud Abbas huit pays, dont la France et le Royaume-Uni, regrettent-ils dans leur déclaration commune ?",
-      "a": "Le report des élections",
-      "x": [
-        "La dissolution du Parlement",
-        "Le renvoi de son gouvernement",
-        "L'arrêt de la coopération sécuritaire"
-      ],
-      "r": "Le 28 novembre, dans une déclaration commune publiée par le ministère français des Affaires étrangères, l'Australie, la Belgique, le Canada, la France, le Luxembourg, la Norvège, la Pologne et le Royaume-Uni ont demandé à l'Autorité palestinienne d'organiser des élections législatives et présidentielle au premier trimestre 2027. Ils regrettent que Mahmoud Abbas ait reporté au 11 septembre 2027 les législatives prévues le 28 novembre 2026 et la présidentielle attendue début 2027. Ils lient leur soutien à l'Autorité palestinienne à ses réformes et proposent leur aide, notamment par une mission d'observation électorale de l'Union européenne.",
-      "o": "Après avoir reconnu l'État de Palestine en septembre 2025, la France veut une Autorité palestinienne renouvelée et légitime, condition d'une solution à deux États.",
-      "c": "Les Palestiniens n'ont plus voté à l'échelle nationale depuis la présidentielle de 2005, remportée par Mahmoud Abbas, et les législatives de 2006, gagnées par le Hamas, qui a pris par la force le contrôle de Gaza en 2007. Des élections prévues en 2021 avaient été annulées, faute de garanties israéliennes sur le vote à Jérusalem-Est. Âgé de 91 ans, Mahmoud Abbas gouverne par décrets depuis la fin de son mandat, en 2009. Avant de reconnaître l'État de Palestine en septembre 2025, comme le Royaume-Uni, le Canada et l'Australie, la France avait obtenu de lui l'engagement écrit, adressé aussi au prince héritier saoudien Mohammed ben Salmane, d'organiser ces deux scrutins. Pour justifier le report décidé en octobre, l'Autorité palestinienne invoque les restrictions israéliennes, la colonisation et la situation sécuritaire à Gaza. À la mi-octobre, la France, le Royaume-Uni, le Canada et l'Australie avaient déjà regretté ce report.",
-      "w": "Autorité palestinienne",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261127-2",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "27 novembre 2026",
-      "t": "Zelensky juge « étrange » que Trump présente Poutine comme un ami",
-      "q": "Selon Volodymyr Zelensky, présenter Vladimir Poutine comme un ami revient à dire la même chose de quel dirigeant de la Seconde Guerre mondiale ?",
-      "a": "Adolf Hitler",
-      "x": [
-        "Joseph Staline",
-        "Benito Mussolini",
-        "Hideki Tojo"
-      ],
-      "r": "Le 27 novembre, dans un entretien à la BBC, Volodymyr Zelensky a jugé étrange que Donald Trump qualifie Vladimir Poutine d'ami, alors qu'il est selon lui un agresseur et un tueur ; présenter Hitler comme un bon ami pendant la Seconde Guerre mondiale, a-t-il ajouté, reviendrait au même. Une semaine plus tôt, au sommet de Shenzhen, Donald Trump avait salué Vladimir Poutine comme un ami, puis publié sur son réseau Truth Social une photo de leur poignée de main intitulée « My Friend ». Selon le président ukrainien, cette attitude encourage la Russie à poursuivre ses attaques.",
-      "o": "Cette comparaison traduit la crainte de Kiev et des Européens d'un rapprochement entre Washington et Moscou négocié sans eux, alors que l'Ukraine dépend encore du renseignement américain.",
-      "c": "Les relations entre Donald Trump et Volodymyr Zelensky sont tendues depuis leur altercation publique dans le Bureau ovale, en février 2025. Ces dernières semaines, le président américain a reproché aux frappes ukrainiennes contre les raffineries russes de faire monter les prix de l'énergie, et menacé de suspendre le partage du renseignement, dont l'armée ukrainienne a besoin pour viser ses cibles et anticiper les frappes russes ; Washington l'avait déjà interrompu une semaine en mars 2025. Le sommet à trois de Shenzhen, le 19 novembre, a renforcé la crainte d'un règlement de la guerre décidé sans l'Ukraine ni l'Europe. La référence à Hitler a d'autant plus de poids que Vladimir Poutine a justifié l'invasion de février 2022 par une prétendue « dénazification » de l'Ukraine, dont le président est juif.",
-      "w": "Volodymyr Zelensky",
-      "maj": 1
-    },
-    {
-      "id": "ac-20261125-2",
-      "g": "Semaine du 23 novembre 2026",
-      "y": 2026,
-      "d": "25 novembre 2026",
-      "t": "Les États-Unis autorisent SpaceX à lancer un million de satellites",
-      "q": "À quoi doit servir le million de satellites de la constellation Starmind autorisée pour SpaceX ?",
-      "a": "À héberger des centres de données",
-      "x": [
-        "À fournir l'internet aux armées",
-        "À surveiller les débris spatiaux",
-        "À détecter les tirs de missiles"
-      ],
-      "r": "Le 25 novembre, la Commission fédérale des communications (FCC), le régulateur américain, a autorisé SpaceX à déployer jusqu'à un million de satellites entre 500 et 1 002 km d'altitude, pour sa constellation Starmind. Reliés entre eux par laser et alimentés par panneaux solaires, ces satellites doivent former des centres de données en orbite pour l'intelligence artificielle. SpaceX devra lancer un premier satellite avant novembre 2033, la moitié de la constellation avant 2038 et le reste avant 2040, malgré les objections d'Amazon, de Viasat et des astronomes américains.",
-      "o": "L'orbite basse devient un espace saturé et disputé : pour la France, dont l'armée de l'Air et de l'Espace dispose d'un Commandement de l'espace depuis 2019, sa maîtrise est un enjeu de souveraineté et de sécurité.",
-      "c": "SpaceX exploite déjà Starlink, la plus grande constellation du monde avec plusieurs milliers de satellites, dont le rôle dans les communications de l'armée ukrainienne a montré le poids militaire de ces réseaux privés. La société a déposé sa demande fin janvier 2026, au moment où elle rachetait xAI, l'entreprise d'intelligence artificielle d'Elon Musk. Le président de la FCC, Brendan Carr, y voit une nouvelle frontière pour le leadership américain, et d'autres projets sont à l'étude, comme ceux de Blue Origin (51 600 satellites) ou de Starcloud (88 000). Les astronomes redoutent la pollution du ciel nocturne, et des spécialistes de la sécurité spatiale s'inquiètent de la multiplication des débris, qui pourrait provoquer des collisions en chaîne, le syndrome de Kessler. L'Europe mise de son côté sur IRIS², une constellation souveraine d'environ 290 satellites prévue vers 2030 pour sécuriser les communications de ses gouvernements et de ses armées.",
-      "w": "Starlink",
       "maj": 1
     }
   ]
